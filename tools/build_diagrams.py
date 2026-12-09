@@ -842,17 +842,18 @@ def hud(d, th):
     cx, cy = 544, 300
     boxes, lines = [], []
     for i, ((x, y), m) in enumerate(zip(slots, mods)):
+        off = m.get("on", m.get(True)) is False   # YAML 1.1 은 'on:' 키를 True 로 읽음
         color = m.get("color") or ("pink" if m.get("warn") else HUD_COLORS[i % len(HUD_COLORS)])
-        cls = "hm" + (" off" if m.get("on") is False else "") + (" warn" if m.get("warn") else "") + (" now" if m.get("now") else "")
+        cls = "hm" + (" off" if off else "") + (" warn" if m.get("warn") else "") + (" now" if m.get("now") else "")
         rot = (-1.4, 1.2, 1.0, -1.2, -0.8, 0.9)[i % 6]
         tag = f'<span class="htg">{esc(m["tag"])}</span>' if m.get("tag") else ""
-        st = '<span class="hst">이번 장!</span>' if m.get("now") else ('<span class="hst soon">곧 켜져요</span>' if m.get("on") is False else "")
+        st = '<span class="hst">이번 장!</span>' if m.get("now") else ('<span class="hst soon">곧 켜져요</span>' if off else "")
         boxes.append(f'<div class="{cls}" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);{vars_(color)}">{tag}{st}'
                      f'<div class="hh"><span class="hi">{esc(m.get("icon", ""))}</span><span class="t">{esc(m["title"])}</span></div>'
                      f'<div class="d">{_hl(m.get("desc", ""))}</div></div>')
         bx, by = x + 150, y + 70
         ex_, ey = cx + (bx - cx) * 0.4, cy + (by - cy) * 0.4
-        op = ".35" if m.get("on") is False else "1"
+        op = ".35" if off else "1"
         lines.append(f'<path d="M{ex_:.0f} {ey:.0f} L{bx:.0f} {by:.0f}" opacity="{op}"/>'
                      f'<circle cx="{ex_:.0f}" cy="{ey:.0f}" r="8" opacity="{op}"/>')
     core = d.get("core", {})
@@ -888,7 +889,8 @@ def hud(d, th):
 .hud .hst.soon {{ background: #94A3B8; }}
 .hud .hm.now {{ background: #FEF9C3; box-shadow: 6px 6px 0 {INK}, 0 0 0 9px #FDE047; }}
 .hud .hm.warn {{ background: #FCE7F3; }}
-.hud .hm.off {{ background: #F1F5F9; border-style: dashed; box-shadow: none; filter: grayscale(.9); opacity: .6; }}
+.hud .hm.off {{ background: #F1F5F9; border-style: dashed; border-color: #94A3B8; box-shadow: none; filter: grayscale(1); }}
+.hud .hm.off .t, .hud .hm.off .d {{ color: #94A3B8; }}
 .hud .hmemo {{ position: absolute; left: 50%; top: -2px; transform: translateX(-50%) rotate(2deg); background: #FEF08A; border: 3px solid {INK};
   box-shadow: 4px 4px 0 {INK}; padding: 6px 18px; font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 19px; line-height: 1.3;
   letter-spacing: -0.06em; color: {INK}; text-align: center; white-space: nowrap; z-index: 2; }}
