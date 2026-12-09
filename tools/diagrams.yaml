@@ -1,7 +1,7 @@
 # 「영화 속 AI 비서, 내 컴퓨터에 들이기」 설명 이미지 정의 — 수정 후 python tools/build_diagrams.py
 # 그림 규칙(A+B+C): _관리/이미지_수식_표준안.md 맨 앞
 #   A 만화·채팅(comic·chat·quest) — 등장인물: 하린 🧑‍💻, 비서 J 🤖, 선배 민호 🧔
-#   B HUD(hud) — 장 페이지마다 그 장의 모듈을 켭니다(now), 아직 없는 모듈은 on: false
+#   B 상태판(hud) — 만화풍과 같은 선·그림자. 장 페이지마다 그 장의 모듈을 켭니다(now), 아직 없는 모듈은 on: false
 theme:
   book: 영화 속 AI 비서, 내 컴퓨터에 들이기
   primary: cyan
@@ -15,7 +15,7 @@ diagrams:
     layout: hud
     title: 비서 J의 *설계도* — 이 책에서 하나씩 켭니다
     subtitle: 두뇌·기억·손·목소리·안전장치, 다섯 모듈을 *장마다 하나씩* 붙여 16장에서 완성합니다
-    status: ["SYSTEM BOOT ··· 01/17", "MODULES ··· 0/5 ONLINE", "MODE ··· LOCAL ONLY"]
+    status: ["부팅 중… 1장 / 17장", "켜진 모듈 0/5 · *내 컴퓨터 안에서만*"]
     modules:
       - { icon: "🧠", title: 두뇌, desc: "오픈 모델 고르고 실행\n대화·*여러 모델* 나눠 쓰기", tag: "03–05장" }
       - { icon: "📚", title: 기억, desc: "내 문서 검색(RAG)\n*대화 기억*·지식 정리", tag: "06–07장" }
@@ -177,8 +177,8 @@ diagrams:
     layout: hud
     title: 요청 하나가 *J 안에서* 지나가는 길
     subtitle: '"지난주 회의록 요약해서 팀장님께 보낼 메일 초안 써 줘"를 받았을 때'
-    status: ["REQUEST ··· 회의록 요약 + 메일 초안", "ROUTE ··· LOCAL", "APPROVAL ··· 발송 전 확인"]
-    core: { label: J, sub: "LOCAL LLM" }
+    status: ["요청: 회의록 요약 + 메일 초안", "경로: *내 컴퓨터 안* · 발송 전 확인"]
+    core: { label: J, sub: "로컬 모델로 생각해요" }
     modules:
       - { icon: "🎙️", title: ① 듣기, desc: "말이나 글로 요청을 받음\n(음성은 *글자로 바꿔* 전달)", tag: 입력 }
       - { icon: "📚", title: ② 찾기, desc: "내 문서에서 *지난주 회의록*\n검색해 근거로 붙임", tag: 기억 }
