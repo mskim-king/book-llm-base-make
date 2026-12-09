@@ -5,6 +5,18 @@
 #   chapter: 대상 페이지가 사라졌을 때 대신 보낼 장 번호 (예: "05")
 #   why:  독자에게 보여 줄 한 줄 설명
 pages:
+  05-1-roles:
+  - to:
+    - book: ontology
+      id: 496502
+      chapter: '06'
+      why: 역할별로 LLM 모델을 나눠 쓰는 설계를 온톨로지 시스템에서 보기
+  05-2-routing:
+  - to:
+    - book: pseudonym
+      id: 496565
+      chapter: '04'
+      why: 텍스트 속 이름·연락처를 가명처리하는 방법과 한계
   04-1-persona:
   - to:
     - book: ai

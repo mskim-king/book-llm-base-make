@@ -964,3 +964,197 @@ diagrams:
         - "서버 한 곳에 띄우고 *여러 프로그램이 공유*"
         - "JSON 스키마 등 옵션도 *같은 모양*으로 전달"
     note: "04_compatible_api.py: 같은 함수로 j-small(8001)·j-base(8002) 두 서버에 물어봤습니다"
+
+  # ───────── 05장 · 여러 모델을 함께 쓰는 비서 ─────────
+  - file: ch05-hud-team.png
+    kicker: CHAPTER 05 · 여러 모델을 함께 쓰는 비서
+    layout: hud
+    title: J의 두뇌가 *한 팀*이 됩니다
+    subtitle: 나누는 모델, 답하는 모델, 검사하는 모델 — 그리고 *로컬과 클라우드*
+    status: ["두뇌 팀 꾸리는 중… 5장 / 17장", "켜진 모듈 2/6 · *두뇌 팀 + 대화*"]
+    core: { label: J, sub: "혼자가 아니에요" }
+    modules:
+      - { icon: "🧠", title: 두뇌 팀, desc: "라우터·답변·*검증*\n로컬·클라우드 나누기", tag: "05장", now: true }
+      - { icon: "💬", title: 대화, desc: "규칙·맥락 창·JSON\n채팅 화면·API", tag: "04장" }
+      - { icon: "📚", title: 기억, desc: "내 문서 검색(RAG)\n대화 기억", tag: "06–07장", on: false }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n에이전트", tag: "08–09장", on: false }
+      - { icon: "🎙️", title: 목소리·눈, desc: "음성 대화\n이미지 이해", tag: "10–11장", on: false }
+      - { icon: "🛡️", title: 안전장치, desc: "밖으로 나가는 글은\n*가명처리*", tag: "14장", warn: true }
+    note: "이 장의 로컬 예제는 3장에서 받은 모델(Qwen3 0.6B·1.7B, Gemma3 1B)만 씁니다. 클라우드는 업스테이지 Solar API로 연결합니다"
+
+  - file: ch05-comic-intro.png
+    kicker: 05장 · 여러 모델을 함께 쓰는 비서
+    layout: comic
+    columns: 2
+    title: 모델 하나면 *다 되지 않을까?* — 4컷
+    subtitle: 하린이 모델 여러 개를 책상에 늘어놓은 날 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 💻 🤔
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '0.6B는 빠른데 실수가 많고, 1.7B는 낫지만 느려요. *하나만* 고르기 어려워요.'}
+      caption: 고민 · 빠르기와 정확도
+    - color: indigo
+      scene: 👥 🧭
+      bubbles:
+      - {who: 🧔, side: left, text: '하나만 고를 필요 없어. *역할을 나눠서* 팀으로 쓰자.'}
+      caption: 처방 · 역할 나누기
+    - color: amber
+      sfx: 쉿!
+      scene: 🔒 ☁️
+      bubbles:
+      - {who: 🧔, side: left, text: '어려운 질문만 클라우드(*Solar API*)로. 단, *개인정보는 가리고* 보내.'}
+      caption: 처방 · 로컬과 클라우드
+    - color: emerald
+      scene: 🧑‍🏫 🧒
+      bubbles:
+      - {who: 🤖, side: right, text: '큰 모델은 *선생님*이 되어 작은 모델을 가르칠 수도 있어요!'}
+      caption: 5장 · 나누고 · 보내고 · 가르치기
+    note: 큰 모델 파일을 새로 내려받지 않고, 3장에서 받은 작은 모델과 클라우드 API를 함께 씁니다
+
+  - file: p05-1-comic-roles.png
+    kicker: 05-1 · 역할별 모델 배치
+    layout: comic
+    columns: 2
+    title: 역할마다 *시험을 따로* 봐요 — 4컷
+    subtitle: 05_roles.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🚦 📨
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '질문을 *간단·문서·추론*으로 나누는 라우터부터! 0.6B는 3/8이네요.'}
+      caption: 라우터 · 작은 모델은 헷갈림
+    - color: indigo
+      scene: 📝 ✨
+      bubbles:
+      - {who: 🧔, side: left, text: '*예시 다섯 줄*만 붙여 봐. 같은 0.6B가 6/8이 될 거야.'}
+      caption: 개선 · 예시 붙이기
+    - color: pink
+      sfx: 통과?!
+      scene: 🔍 ❌
+      bubbles:
+      - {who: 🤖, side: right, text: 'Gemma3-1B 검사기는 *401*도, *비밀번호 1234*도 맞다고 했어요…'}
+      caption: 검증 · 틀린 답을 통과시킴
+    - color: emerald
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '역할마다 *직접 채점*해서 모델을 고르면 돼요!'}
+      caption: 정리 · 역할별 평가
+    note: 라우터와 검증자 모두 같은 질문으로 채점했습니다(질문 8개씩)
+
+  - file: p05-1-chart-router.png
+    kicker: 05-1 · 역할별 모델 배치
+    layout: chart
+    kind: bar
+    height: 400
+    title: 라우터는 *예시 몇 줄*로 크게 좋아졌습니다
+    subtitle: '05_roles.py 실행 결과 (질문 8개를 간단·문서·추론으로 분류)'
+    categories: ["0.6B", "1.7B", "0.6B + 예시", "1.7B + 예시"]
+    max: 8
+    series:
+      - { name: "맞힌 질문 (8개 중)", data: [3, 5, 6, 7], color: indigo }
+    note: "질문당 시간: 0.58초 · 0.84초 · 0.67초 · 0.98초 — 0.6B는 예시를 붙여도 *문서 요청*을 간단으로 보냈습니다"
+
+  - file: p05-1-compare-verifier.png
+    tone: neutral
+    kicker: 05-1 · 역할별 모델 배치
+    layout: compare
+    title: 검증자 *두 후보* 비교
+    left:
+      title: 🐍 Qwen3-1.7B (8비트)
+      items:
+        - "정확도 *6/8*, 질문당 0.64초"
+        - "틀린 답 4개를 *모두* 잡아냄"
+        - "맞는 답 2개도 틀렸다고 함(엄격함)"
+        - "→ '다시 확인' 표시용으로 쓸 만함"
+    right:
+      title: 💎 Gemma3-1B (4비트)
+      items:
+        - "정확도 *4/8*, 질문당 0.77초"
+        - "틀린 답 4개 중 *하나도* 못 잡음"
+        - "모든 답을 '맞음'으로 판정"
+        - "→ 검증자로는 부적합(이 시험 기준)"
+    note: "같은 질문·답 8쌍, temperature 0, JSON 스키마로 참·거짓만 받았습니다"
+
+  - file: p05-2-chat-hybrid.png
+    kicker: 05-2 · 하이브리드 라우팅
+    layout: chat
+    title: 어떤 질문을 *밖으로* 보내도 될까?
+    subtitle: 로컬과 클라우드를 나누는 기준 정하기 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 계산이 많은 질문은 클라우드의 큰 모델(업스테이지 Solar API)에 맡기고 싶어요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 좋아. 대신 먼저 *민감한 내용*이 있는지 보고, 전화번호 같은 값은 *가리고* 보내.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 그럼 '병원 진단서'처럼 *주제 자체가 민감한* 질문은요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 그건 가릴 수가 없으니 *로컬에 남겨*. 그리고 정규식은 *이름*을 못 잡는다는 것도 기억해.
+    - name: 비서 J
+      avatar: 🤖
+      text: 밖으로 나갈 글은 보내기 전에 *화면에 먼저* 보여 드릴게요!
+
+  - file: p05-2-quest-route.png
+    kicker: 05-2 · 하이브리드 라우팅
+    layout: quest
+    columns: 4
+    start_label: 질문
+    goal_label: 경로!
+    title: 질문 하나의 *경로가 정해지기까지*
+    subtitle: 민감도는 *규칙*으로, 난이도는 *작은 모델*로 판단합니다
+    stages:
+      - { icon: "🔢", title: 민감한 값, desc: "전화·이메일·계좌·주민번호\n*정규식*으로 찾기", color: cyan }
+      - { icon: "🏥", title: 민감한 주제, desc: "건강·급여·비밀번호\n*가릴 수 없음* → 로컬", color: pink }
+      - { icon: "🚦", title: 난이도, desc: "0.6B + 예시 라우터\n'추론'이면 어려움", color: indigo }
+      - { icon: "☁️", title: 경로, desc: "쉬우면 로컬, 어려우면\n*가명처리* 후 클라우드", xp: "05_routing.py", color: emerald }
+    note: "실행 결과: 질문 7개 중 로컬 5 · 클라우드 1 · 클라우드(가명처리) 1"
+
+  - file: p05-3-comic-teacher.png
+    kicker: 05-3 · 증류
+    layout: comic
+    columns: 2
+    title: 선생님이 *학생보다 못하면?* — 4컷
+    subtitle: 05_distill_data.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🧑‍🏫 📨📨📨
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '큰 모델이 메일을 분류한 답으로 *작은 모델을 학습*시키면 되죠?'}
+      caption: 아이디어 · 증류
+    - color: pink
+      sfx: 어라?
+      scene: 🧑‍🏫 ❌
+      bubbles:
+      - {who: 🧔, side: left, text: '1.7B 선생은 *8/12*로 0.6B 학생(9/12)보다 못했어.'}
+      caption: 함정 · 선생의 실수
+    - color: amber
+      scene: 💎 ❌
+      bubbles:
+      - {who: 🧔, side: left, text: 'Gemma3-1B 선생은 *6/12*. 거의 다 결제라고 했어.'}
+      caption: 비교 · 비슷한 크기의 한계
+    - color: emerald
+      scene: 🧾 ✂️
+      bubbles:
+      - {who: 🤖, side: right, text: '검사를 통과한 건 *4개뿐*. 더 큰 선생이나 *사람 정답*이 필요해요!'}
+      caption: 정리 · 검사한 데이터만
+    note: 실제 학습(미세조정)은 12장에서 합니다
+
+  - file: p05-3-chart-teachers.png
+    kicker: 05-3 · 증류
+    layout: chart
+    kind: bar
+    height: 400
+    title: 학생과 선생의 *메일 분류 점수*
+    subtitle: '05_distill_data.py 실행 결과 (메일 12통, 사람이 정한 정답과 비교)'
+    categories: ["학생 Qwen3-0.6B", "선생 Qwen3-1.7B", "선생 Gemma3-1B"]
+    max: 12
+    series:
+      - { name: "사람 정답과 일치 (12개 중)", data: [9, 8, 6], color: indigo }
+    note: "메일당 시간: 0.54초 · 0.74초 · 0.90초 — 학생과 비슷한 크기의 선생은 *가르칠 실력이 부족*했습니다"
