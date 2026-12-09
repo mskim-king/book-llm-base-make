@@ -123,6 +123,7 @@ diagrams:
       avatar: 🤖
       text: 민감한 건 제가 로컬에서, 어려운 건 허락받고 API로! 
   - file: p01-2-compare-api-local.png
+    tone: neutral
     kicker: 01-2 · API 비서와 내 컴퓨터 비서
     layout: compare
     title: API 비서 vs *내 컴퓨터 비서*
@@ -396,6 +397,7 @@ diagrams:
     note: 생각 과정은 따로 보여 주거나 숨길 수 있습니다. 비서 화면에는 보통 최종 답만 보여 줍니다
 
   - file: p02-3-compare-think.png
+    tone: neutral
     kicker: 02-3 · 생각하는 모델과 일반 모델
     layout: compare
     title: 일반 모드 vs *생각 모드*
@@ -444,3 +446,250 @@ diagrams:
       - { name: ④ 에이전트형, data: [6, 5, 7, 1], color: pink }
       - { name: ⑤ 온디바이스, data: [4, 0, 4, 6], color: emerald }
     note: "하린은 *② 사내 서버*(8점), 블로거는 *④ 에이전트형*, 앱 개발자는 *⑤ 온디바이스*가 1등입니다"
+
+  # ───────────── 03장 ─────────────
+  - file: ch03-hud-brain.png
+    kicker: CHAPTER 03 · 비서의 두뇌
+    layout: hud
+    title: J의 *두뇌*에 불이 들어옵니다
+    subtitle: 오픈 모델을 고르고, 작게 줄여서, *내 컴퓨터에서 처음으로* 대화합니다
+    status: ["두뇌 켜는 중… 3장 / 17장", "켜진 모듈 1/5 · *Qwen3-0.6B (4비트)*"]
+    core: { label: J, sub: "드디어 말해요!" }
+    modules:
+      - { icon: "🧠", title: 두뇌, desc: "모델 고르기 · 양자화\n*첫 대화*와 평가표", tag: "03장", now: true }
+      - { icon: "📚", title: 기억, desc: "내 문서 검색(RAG)\n대화 기억", tag: "06–07장", on: false }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n에이전트", tag: "08–09장", on: false }
+      - { icon: "🎙️", title: 목소리·눈, desc: "음성 대화\n이미지 이해", tag: "10–11장", on: false }
+      - { icon: "🛡️", title: 안전장치, desc: "모델 *라이선스*부터\n먼저 확인", tag: "14장", warn: true }
+    note: "이 장의 예제는 모두 CPU만으로 실행했습니다. 모델 파일은 처음 한 번만 내려받습니다"
+
+  - file: ch03-comic-intro.png
+    kicker: 03장 · 비서의 두뇌
+    layout: comic
+    columns: 2
+    title: 모델 가게에서 *두뇌 고르기* — 4컷
+    subtitle: 수많은 오픈 모델 앞에서 하린이 고민하는 장면 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🏪 📦 📦 📦
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '모델이 너무 많아요… 이름 뒤의 *0.6B, Q4_K_M*은 다 뭐예요?'}
+      caption: 막막함 · 낯선 이름표
+    - color: indigo
+      scene: 📏 🗜️
+      bubbles:
+      - {who: 🧔, side: left, text: '앞은 *크기*, 뒤는 *얼마나 줄였는지*야. 줄이면 작아지고 빨라져.'}
+      caption: 이름표 읽기 · 크기와 양자화
+    - color: amber
+      sfx: 확인!
+      scene: 📜 ✅
+      bubbles:
+      - {who: 🧔, side: left, text: '그리고 *라이선스*! 회사에서 써도 되는지 먼저 봐야 해.'}
+      caption: 잊지 말 것 · 라이선스
+    - color: emerald
+      scene: 💻 🤖 💬
+      bubbles:
+      - {who: 🤖, side: right, text: '골랐으면 *바로 대화*해 보고, 내 질문으로 채점해요!'}
+      caption: 3장 · 고르고 · 줄이고 · 돌리고 · 채점
+    note: 이 장에서는 작은 모델 Qwen3-0.6B(Apache-2.0)를 중심으로 실습합니다
+
+  - file: p03-1-chat-license.png
+    kicker: 03-1 · 오픈 모델 지도
+    layout: chat
+    title: '"오픈 모델"이면 *아무 데나* 써도 될까?'
+    subtitle: 모델마다 라이선스가 다릅니다 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 한국어를 잘한다는 모델을 찾았어요! 바로 회사 서비스에 넣어도 되죠?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 잠깐, *라이선스 파일*부터 열어 봐. 어떤 모델은 *연구·교육 목적만* 허용해.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 헉, 상업적으로 쓰면 안 되는 모델도 있군요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 응. 크기·문맥 길이·한국어만큼 *라이선스도 고르는 기준*이야. 그리고 라이선스는 *바뀔 수도* 있으니 쓸 때마다 다시 확인해.
+    - name: 비서 J
+      avatar: 🤖
+      text: 저는 Apache-2.0 모델이라 안심하고 쓰셔도 돼요!
+
+  - file: p03-1-cards-map.png
+    kicker: 03-1 · 오픈 모델 지도
+    layout: cards
+    columns: 3
+    title: 모델을 고르는 *네 가지 잣대*
+    subtitle: 모델 카드(Hugging Face)에서 직접 확인할 수 있는 항목입니다
+    cards:
+      - { icon: "📏", title: 크기, desc: "매개변수 수 (0.6B, 4B…)\n*내 메모리*에 들어가나", ex: "01-4 계산", color: cyan }
+      - { icon: "📜", title: 라이선스, desc: "상업적 이용·배포가\n*허용되는지*", ex: "LICENSE 파일", color: amber }
+      - { icon: "🇰🇷", title: 한국어, desc: "학습·평가에\n*한국어*가 포함됐나", ex: "모델 카드·평가표", color: pink }
+      - { icon: "📖", title: 문맥 길이, desc: "한 번에 읽을 수 있는\n*글의 길이*", ex: "config·모델 카드", color: indigo }
+      - { icon: "🧠", title: 생각 모드, desc: "추론 모드를\n*켜고 끌 수* 있나", ex: "02-3", color: violet }
+      - { icon: "🧪", title: 내 평가, desc: "결국은 *내 질문*으로\n직접 채점", ex: "03-5 평가표", color: emerald }
+    note: "벤치마크 순위보다 '내 컴퓨터에 들어가는가, 써도 되는가, 내 일을 잘하는가'가 먼저입니다"
+
+  - file: p03-2-comic-quantize.png
+    kicker: 03-2 · 양자화와 GGUF
+    layout: comic
+    columns: 2
+    title: 숫자를 *덜 정밀하게* 적으면? — 4컷
+    subtitle: 양자화를 사진 압축에 빗대어 보기 (가상의 장면)
+    panels:
+    - color: indigo
+      scene: 🖼️ 📦
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '16비트 모델은 1.2GB인데, *4비트*는 0.4GB래요. 뭘 버린 거예요?'}
+      caption: 궁금 · 왜 작아질까
+    - color: cyan
+      scene: 🔢 ➡️ 🔢
+      bubbles:
+      - {who: 🧔, side: left, text: '매개변수 하나를 *더 적은 비트*로 적는 거야. 사진을 압축하는 것과 비슷해.'}
+      caption: 원리 · 정밀도 줄이기
+    - color: pink
+      sfx: 흐릿!
+      scene: 🖼️ 🌫️
+      bubbles:
+      - {who: 🧔, side: left, text: '너무 많이 줄이면(*2비트*) 사진이 깨지듯 답도 이상해질 수 있어.'}
+      caption: 대가 · 품질 저하
+    - color: emerald
+      scene: ⚖️ ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '그래서 보통 *4비트 근처*에서 크기와 품질의 균형을 잡아요!'}
+      caption: 정리 · 균형점 찾기
+    note: GGUF 는 이렇게 줄인 모델을 파일 하나에 담아 빠르게 불러오도록 만든 형식입니다
+
+  - file: p03-3-chat-first.png
+    kicker: 03-3 · 첫 대화
+    layout: chat
+    title: J와 *처음으로* 말해 보기
+    subtitle: 작은 모델의 첫 대화는 기대만큼 똑똑하지 않을 수 있습니다 (가상의 대화)
+    chat_title: 💬 하린 · J (로컬 실행)
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 됐다! 내 노트북에서 J가 대답을 해요! 인터넷 선을 뽑아도 돼요!
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 축하해! 그런데 답을 잘 봐. *0.6B 모델*은 말투가 어색하고 *지난 대화도 헷갈려*.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 정말이네요… 그럼 실패한 거예요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 아니, *돌아간다는 걸 확인*한 게 첫 단계야. 품질은 모델 크기·프롬프트·평가로 하나씩 올리면 돼.
+    - name: 비서 J
+      avatar: 🤖
+      text: 저 1초에 20토큰 넘게 말해요. 점점 똑똑해질게요!
+
+  - file: p03-3-compare-runners.png
+    tone: neutral
+    kicker: 03-3 · 로컬 실행기 비교
+    layout: compare
+    title: 로컬 실행기 *두 갈래*
+    left:
+      title: 🦙 Ollama (앱처럼 쓰기)
+      items:
+        - "설치 후 *ollama run 모델* 한 줄로 대화"
+        - "모델 내려받기·관리를 대신 해 줌"
+        - "*OpenAI 호환 API* 제공"
+        - "처음 써 보는 사람에게 편함"
+    right:
+      title: 🐍 llama-cpp-python (코드로 쓰기)
+      items:
+        - "llama.cpp 의 *파이썬 바인딩*"
+        - "GGUF 파일을 *직접 지정*해 불러옴"
+        - "OpenAI 호환 웹 서버도 제공"
+        - "이 책의 예제가 쓰는 방식"
+    note: "둘 다 GGUF 모델을 llama.cpp 계열 엔진으로 실행합니다. 이 책은 코드로 보여 주기 좋은 llama-cpp-python 을 씁니다"
+
+  - file: p03-4-comic-moe.png
+    kicker: 03-4 · MoE(전문가 혼합)
+    layout: comic
+    columns: 2
+    title: 전문가 *128명*, 일은 *8명만* — 4컷
+    subtitle: MoE 모델이 크면서도 빠른 이유 (가상의 장면)
+    panels:
+    - color: indigo
+      scene: 🏢 👥👥👥👥
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '30B 모델인데 *3B 모델만큼 빠르다*고요? 말이 돼요?'}
+      caption: 궁금 · 크기와 속도
+    - color: cyan
+      scene: 🚦 👤👤
+      bubbles:
+      - {who: 🧔, side: left, text: '안에 전문가가 128명 있는데, 낱말마다 *라우터가 8명만* 골라 일을 시켜.'}
+      caption: 원리 · 라우터와 전문가
+    - color: amber
+      sfx: 무거워!
+      scene: 🧳 🧳 🧳
+      bubbles:
+      - {who: 🧔, side: left, text: '대신 128명 모두 *사무실(메모리)엔 있어야* 해. 그래서 메모리는 30B만큼 필요해.'}
+      caption: 함정 · 메모리는 전체 크기
+    - color: emerald
+      scene: 🧠 ⚡
+      bubbles:
+      - {who: 🤖, side: right, text: '메모리가 넉넉하면, *큰 지식을 빠르게* 쓰는 좋은 선택이에요!'}
+      caption: 정리 · 메모리 여유가 관건
+    note: 숫자는 Qwen3-30B-A3B 모델 카드(전체 30.5B, 활성 3.3B, 전문가 128명 중 8명)를 따랐습니다
+
+  - file: p03-4-chart-moe.png
+    kicker: 03-4 · MoE(전문가 혼합)
+    layout: chart
+    kind: bar
+    height: 420
+    title: 메모리는 *전체*, 계산은 *활성* 매개변수
+    subtitle: '03_moe_math.py 실행 결과 (4비트, 여유분 1.2배 가정 · 계산량은 Qwen3-4B를 1로 둔 상대값)'
+    categories: [Qwen3-4B, Qwen3-32B, Qwen3-30B-A3B, gpt-oss-20b]
+    series:
+      - { name: "메모리(GB)", data: [2.4, 19.7, 18.3, 12.6], color: indigo }
+      - { name: "토큰당 계산(상대)", data: [1.0, 8.2, 0.82, 0.9], color: emerald }
+    note: "Qwen3-30B-A3B 는 메모리는 Qwen3-32B와 비슷하게 들지만, 토큰당 계산량은 *Qwen3-4B보다도 적습니다*"
+
+  - file: p03-2-chart-quant.png
+    kicker: 03-2 · 양자화와 GGUF
+    layout: chart
+    kind: bar
+    height: 420
+    unit: GB
+    title: 양자화 단계별 *파일 크기와 메모리*
+    subtitle: '03_quantize_compare.py 실행 결과 (Qwen3-0.6B, CPU 4코어)'
+    categories: [BF16, Q8_0, Q4_K_M, Q2_K]
+    series:
+      - { name: 파일 크기(GB), data: [1.20, 0.64, 0.40, 0.30], color: indigo }
+      - { name: 실행 중 최대 메모리(GB), data: [1.43, 1.57, 1.05, 0.79], color: cyan }
+    note: "속도(토큰/초): BF16 16.5 · Q8_0 34.0 · *Q4_K_M 29.4* · Q2_K 21.3 — 단, Q2_K 는 답을 내지 못했습니다"
+
+  - file: p03-5-quest-eval.png
+    kicker: 03-5 · 모델 평가표
+    layout: quest
+    columns: 4
+    start_label: 시작
+    goal_label: 결정!
+    title: 내 질문으로 *모델 채점하기*
+    subtitle: 벤치마크 순위보다 *내 비서가 받을 질문*이 먼저입니다
+    stages:
+      - { icon: "📝", title: 질문 모으기, desc: "비서가 실제로 받을\n*유형별 질문 10개*", color: cyan }
+      - { icon: "✅", title: 채점 규칙, desc: "정답 낱말·형식을\n*미리* 정하기", color: indigo }
+      - { icon: "🤖", title: 모델별 실행, desc: "같은 질문·같은 설정\n*temperature 0*", color: violet }
+      - { icon: "📊", title: 점수와 시간, desc: "맞힌 수와\n*문항당 초*를 함께", xp: "03_model_eval.py", color: emerald }
+    note: 틀린 답을 하나씩 읽어 보는 것이 점수보다 더 많은 것을 알려 줍니다
+
+  - file: p03-5-chart-eval.png
+    kicker: 03-5 · 모델 평가표
+    layout: chart
+    kind: bar
+    height: 420
+    title: 작은 모델 네 개의 *평가표 점수*
+    subtitle: '03_model_eval.py 실행 결과 (질문 10개, CPU 4코어 · *문항당 시간*은 아래 메모)'
+    categories: [Qwen3-0.6B Q4, Qwen3-0.6B Q8, Gemma3-1B Q4, Qwen3-1.7B Q8]
+    max: 10
+    series:
+      - { name: 맞힌 문항 (10개 중), data: [5, 6, 6, 7], color: indigo }
+    note: "문항당 시간: 0.63초 · 0.67초 · 1.03초 · *1.89초* — 1.7B가 가장 잘했지만 0.6B보다 약 3배 느렸습니다"

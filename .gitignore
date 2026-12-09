@@ -5,3 +5,5 @@ __pycache__/
 .DS_Store
 lychee-report.md
 report.md
+/models
+*.gguf

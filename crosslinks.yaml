@@ -23,3 +23,9 @@ pages:
       id: 512548
       chapter: '11'
       why: MCP로 지식그래프를 AI 도구에 연결하는 예제
+  03-5-model-eval:
+  - to:
+    - book: ontology
+      id: 496507
+      chapter: '07'
+      why: 정답 세트로 LLM 답변을 채점하는 평가 설계 (GraphRAG 성능 평가)
