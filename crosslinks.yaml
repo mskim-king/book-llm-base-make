@@ -17,3 +17,9 @@ pages:
       id: 496189
       chapter: '01'
       why: API든 내 컴퓨터든 LLM 답을 검증하는 습관
+  02-1-five-patterns:
+  - to:
+    - book: ontology
+      id: 512548
+      chapter: '11'
+      why: MCP로 지식그래프를 AI 도구에 연결하는 예제
