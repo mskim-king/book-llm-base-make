@@ -821,88 +821,87 @@ def formula(d, th):
 
 
 # ---------- hud: 영화 속 홀로그램 설계도 (이 책 전용, 어두운 배경) ----------
-HUD_SLOTS = {  # 모듈 수 → (left, top) 목록, 무대 1200x600 기준 / 상자 너비 300
-    3: [(70, 40), (830, 40), (450, 440)],
-    4: [(70, 40), (830, 40), (70, 380), (830, 380)],
-    5: [(110, 20), (790, 20), (30, 300), (870, 300), (450, 455)],
-    6: [(110, 10), (790, 10), (20, 250), (880, 250), (200, 470), (700, 470)],
+HUD_SLOTS = {  # 모듈 수 → (left, top) 목록, 무대 1088x640 기준 / 상자 너비 300
+    3: [(20, 40), (768, 40), (394, 470)],
+    4: [(20, 30), (768, 30), (20, 400), (768, 400)],
+    5: [(20, 20), (768, 20), (0, 300), (788, 300), (394, 478)],
+    6: [(40, 10), (748, 10), (0, 260), (788, 260), (150, 478), (638, 478)],
 }
+HUD_COLORS = ["cyan", "indigo", "violet", "pink", "emerald", "amber"]
 
 
 def _hl(t: str) -> str:
-    return re.sub(r"(?<!\*)\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)", r'<span class="hl">\1</span>', esc(t or ""))
+    return re.sub(r"(?<!\*)\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)", r"<em>\1</em>", esc(t or ""))
 
 
-def hud_page(d: dict, th: dict) -> str:
+def hud(d, th):
+    """비서 상태판(설계도 보드): 가운데 비서 + 둘레 모듈 카드. 만화풍(fun) 스타일과 같은 선·그림자·글꼴.
+    modules: {icon, title, desc(\n·*강조*), tag, color, on: false(아직 없음), now: true(이번 장), warn: true(안전장치)}"""
     mods = d.get("modules", [])
     slots = HUD_SLOTS[len(mods)]
-    cx, cy = 600, 300
+    cx, cy = 544, 300
     boxes, lines = [], []
-    for (x, y), m in zip(slots, mods):
-        cls = "mod" + (" off" if m.get("on") is False else "") + (" warn" if m.get("warn") else "") + (" now" if m.get("now") else "")
-        tag = f'<span class="c">{esc(m["tag"])}</span>' if m.get("tag") else ""
-        boxes.append(f'<div class="{cls}" style="left:{x}px;top:{y}px">{tag}<div class="h"><i>{esc(m.get("icon",""))}</i>{esc(m["title"])}</div>'
-                     f'<div class="d">{_hl(m.get("desc","")).replace(chr(10), "<br>")}</div></div>')
-        bx, by = x + 150, y + 60
-        ex_, ey = cx + (bx - cx) * 0.36, cy + (by - cy) * 0.36
-        op = ".25" if m.get("on") is False else ".8"
-        lines.append(f'<path d="M{ex_:.0f} {ey:.0f} L{bx:.0f} {by:.0f}" opacity="{op}"/><circle cx="{ex_:.0f}" cy="{ey:.0f}" r="5" fill="#22d3ee" opacity="{op}"/>')
-    status = "<br>".join(esc(x) for x in d.get("status", []))
+    for i, ((x, y), m) in enumerate(zip(slots, mods)):
+        color = m.get("color") or ("pink" if m.get("warn") else HUD_COLORS[i % len(HUD_COLORS)])
+        cls = "hm" + (" off" if m.get("on") is False else "") + (" warn" if m.get("warn") else "") + (" now" if m.get("now") else "")
+        rot = (-1.4, 1.2, 1.0, -1.2, -0.8, 0.9)[i % 6]
+        tag = f'<span class="htg">{esc(m["tag"])}</span>' if m.get("tag") else ""
+        st = '<span class="hst">이번 장!</span>' if m.get("now") else ('<span class="hst soon">곧 켜져요</span>' if m.get("on") is False else "")
+        boxes.append(f'<div class="{cls}" style="left:{x}px;top:{y}px;transform:rotate({rot}deg);{vars_(color)}">{tag}{st}'
+                     f'<div class="hh"><span class="hi">{esc(m.get("icon", ""))}</span><span class="t">{esc(m["title"])}</span></div>'
+                     f'<div class="d">{_hl(m.get("desc", ""))}</div></div>')
+        bx, by = x + 150, y + 70
+        ex_, ey = cx + (bx - cx) * 0.4, cy + (by - cy) * 0.4
+        op = ".35" if m.get("on") is False else "1"
+        lines.append(f'<path d="M{ex_:.0f} {ey:.0f} L{bx:.0f} {by:.0f}" opacity="{op}"/>'
+                     f'<circle cx="{ex_:.0f}" cy="{ey:.0f}" r="8" opacity="{op}"/>')
     core = d.get("core", {})
-    title = re.sub(r"(?<!\*)\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)", r"<b>\1</b>", esc(d["title"]))
-    sub = f'<div class="sub">{_hl(d["subtitle"])}</div>' if d.get("subtitle") else ""
-    note = f'<div class="note">💡 {_hl(d["note"])}</div>' if d.get("note") else ""
-    css_ = """
-*{box-sizing:border-box;margin:0}
-body{background:#030b16}
-#c{width:1200px;position:relative;overflow:hidden;padding:40px 52px 30px;color:#d9f6ff;
- font-family:'Noto Sans CJK KR','Noto Color Emoji',sans-serif;
- background:radial-gradient(circle at 50% 60%,#0b3a5a 0%,#061a2e 48%,#030b16 100%)}
-#c::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),
- linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px);background-size:34px 34px}
-.z{position:relative}
-.kicker{font-size:17px;letter-spacing:4px;color:#67e8f9;font-weight:700}
-h1{font-size:40px;font-weight:900;color:#fff;margin-top:6px}
-h1 b{color:#22d3ee;text-shadow:0 0 16px rgba(34,211,238,.8)}
-.sub{font-size:18px;color:#93c5d8;margin-top:8px}
-.scan{position:absolute;right:0;top:0;font:700 14px monospace;color:#22d3ee;text-align:right;line-height:1.8}
-.stage{position:relative;width:1096px;height:600px;margin:18px auto 0;left:-52px;width:1200px}
-.ring{position:absolute;left:600px;top:300px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid rgba(34,211,238,.45)}
-.r1{width:230px;height:230px;box-shadow:0 0 34px rgba(34,211,238,.5),inset 0 0 34px rgba(34,211,238,.35)}
-.r2{width:310px;height:310px;border-style:dashed;border-color:rgba(34,211,238,.3)}
-.r3{width:400px;height:400px;border-color:rgba(99,102,241,.28)}
-.core{position:absolute;left:600px;top:300px;transform:translate(-50%,-50%);text-align:center}
-.core .j{font-size:96px;font-weight:900;color:#e0faff;text-shadow:0 0 26px #22d3ee,0 0 52px #0891b2;line-height:1}
-.core .n{font-size:14px;letter-spacing:5px;color:#67e8f9;margin-top:6px}
-svg.wire{position:absolute;inset:0;width:1200px;height:600px}
-svg.wire path{stroke:#22d3ee;stroke-width:2;stroke-dasharray:6 6;fill:none}
-.mod{position:absolute;width:300px;padding:14px 18px;border:2px solid #22d3ee;border-radius:12px;background:#062840;
- box-shadow:0 0 18px rgba(34,211,238,.35)}
-.mod .h{font-size:22px;font-weight:900;color:#fff}.mod .h i{font-style:normal;margin-right:8px}
-.mod .d{font-size:16px;color:#a5e9f7;margin-top:5px;line-height:1.5}
-.mod .c{position:absolute;top:-13px;right:14px;background:#22d3ee;color:#04202f;font-weight:900;font-size:13px;padding:2px 9px;border-radius:7px}
-.mod.warn{border-color:#f472b6;box-shadow:0 0 18px rgba(244,114,182,.35)}.mod.warn .c{background:#f472b6}
-.mod.off{opacity:.35;filter:grayscale(.8);box-shadow:none}
-.mod.now{border-width:3px;border-color:#facc15;box-shadow:0 0 28px rgba(250,204,21,.6)}.mod.now .c{background:#facc15}
-.hl{background:linear-gradient(transparent 55%,rgba(250,204,21,.55) 55%);color:#fff;font-weight:700}
-.note{margin-top:14px;border:2px solid rgba(34,211,238,.5);border-radius:12px;padding:12px 18px;font-size:17px;color:#cdeff8;background:rgba(6,40,64,.6)}
-.foot{display:flex;justify-content:space-between;margin-top:14px;font-size:14px;color:#5fa8bd}
-"""
-    return (f'<!doctype html><html><head><meta charset="utf-8"><style>{css_}</style></head><body><div id="c"><div class="z">'
-            f'<div class="scan">{status}</div><div class="kicker">{esc(d.get("kicker",""))}</div><h1>{title}</h1>{sub}'
-            f'<div class="stage"><div class="ring r3"></div><div class="ring r2"></div><div class="ring r1"></div>'
-            f'<svg class="wire">{"".join(lines)}</svg>'
-            f'<div class="core"><div class="j">{esc(core.get("label","J"))}</div><div class="n">{esc(core.get("sub","ASSISTANT CORE"))}</div></div>'
-            f'{"".join(boxes)}</div>{note}'
-            f'<div class="foot"><span>{esc(th.get("book",""))}</span><span>{esc(th.get("site","wikidocs.net"))}</span></div>'
-            f'</div></div></body></html>')
+    status = "".join(f"<div>{_hl(x)}</div>" for x in d.get("status", []))
+    memo = f'<div class="hmemo">{status}</div>' if status else ""
+    p1, p2, p3 = pal(th.get("primary"), "cyan")
+    return f"""<style>
+.hud {{ position: relative; width: 1088px; height: 640px; margin-top: -6px; }}
+.hud .ring {{ position: absolute; left: {cx}px; top: {cy}px; border-radius: 50%; transform: translate(-50%, -50%); }}
+.hud .r1 {{ width: 250px; height: 250px; background: #fff; border: 4px solid {INK}; box-shadow: 7px 7px 0 {INK};
+  background-image: radial-gradient({p3}aa 2.4px, transparent 2.4px); background-size: 14px 14px; }}
+.hud .r2 {{ width: 330px; height: 330px; border: 3px dashed {INK}66; }}
+.hud .r3 {{ width: 410px; height: 410px; border: 10px solid {p3}55; }}
+.hud svg {{ position: absolute; inset: 0; width: 1088px; height: 640px; }}
+.hud svg path {{ stroke: {INK}; stroke-width: 4; stroke-dasharray: 2 11; stroke-linecap: round; fill: none; }}
+.hud svg circle {{ fill: #FDE047; stroke: {INK}; stroke-width: 3; }}
+.hud .core {{ position: absolute; left: {cx}px; top: {cy}px; transform: translate(-50%, -50%); text-align: center; }}
+.hud .core .bot {{ font-family: 'Noto Color Emoji'; font-size: 92px; line-height: 1; }}
+.hud .core .nm {{ display: inline-block; margin-top: 4px; font-family: 'JuaL','Jua'; font-size: 30px; color: {INK}; background: #FDE047;
+  border: 3px solid {INK}; border-radius: 999px; padding: 0 20px; transform: rotate(-3deg); box-shadow: 3px 3px 0 {INK}; }}
+.hud .core .sb {{ font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 19px; color: #475569; margin-top: 6px; letter-spacing: -0.05em; }}
+.hud .hm {{ position: absolute; width: 300px; padding: 16px 18px 14px; background: var(--l); border: 3.5px solid {INK}; border-radius: 22px;
+  box-shadow: 6px 6px 0 {INK}; }}
+.hud .hh {{ display: flex; align-items: center; gap: 10px; }}
+.hud .hi {{ width: 50px; height: 50px; flex: none; border-radius: 50%; background: #fff; border: 3px solid {INK}; display: flex;
+  align-items: center; justify-content: center; font-family: 'Noto Color Emoji'; font-size: 27px; }}
+.hud .hm .t {{ font-size: 26px; color: var(--d); }}
+.hud .hm .d {{ margin-top: 8px; font-size: 21px; }}
+.hud .htg {{ position: absolute; top: -17px; right: 16px; font-family: 'JuaL','Jua'; font-size: 17px; color: #fff; background: var(--m);
+  border: 3px solid {INK}; border-radius: 999px; padding: 1px 12px; transform: rotate(4deg); }}
+.hud .hst {{ position: absolute; top: -18px; left: 14px; font-family: 'JuaL','Jua'; font-size: 17px; color: #fff; background: #F43F5E;
+  border: 3px solid {INK}; border-radius: 10px; padding: 1px 10px; transform: rotate(-5deg); box-shadow: 2px 2px 0 {INK}; }}
+.hud .hst.soon {{ background: #94A3B8; }}
+.hud .hm.now {{ background: #FEF9C3; box-shadow: 6px 6px 0 {INK}, 0 0 0 9px #FDE047; }}
+.hud .hm.warn {{ background: #FCE7F3; }}
+.hud .hm.off {{ background: #F1F5F9; border-style: dashed; box-shadow: none; filter: grayscale(.9); opacity: .6; }}
+.hud .hmemo {{ position: absolute; left: 50%; top: -2px; transform: translateX(-50%) rotate(2deg); background: #FEF08A; border: 3px solid {INK};
+  box-shadow: 4px 4px 0 {INK}; padding: 6px 18px; font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 19px; line-height: 1.3;
+  letter-spacing: -0.06em; color: {INK}; text-align: center; white-space: nowrap; z-index: 2; }}
+</style><div class="hud"><div class="ring r3"></div><div class="ring r2"></div><svg>{"".join(lines)}</svg><div class="ring r1"></div>
+<div class="core"><div class="bot">{esc(core.get("icon", "🤖"))}</div><div class="nm">{esc(core.get("label", "J"))}</div>
+<div class="sb">{esc(core.get("sub", "비서의 두뇌"))}</div></div>{memo}{"".join(boxes)}</div>"""
 
 
 LAYOUTS = {"flow": flow, "cards": cards, "compare": compare, "matrix": matrix,
            "spectrum": spectrum, "triple": triple, "stack": stack, "bars": bars,
            "chart": chart, "network": network, "sankey": sankey, "timeline": timeline,
            "comic": comic, "quest": quest, "chat": chat, "atlas": atlas, "formula": formula,
-           "hud": None}
+           "hud": hud}
 
 
 def title_html(t: str) -> str:
@@ -912,8 +911,6 @@ def title_html(t: str) -> str:
 
 
 def page(d: dict, th: dict) -> str:
-    if d["layout"] == "hud":
-        return hud_page(d, th)
     kicker = d.get("kicker") or th.get("book", "")
     sub = f'<div class="sub">{title_html(d["subtitle"])}</div>' if d.get("subtitle") else ""
     note = (f'<div class="note"><span class="ic">💡</span><span>{title_html(d["note"])}</span></div>' if d.get("note") else "")
@@ -925,7 +922,7 @@ def page(d: dict, th: dict) -> str:
     lib = f'<script src="{ECHARTS.as_uri()}"></script>' if d["layout"] in VIZ else ""
     if lib and (d.get("style") or th.get("style")) == "fun":
         lib = "<script>window.FUN=true</script>" + lib
-    fun = (d.get("style") or th.get("style")) == "fun" or d["layout"] in ("comic", "quest", "chat", "atlas", "formula")
+    fun = (d.get("style") or th.get("style")) == "fun" or d["layout"] in ("comic", "quest", "chat", "atlas", "formula", "hud")
     style = css(th) + (fun_css(th) if fun else "")
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>{style}</style>{lib}</head><body><div id="c">'
             f'<div class="topbar"></div><div class="mark">{esc(mark)}</div><div class="z">'
