@@ -3,7 +3,7 @@
 
 필요: pip install llama-cpp-python
   라우터 후보: qwen3-0.6b-q4, qwen3-1.7b-q8
-  검증자 후보: qwen3-1.7b-q8, solar-10.7b-q4 (업스테이지 SOLAR-10.7B-Instruct, 약 6.5GB, CC-BY-NC-4.0)
+  검증자 후보: qwen3-1.7b-q8, gemma3-1b-q4 (구글 Gemma 3 1B, 3장에서 내려받음)
 모델마다 새 프로세스에서 실행하고, 답은 JSON 스키마로 받아 자동 채점합니다(04-3).
 """
 import json
@@ -91,7 +91,7 @@ for m, role in [("qwen3-0.6b-q4", "router"), ("qwen3-1.7b-q8", "router"), ("qwen
         print(f"      틀림: {x}")
 
 print("\n② 검증자 비교 (질문·답 8쌍이 맞는지 판정)")
-for m in ["qwen3-1.7b-q8", "solar-10.7b-q4"]:
+for m in ["qwen3-1.7b-q8", "gemma3-1b-q4"]:
     res, total = run(m, "verify")
     hit = sum(r["correct"] == truth for r, (_, _, truth) in zip(res, VERIFY_CASES))
     caught = sum((not r["correct"]) and (not truth) for r, (_, _, truth) in zip(res, VERIFY_CASES))

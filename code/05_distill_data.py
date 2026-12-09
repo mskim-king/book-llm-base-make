@@ -2,7 +2,7 @@
 # ci: skip (모델 내려받기와 llama-cpp-python 이 필요해 CI 에서는 건너뜀)
 
 필요: pip install llama-cpp-python
-  학생: qwen3-0.6b-q4  /  선생 후보: qwen3-1.7b-q8, solar-10.7b-q4 (SOLAR-10.7B-Instruct, CC-BY-NC-4.0)
+  학생: qwen3-0.6b-q4  /  선생 후보: qwen3-1.7b-q8, gemma3-1b-q4 (구글 Gemma 3 1B)
 실제 미세조정(학생 모델 학습)은 12장에서 합니다. 여기서는 '선생의 답이 믿을 만한가'를 먼저 확인합니다.
 """
 import json
@@ -48,7 +48,7 @@ if len(sys.argv) > 1:
     sys.exit()
 
 results = {}
-for role, m in [("학생", "qwen3-0.6b-q4"), ("선생", "qwen3-1.7b-q8"), ("선생", "solar-10.7b-q4")]:
+for role, m in [("학생", "qwen3-0.6b-q4"), ("선생", "qwen3-1.7b-q8"), ("선생", "gemma3-1b-q4")]:
     res = subprocess.run([sys.executable, __file__, m], capture_output=True, text=True, check=True).stdout
     results[m] = json.loads(res.strip().splitlines()[-1])
     hit = sum(r["label"] == gold for r, (_, gold) in zip(results[m], MAILS))
@@ -58,7 +58,7 @@ for role, m in [("학생", "qwen3-0.6b-q4"), ("선생", "qwen3-1.7b-q8"), ("선�
             print(f"      다름: '{mail[:22]}…' → {r['label']} (정답 {gold})")
 
 # 선생 두 모델이 같은 답을 냈고, 그 답이 사람 정답과도 같은 것만 학습 데이터로 남깁니다.
-a, b = results["qwen3-1.7b-q8"], results["solar-10.7b-q4"]
+a, b = results["qwen3-1.7b-q8"], results["gemma3-1b-q4"]
 keep = [{"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": mail},
                       {"role": "assistant", "content": json.dumps({"label": gold}, ensure_ascii=False)}]}
         for (mail, gold), x, y in zip(MAILS, a, b) if x["label"] == y["label"] == gold]

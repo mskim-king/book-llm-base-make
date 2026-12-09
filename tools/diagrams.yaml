@@ -980,43 +980,43 @@ diagrams:
       - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n에이전트", tag: "08–09장", on: false }
       - { icon: "🎙️", title: 목소리·눈, desc: "음성 대화\n이미지 이해", tag: "10–11장", on: false }
       - { icon: "🛡️", title: 안전장치, desc: "밖으로 나가는 글은\n*가명처리*", tag: "14장", warn: true }
-    note: "이 장에서는 Qwen3 0.6B·1.7B와 업스테이지 SOLAR-10.7B를 CPU로 함께 실행했습니다"
+    note: "이 장의 로컬 예제는 3장에서 받은 모델(Qwen3 0.6B·1.7B, Gemma3 1B)만 씁니다. 클라우드는 업스테이지 Solar API로 연결합니다"
 
   - file: ch05-comic-intro.png
     kicker: 05장 · 여러 모델을 함께 쓰는 비서
     layout: comic
     columns: 2
-    title: 큰 모델 하나면 *다 되지 않을까?* — 4컷
-    subtitle: 하린이 10.7B 모델을 처음 돌려 본 날 (가상의 장면)
+    title: 모델 하나면 *다 되지 않을까?* — 4컷
+    subtitle: 하린이 모델 여러 개를 책상에 늘어놓은 날 (가상의 장면)
     panels:
     - color: cyan
-      scene: 💻 🐢
+      scene: 💻 🤔
       bubbles:
-      - {who: 🧑‍💻, side: left, text: '10.7B 솔라 모델을 받았어요! 그런데 *1초에 3토큰*… 너무 느려요.'}
-      caption: 고민 · 큰 모델은 느림
+      - {who: 🧑‍💻, side: left, text: '0.6B는 빠른데 실수가 많고, 1.7B는 낫지만 느려요. *하나만* 고르기 어려워요.'}
+      caption: 고민 · 빠르기와 정확도
     - color: indigo
       scene: 👥 🧭
       bubbles:
-      - {who: 🧔, side: left, text: '모든 질문에 큰 모델을 쓸 필요는 없어. *역할을 나눠서* 팀으로 쓰자.'}
+      - {who: 🧔, side: left, text: '하나만 고를 필요 없어. *역할을 나눠서* 팀으로 쓰자.'}
       caption: 처방 · 역할 나누기
     - color: amber
       sfx: 쉿!
       scene: 🔒 ☁️
       bubbles:
-      - {who: 🧔, side: left, text: '어려운 질문만 클라우드로. 단, *개인정보는 가리고* 보내.'}
+      - {who: 🧔, side: left, text: '어려운 질문만 클라우드(*Solar API*)로. 단, *개인정보는 가리고* 보내.'}
       caption: 처방 · 로컬과 클라우드
     - color: emerald
       scene: 🧑‍🏫 🧒
       bubbles:
       - {who: 🤖, side: right, text: '큰 모델은 *선생님*이 되어 작은 모델을 가르칠 수도 있어요!'}
       caption: 5장 · 나누고 · 보내고 · 가르치기
-    note: SOLAR-10.7B-Instruct 는 CC-BY-NC-4.0(비상업적 이용) 라이선스입니다
+    note: 큰 모델 파일을 새로 내려받지 않고, 3장에서 받은 작은 모델과 클라우드 API를 함께 씁니다
 
   - file: p05-1-comic-roles.png
     kicker: 05-1 · 역할별 모델 배치
     layout: comic
     columns: 2
-    title: 크다고 *다 잘하진* 않아요 — 4컷
+    title: 역할마다 *시험을 따로* 봐요 — 4컷
     subtitle: 05_roles.py 실행 결과를 만화로 (가상의 장면)
     panels:
     - color: cyan
@@ -1031,10 +1031,10 @@ diagrams:
       caption: 개선 · 예시 붙이기
     - color: pink
       sfx: 통과?!
-      scene: 🔍 🐢
+      scene: 🔍 ❌
       bubbles:
-      - {who: 🤖, side: right, text: '10.7B 검사기는 *401*도 맞다고 했어요… 그리고 6배 느려요.'}
-      caption: 검증 · 큰 모델의 함정
+      - {who: 🤖, side: right, text: 'Gemma3-1B 검사기는 *401*도, *비밀번호 1234*도 맞다고 했어요…'}
+      caption: 검증 · 틀린 답을 통과시킴
     - color: emerald
       scene: 🧪 ✅
       bubbles:
@@ -1053,7 +1053,7 @@ diagrams:
     max: 8
     series:
       - { name: "맞힌 질문 (8개 중)", data: [3, 5, 6, 7], color: indigo }
-    note: "질문당 시간: 0.55초 · 0.77초 · 0.52초 · 0.90초 — 0.6B는 예시를 붙여도 *문서 요청*을 간단으로 보냈습니다"
+    note: "질문당 시간: 0.58초 · 0.84초 · 0.67초 · 0.98초 — 0.6B는 예시를 붙여도 *문서 요청*을 간단으로 보냈습니다"
 
   - file: p05-1-compare-verifier.png
     tone: neutral
@@ -1063,16 +1063,16 @@ diagrams:
     left:
       title: 🐍 Qwen3-1.7B (8비트)
       items:
-        - "정확도 *6/8*, 질문당 0.52초"
+        - "정확도 *6/8*, 질문당 0.64초"
         - "틀린 답 4개를 *모두* 잡아냄"
         - "맞는 답 2개도 틀렸다고 함(엄격함)"
         - "→ '다시 확인' 표시용으로 쓸 만함"
     right:
-      title: ☀️ SOLAR-10.7B (4비트)
+      title: 💎 Gemma3-1B (4비트)
       items:
-        - "정확도 *6/8*, 질문당 2.98초"
-        - "틀린 답 4개 중 *2개만* 잡아냄"
-        - "'401'·'18:00'을 맞다고 판정"
+        - "정확도 *4/8*, 질문당 0.77초"
+        - "틀린 답 4개 중 *하나도* 못 잡음"
+        - "모든 답을 '맞음'으로 판정"
         - "→ 검증자로는 부적합(이 시험 기준)"
     note: "같은 질문·답 8쌍, temperature 0, JSON 스키마로 참·거짓만 받았습니다"
 
@@ -1120,7 +1120,7 @@ diagrams:
     kicker: 05-3 · 증류
     layout: comic
     columns: 2
-    title: 선생님도 *틀릴 수 있어요* — 4컷
+    title: 선생님이 *학생보다 못하면?* — 4컷
     subtitle: 05_distill_data.py 실행 결과를 만화로 (가상의 장면)
     panels:
     - color: cyan
@@ -1135,14 +1135,14 @@ diagrams:
       - {who: 🧔, side: left, text: '1.7B 선생은 *8/12*로 0.6B 학생(9/12)보다 못했어.'}
       caption: 함정 · 선생의 실수
     - color: amber
-      scene: ☀️ 🐢 ✅
+      scene: 💎 ❌
       bubbles:
-      - {who: 🧔, side: left, text: 'SOLAR-10.7B는 *12/12*. 대신 메일당 4.6초로 느려.'}
-      caption: 비교 · 정확하지만 느림
+      - {who: 🧔, side: left, text: 'Gemma3-1B 선생은 *6/12*. 거의 다 결제라고 했어.'}
+      caption: 비교 · 비슷한 크기의 한계
     - color: emerald
       scene: 🧾 ✂️
       bubbles:
-      - {who: 🤖, side: right, text: '사람 정답과 맞는 *8개만* 골라 학습 데이터로 저장했어요!'}
+      - {who: 🤖, side: right, text: '검사를 통과한 건 *4개뿐*. 더 큰 선생이나 *사람 정답*이 필요해요!'}
       caption: 정리 · 검사한 데이터만
     note: 실제 학습(미세조정)은 12장에서 합니다
 
@@ -1153,8 +1153,8 @@ diagrams:
     height: 400
     title: 학생과 선생의 *메일 분류 점수*
     subtitle: '05_distill_data.py 실행 결과 (메일 12통, 사람이 정한 정답과 비교)'
-    categories: ["학생 Qwen3-0.6B", "선생 Qwen3-1.7B", "선생 SOLAR-10.7B"]
+    categories: ["학생 Qwen3-0.6B", "선생 Qwen3-1.7B", "선생 Gemma3-1B"]
     max: 12
     series:
-      - { name: "사람 정답과 일치 (12개 중)", data: [9, 8, 12], color: indigo }
-    note: "메일당 시간: 0.45초 · 0.64초 · *4.57초* — 크고 정확한 선생은 느리므로, 학습 데이터 만들 때만 씁니다"
+      - { name: "사람 정답과 일치 (12개 중)", data: [9, 8, 6], color: indigo }
+    note: "메일당 시간: 0.54초 · 0.74초 · 0.90초 — 학생과 비슷한 크기의 선생은 *가르칠 실력이 부족*했습니다"
