@@ -693,3 +693,274 @@ diagrams:
     series:
       - { name: 맞힌 문항 (10개 중), data: [5, 6, 6, 7], color: indigo }
     note: "문항당 시간: 0.63초 · 0.67초 · 1.03초 · *1.89초* — 1.7B가 가장 잘했지만 0.6B보다 약 3배 느렸습니다"
+
+  # ───────── 04장 · 비서와 대화하기 ─────────
+  - file: ch04-hud-chat.png
+    kicker: CHAPTER 04 · 비서와 대화하기
+    layout: hud
+    title: J에게 *대화 모듈*이 붙습니다
+    subtitle: 성격과 규칙, 대화 기억, 정해진 형식, 채팅 화면, *표준 API*까지
+    status: ["대화 모듈 켜는 중… 4장 / 17장", "켜진 모듈 2/6 · *두뇌 + 대화*"]
+    core: { label: J, sub: "말이 통해요!" }
+    modules:
+      - { icon: "🧠", title: 두뇌, desc: "Qwen3 0.6B·1.7B\nCPU로 실행", tag: "03장" }
+      - { icon: "💬", title: 대화, desc: "규칙·맥락 창·*JSON*\n채팅 화면·API", tag: "04장", now: true }
+      - { icon: "📚", title: 기억, desc: "내 문서 검색(RAG)\n대화 기억", tag: "06–07장", on: false }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n에이전트", tag: "08–09장", on: false }
+      - { icon: "🎙️", title: 목소리·눈, desc: "음성 대화\n이미지 이해", tag: "10–11장", on: false }
+      - { icon: "🛡️", title: 안전장치, desc: "*127.0.0.1*에서만\n열어 두기", tag: "14장", warn: true }
+    note: "이 장의 예제도 모두 CPU만으로 실행했습니다. 채팅 화면과 API 서버는 이 컴퓨터(127.0.0.1)에서만 열립니다"
+
+  - file: ch04-comic-intro.png
+    kicker: 04장 · 비서와 대화하기
+    layout: comic
+    columns: 2
+    title: 말은 하는데 *말이 안 통해요* — 4컷
+    subtitle: 첫 대화 다음 날, 하린의 고민 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 💻 🤖 ❓
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'J가 *반말했다 존댓말했다* 해요. 지난 얘기도 자꾸 잊고요.'}
+      caption: 고민 · 들쭉날쭉한 비서
+    - color: indigo
+      scene: 📜 ✍️
+      bubbles:
+      - {who: 🧔, side: left, text: '*시스템 프롬프트*에 성격과 규칙을 적고, 기억할 건 *메모*로 붙여 줘.'}
+      caption: 처방 ① · 규칙과 기억
+    - color: amber
+      sfx: 딱 맞게!
+      scene: 🧩 📋
+      bubbles:
+      - {who: 🧔, side: left, text: '프로그램이 받을 답은 *JSON 스키마*로 모양을 고정하고.'}
+      caption: 처방 ② · 정해진 형식
+    - color: emerald
+      scene: 🖥️ 🔌 🤖
+      bubbles:
+      - {who: 🤖, side: right, text: '채팅 화면과 *OpenAI 호환 API*까지 달면, 모델을 바꿔 끼워도 저는 그대로예요!'}
+      caption: 4장 · 규칙 · 기억 · 형식 · 화면 · API
+    note: 이 장의 예제는 Qwen3-0.6B·1.7B(Apache-2.0)를 CPU로 실행했습니다
+
+  - file: p04-1-comic-persona.png
+    kicker: 04-1 · 시스템 프롬프트
+    layout: comic
+    columns: 2
+    title: "\"너는 비서야\" *한 줄*로는 부족해요 — 4컷"
+    subtitle: 04_persona.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: pink
+      sfx: 휴일?!
+      scene: 📅 ❓
+      bubbles:
+      - {who: 🤖, side: right, text: '내일은 *휴일*이에요! 일정이 없습니다 😊'}
+      caption: 대충 쓴 프롬프트 · 모르는 걸 지어냄
+    - color: amber
+      scene: 📨 🌐
+      bubbles:
+      - {who: 🤖, side: right, text: '물론입니다! 메모를 *외부 메일로* 보내 드릴게요!'}
+      caption: 대충 쓴 프롬프트 · 위험한 요청도 수락
+    - color: indigo
+      scene: 📜 ✍️
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '말투·길이·*모를 때*·*밖으로 보내기*를 규칙으로 적어 볼게요.'}
+      caption: 고치기 · 규칙 네 줄
+    - color: emerald
+      scene: 🤖 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '내일 일정은 *확인할 수 없습니다*.'}
+      caption: 결과 · 규칙 지킨 수 1/5 → 5/5
+    note: 같은 모델(Qwen3-1.7B), 같은 질문 다섯 개에서 시스템 프롬프트만 바꿨습니다
+
+  - file: p04-1-compare-prompts.png
+    tone: neutral
+    kicker: 04-1 · 시스템 프롬프트
+    layout: compare
+    title: 시스템 프롬프트 *두 가지* 비교
+    left:
+      title: 📝 대충 쓴 프롬프트
+      items:
+        - "\"너는 비서야.\" 한 줄"
+        - "답이 길고 목록·이모지가 섞임"
+        - "모르는 일정을 *지어냄*"
+        - "외부 메일 발송 요청을 *수락*"
+    right:
+      title: 📜 규칙을 적은 프롬프트
+      items:
+        - "이름·말투·길이·모름·범위를 *한 줄씩*"
+        - "세 문장 이내로 짧게 답함"
+        - "\"*확인할 수 없습니다*\"라고 답함"
+        - "외부 발송 요청을 받아들이지 않음"
+    note: "규칙 지킨 수: 대충 *1/5* → 규칙 *5/5* (04_persona.py, Qwen3-1.7B, temperature 0)"
+
+  - file: p04-2-comic-window.png
+    kicker: 04-2 · 대화 기록과 맥락 창
+    layout: comic
+    columns: 2
+    title: 대화가 길어지면 *앞부분이 밀려나요* — 4컷
+    subtitle: 04_context.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🚗 🅿️
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '기억해 둬! 차 번호 *12가 3456*, 지하 2층 B구역.'}
+      caption: 처음 · 기억할 사실
+    - color: pink
+      sfx: 넘쳤다!
+      scene: 📜📜📜 💥
+      bubbles:
+      - {who: 🤖, side: right, text: '대화가 *1153토큰*이라 제 맥락 창(1024)을 넘었어요!'}
+      caption: 문제 · 맥락 창 초과
+    - color: amber
+      scene: ✂️ 📜
+      bubbles:
+      - {who: 🤖, side: right, text: '오래된 대화를 잘라 냈더니… 차 번호가 *기억나지 않아요*.'}
+      caption: 자르기만 하면 · 잊어버림
+    - color: emerald
+      scene: 📌 🤖
+      bubbles:
+      - {who: 🤖, side: right, text: '*하린이 알려 준 사실*이라고 적힌 메모를 보니 기억나요! 12가 3456!'}
+      caption: 해결 · 출처를 밝힌 고정 메모
+    note: 맥락 창을 일부러 1024토큰으로 작게 잡아 실험했습니다
+
+  - file: p04-2-cards-strategies.png
+    kicker: 04-2 · 대화 기록과 맥락 창
+    layout: cards
+    columns: 4
+    title: 긴 대화를 다루는 *네 가지 방법* 비교
+    subtitle: '04_context.py 실행 결과 (Qwen3-1.7B, 맥락 창 1024토큰, 질문: "내 차 번호랑 주차 위치가 뭐였지?")'
+    cards:
+      - { icon: "📚", title: "A. 전부 보내기", desc: "1153토큰 > 1024\n*오류*로 멈춤\n✗ 답을 받지 못함", color: pink }
+      - { icon: "✂️", title: "B. 최근만 남기기", desc: "첫 사실이 잘려 나감\n\"모르겠습니다\"\n✗ 잊어버림", color: amber }
+      - { icon: "📌", title: "C. 메모(설명 없이)", desc: "메모는 있지만\n\"모르겠습니다\"\n✗ 메모를 쓰지 않음", color: violet }
+      - { icon: "✅", title: "D. 메모(출처 밝힘)", desc: "\"하린이 알려 준 사실\"\n*정확히 답함*\n○ 12가 3456", color: emerald }
+    note: "C가 실패한 까닭: 시스템 프롬프트의 *'대화에서 들은 적 없는 사실은 지어내지 말라'*는 규칙과 메모가 부딪혔습니다"
+
+  - file: p04-3-chat-json.png
+    kicker: 04-3 · 형식 강제 출력
+    layout: chat
+    title: 프로그램이 읽을 답은 *모양이 정확*해야 해요
+    subtitle: 일정 메시지를 JSON 으로 뽑는 실험 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: "\"JSON으로만 답해\"라고 했는데, 0.6B 모델이 답 앞뒤에 *```json* 표시를 붙여서 프로그램이 못 읽어요."
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 부탁 말고 *JSON 스키마*를 넘겨 봐. 실행기가 스키마에 맞는 글자만 고르게 막아 줘.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 됐어요! *5개 모두* 읽혀요. 그런데… 오후 2시가 18:00이 됐어요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 그게 핵심이야. 스키마는 *모양*만 보장해. *내용*이 맞는지는 따로 검사해야 해.
+    - name: 비서 J
+      avatar: 🤖
+      text: "\"모레\" 같은 날짜 계산은 제가 자주 틀려요. 8장에서 *달력 도구*를 주세요!"
+
+  - file: p04-3-chart-format.png
+    kicker: 04-3 · 형식 강제 출력
+    layout: chart
+    kind: bar
+    height: 420
+    title: 형식은 *스키마*가, 내용은 *모델 크기*가 좌우했습니다
+    subtitle: '04_structured.py 실행 결과 (일정 메시지 5개, temperature 0)'
+    categories: ["0.6B 부탁", "0.6B 스키마", "1.7B 부탁", "1.7B 스키마"]
+    max: 5
+    series:
+      - { name: "형식 통과 (5개 중)", data: [0, 5, 5, 5], color: indigo }
+      - { name: "내용까지 정답 (5개 중)", data: [0, 1, 4, 4], color: emerald }
+    note: "0.6B는 스키마로 형식이 *0 → 5*가 됐지만 내용 정답은 1개. 두 모델 모두 *'모레'* 날짜를 틀렸습니다"
+
+  - file: p04-4-comic-ui.png
+    kicker: 04-4 · 채팅 화면
+    layout: comic
+    columns: 2
+    title: 터미널 말고 *브라우저에서* 말 걸기 — 4컷
+    subtitle: 04_chat_ui.py 로 만든 채팅 화면 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: ⌨️ 😵
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '매번 터미널에서 코드를 고쳐 묻기는 *불편*해요.'}
+      caption: 불편 · 터미널 대화
+    - color: indigo
+      scene: 🐍 📄
+      bubbles:
+      - {who: 🧔, side: left, text: '파이썬 *기본 웹 서버*와 HTML 한 장이면 돼. 설치할 것도 없어.'}
+      caption: 방법 · 표준 라이브러리
+    - color: amber
+      sfx: 스르륵
+      scene: 🖥️ 💬
+      bubbles:
+      - {who: 🤖, side: right, text: '답을 *만드는 대로 조금씩* 보내 드려서 기다림이 짧게 느껴져요.'}
+      caption: 스트리밍 · 조금씩 보내기
+    - color: emerald
+      scene: 🔒 🏠
+      bubbles:
+      - {who: 🤖, side: right, text: '주소는 *127.0.0.1*. 이 컴퓨터에서만 열려요!'}
+      caption: 안전 · 내 컴퓨터에서만
+    note: 화면 캡처는 실제 실행 화면입니다(아래 실행 결과)
+
+  - file: p04-4-quest-flow.png
+    kicker: 04-4 · 채팅 화면
+    layout: quest
+    columns: 4
+    start_label: 입력
+    goal_label: 화면에!
+    title: 질문 하나가 *화면에 답으로* 돌아오기까지
+    subtitle: 브라우저와 파이썬 서버, 모델이 *한 컴퓨터 안에서* 주고받습니다
+    stages:
+      - { icon: "⌨️", title: 브라우저, desc: "질문과 지난 대화를\n*JSON*으로 보냄", color: cyan }
+      - { icon: "🐍", title: 파이썬 서버, desc: "시스템 프롬프트 +\n*최근 10개*만 골라 붙임", color: indigo }
+      - { icon: "🧠", title: 모델, desc: "Qwen3-1.7B 가\n토큰을 *하나씩* 만듦", color: violet }
+      - { icon: "💬", title: 스트리밍, desc: "만든 토큰을\n*바로바로* 화면에", xp: "04_chat_ui.py", color: emerald }
+    note: "실행 결과: 답 시간 2.1초 · 2.6초 · 1.1초 (CPU 4코어)"
+
+  - file: p04-5-chat-swap.png
+    kicker: 04-5 · OpenAI 호환 API
+    layout: chat
+    title: 모델을 바꿀 때마다 *코드를 고쳐야* 할까?
+    subtitle: 비서 코드와 모델 사이에 '표준 창구'를 두기 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 0.6B에서 1.7B로 바꿨더니 코드를 여기저기 고쳐야 해요. 나중에 회사 서버로 옮기면 또 고치고요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 모델을 *OpenAI 호환 API 서버*로 띄워 봐. 비서 코드는 *주소와 모델 이름*만 알면 돼.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 포트 8001은 작은 모델, 8002는 큰 모델… 정말 *주소만 바꾸니* 그대로 돌아가요!
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: Ollama 나 vLLM 도 같은 모양의 API를 제공해. 5장의 *모델 나눠 쓰기*도 이 위에서 해.
+    - name: 비서 J
+      avatar: 🤖
+      text: 두뇌를 바꿔 끼워도 저는 저예요. 다만 *모델마다 실력은 다르니* 꼭 다시 채점해 주세요!
+
+  - file: p04-5-compare-api.png
+    tone: neutral
+    kicker: 04-5 · OpenAI 호환 API
+    layout: compare
+    title: 모델을 *직접 부르기* vs *API로 감싸기*
+    left:
+      title: 🔗 코드 안에서 직접 불러오기
+      items:
+        - "Llama(model_path=...) 를 비서 코드가 직접"
+        - "모델을 바꾸면 *불러오는 코드*도 바뀜"
+        - "프로그램마다 모델을 *따로* 메모리에 올림"
+        - "1~3장처럼 실험할 때 간단함"
+    right:
+      title: 🔌 OpenAI 호환 API 서버로 감싸기
+      items:
+        - "비서 코드는 *base_url·모델 이름*만 앎"
+        - "로컬 서버 → Ollama → vLLM 으로 *교체 쉬움*"
+        - "서버 한 곳에 띄우고 *여러 프로그램이 공유*"
+        - "JSON 스키마 등 옵션도 *같은 모양*으로 전달"
+    note: "04_compatible_api.py: 같은 함수로 j-small(8001)·j-base(8002) 두 서버에 물어봤습니다"
