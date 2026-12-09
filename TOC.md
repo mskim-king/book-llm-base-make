@@ -22,3 +22,7 @@
   - [04-3. 🔥 형식 강제 출력: JSON 스키마로 답 모양 고정](pages/04-3-structured.md)
   - [04-4. 간단한 채팅 화면 만들기](pages/04-4-chat-ui.md)
   - [04-5. 🔥 OpenAI 호환 API로 감싸기: 모델만 교체하기](pages/04-5-compatible-api.md)
+- [05. 여러 모델을 함께 쓰는 비서](pages/05-multi-model.md)
+  - [05-1. 역할별 모델 배치: 라우터·답변·검증](pages/05-1-roles.md)
+  - [05-2. 🔥 하이브리드 라우팅: 로컬과 클라우드 나누기](pages/05-2-routing.md)
+  - [05-3. 큰 모델이 작은 모델을 가르치기: 증류](pages/05-3-distill.md)

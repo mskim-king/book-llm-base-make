@@ -7,3 +7,4 @@ lychee-report.md
 report.md
 /models
 *.gguf
+code/out/
