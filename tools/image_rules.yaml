@@ -1,0 +1,19 @@
+# 이미지·수식 점검 기준 — 표준안: _관리/이미지_수식_표준안.md 7장
+# 등급: error | warn | off
+levels:
+  I1: error   # 본문 페이지에 그림 1개 이상
+  I2: warn    # 만화형 그림(comic·chat·quest·atlas) 1개 이상
+  I3: error   # 그림 파일 존재
+  I4: error   # 대체 텍스트
+  I5: warn    # diagrams.yaml 에 정의된 그림
+  I6: warn    # 사진 출처 줄
+  I7: warn    # 파일 이름 규칙
+  M1: error   # $$ 짝
+  M2: warn    # 인라인 수식 공백
+  M3: warn    # 블록 수식 앞 설명
+# 페이지 종류(body·chapter·appendix)별 예외
+exempt:
+  I1: [appendix]
+  I2: [chapter, appendix]
+# diagrams.yaml 밖에서 만든 그림 중 허용할 파일 (예: 옛 버전 그림)
+extra_allowed_images: []

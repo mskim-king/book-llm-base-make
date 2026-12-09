@@ -1,0 +1,19 @@
+# 시리즈 교차 링크 — 이 파일을 고치고 python generate.py (또는 python tools/crosslinks.py) 실행
+# 페이지별로 '📚 시리즈 함께 보기' 상자를 만듭니다. 제목·장 번호는 위키독스 목차에서 자동으로 가져옵니다.
+#   book: ai | pseudonym | quant | ontology
+#   id:   위키독스 페이지 번호 (책 첫 페이지로 보내려면 id 를 빼거나 책 번호를 적음)
+#   chapter: 대상 페이지가 사라졌을 때 대신 보낼 장 번호 (예: "05")
+#   why:  독자에게 보여 줄 한 줄 설명
+pages:
+  01-3-blueprint:
+  - to:
+    - book: ontology
+      id: 512546
+      chapter: '11'
+      why: 비서의 기억·도구·안전장치를 온톨로지 관점에서 보기
+  01-2-api-vs-local:
+  - to:
+    - book: ai
+      id: 496189
+      chapter: '01'
+      why: API든 내 컴퓨터든 LLM 답을 검증하는 습관
