@@ -1,0 +1,230 @@
+# 「영화 속 AI 비서, 내 컴퓨터에 들이기」 설명 이미지 정의 — 수정 후 python tools/build_diagrams.py
+# 그림 규칙(A+B+C): _관리/이미지_수식_표준안.md 맨 앞
+#   A 만화·채팅(comic·chat·quest) — 등장인물: 하린 🧑‍💻, 비서 J 🤖, 선배 민호 🧔
+#   B HUD(hud) — 장 페이지마다 그 장의 모듈을 켭니다(now), 아직 없는 모듈은 on: false
+theme:
+  book: 영화 속 AI 비서, 내 컴퓨터에 들이기
+  primary: cyan
+  secondary: indigo
+  style: fun
+
+diagrams:
+  # ───────────── 01장 ─────────────
+  - file: ch01-hud-blueprint.png
+    kicker: CHAPTER 01 · 영화 속 비서는 무엇이 다른가
+    layout: hud
+    title: 비서 J의 *설계도* — 이 책에서 하나씩 켭니다
+    subtitle: 두뇌·기억·손·목소리·안전장치, 다섯 모듈을 *장마다 하나씩* 붙여 16장에서 완성합니다
+    status: ["SYSTEM BOOT ··· 01/17", "MODULES ··· 0/5 ONLINE", "MODE ··· LOCAL ONLY"]
+    modules:
+      - { icon: "🧠", title: 두뇌, desc: "오픈 모델 고르고 실행\n대화·*여러 모델* 나눠 쓰기", tag: "03–05장" }
+      - { icon: "📚", title: 기억, desc: "내 문서 검색(RAG)\n*대화 기억*·지식 정리", tag: "06–07장" }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n*에이전트*로 일 맡기기", tag: "08–09장" }
+      - { icon: "🎙️", title: 목소리·눈, desc: "음성 대화·이미지 이해\n*말로 부르는* 비서", tag: "10–11장" }
+      - { icon: "🛡️", title: 안전장치, desc: "개인정보·권한·로그\n*사람 승인*이 필요한 일", tag: "14장", warn: true }
+    note: "1장은 설계도와 준비물을 확인하는 장입니다. 아직 켜진 모듈은 없습니다"
+
+  - file: ch01-comic-intro.png
+    kicker: 01장 · 영화 속 비서는 무엇이 다른가
+    layout: comic
+    columns: 2
+    title: 비서를 *직접 만든다고?* — 4컷
+    subtitle: 하린이 선배 민호에게 처음 이야기를 꺼내는 장면 (가상의 장면)
+    panels:
+    - color: indigo
+      scene: 🎬 🤖
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '선배, 영화에 나오는 그런 AI 비서… 회사 자료 때문에 *클라우드는 못 쓰는데* 방법 없을까요?'}
+      caption: 고민 · 보안 때문에 망설임
+    - color: cyan
+      scene: 💻 📦
+      bubbles:
+      - {who: 🧔, side: left, text: '요즘은 *오픈 모델*을 내려받아 노트북에서 직접 돌릴 수 있어.'}
+      caption: 힌트 · 내 컴퓨터에서 돌리는 모델
+    - color: violet
+      scene: 🧠 📚 🛠️ 🎙️
+      bubbles:
+      - {who: 🧔, side: left, text: '두뇌, 기억, 손, 목소리를 *하나씩 붙이면* 비서가 돼.'}
+      caption: 설계 · 모듈을 하나씩
+    - color: emerald
+      scene: 🤖 ✨
+      bubbles:
+      - {who: 🤖, side: right, text: '그럼 오늘은 제 *설계도와 준비물*부터 봐요!'}
+      caption: 시작 · 1장에서 할 일
+    note: 하린 🧑‍💻, 선배 민호 🧔, 비서 J 🤖 가 책 전체에 함께 나옵니다
+
+  - file: p01-1-comic-dream.png
+    kicker: 01-1 · 우리가 상상하는 AI 비서
+    layout: comic
+    columns: 2
+    title: 영화 속 그 비서, *내 노트북에서도* 될까? — 4컷
+    subtitle: 이 책에서 함께 만들 비서 'J'를 처음 만나는 장면 (가상의 장면)
+    panels:
+    - color: indigo
+      scene: 🎬 🤖 ✨
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '영화처럼 말 걸면 알아서 일해 주는 비서, 나도 갖고 싶다…'}
+      caption: 꿈 · 영화 속 AI 비서
+    - color: cyan
+      sfx: 부팅 중…
+      scene: 💻 ⚡ 🤖
+      bubbles:
+      - {who: 🤖, side: right, text: '안녕하세요, 저는 *J*예요. 이 노트북 *안에서만* 생각하고 기억해요.'}
+      caption: 시작 · 내 컴퓨터에 들인 비서
+    - color: violet
+      scene: 📅 📄 🎙️
+      bubbles:
+      - {who: 🤖, side: right, text: '내일 회의 자료 요약하고, 일정 잡고, *블로그 초안*까지 써 둘까요?'}
+      caption: 능력 · 듣고, 기억하고, 일한다
+    - color: emerald
+      scene: 🔒 🏠 ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '내 데이터가 *밖으로 안 나간다*니, 회사 자료도 맡길 수 있겠어!'}
+      caption: 약속 · 내 데이터는 내 컴퓨터에
+    note: 장마다 J에게 능력을 하나씩 붙여 16장 실전 프로젝트에서 완성합니다
+
+  - file: p01-1-cards-abilities.png
+    kicker: 01-1 · 우리가 상상하는 AI 비서
+    layout: cards
+    columns: 3
+    title: 영화 속 비서의 *여섯 가지 능력*
+    subtitle: 각 능력을 *어느 장에서 만드는지* 함께 적었습니다
+    cards:
+      - { icon: "💬", title: 알아듣는다, desc: "자연스러운 대화\n*성격과 규칙*을 지킴", ex: "03–04장", color: cyan }
+      - { icon: "📚", title: 기억한다, desc: "내 문서와 지난 대화를\n*근거로* 답함", ex: "06–07장", color: indigo }
+      - { icon: "🛠️", title: 일한다, desc: "도구를 불러\n*실제 작업*을 처리", ex: "08–09장", color: violet }
+      - { icon: "🎙️", title: 말한다, desc: "목소리로 듣고\n*목소리로* 답함", ex: "10장", color: pink }
+      - { icon: "👀", title: 본다, desc: "화면·사진·문서 이미지를\n*읽고* 설명", ex: "11장", color: amber }
+      - { icon: "🛡️", title: 선을 지킨다, desc: "위험한 일은\n*사람에게 묻고* 기록", ex: "14장", color: emerald }
+    note: "영화 속 비서는 이 여섯 가지가 한 몸처럼 움직입니다. 이 책은 하나씩 떼어 만들고 마지막에 합칩니다"
+
+  - file: p01-2-chat-choice.png
+    kicker: 01-2 · API 비서와 내 컴퓨터 비서
+    layout: chat
+    title: API로 쓸까, *내 컴퓨터에서* 돌릴까?
+    subtitle: 둘 중 하나만 고르는 문제가 아닙니다 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 클라우드 API가 더 똑똑하다던데, 굳이 내 컴퓨터에서 돌릴 이유가 있어요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 어려운 문제는 큰 API 모델이 유리하지. 대신 *데이터가 밖으로 나가고*, 쓴 만큼 요금이 붙어.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 회사 문서 요약이나 메일 초안 정도면요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 그런 일은 *작은 오픈 모델*로도 충분한 경우가 많아. 그래서 요즘은 둘을 *섞어 쓰는* 방식도 많이 써. (5장)
+    - name: 비서 J
+      avatar: 🤖
+      text: 민감한 건 제가 로컬에서, 어려운 건 허락받고 API로! 
+  - file: p01-2-compare-api-local.png
+    kicker: 01-2 · API 비서와 내 컴퓨터 비서
+    layout: compare
+    title: API 비서 vs *내 컴퓨터 비서*
+    left:
+      title: ☁️ API 비서 (클라우드 모델)
+      items:
+        - "*최고 수준 모델*을 바로 사용"
+        - "설치·관리 부담이 적음"
+        - "입력 데이터가 *외부 서버로* 전송됨"
+        - "사용량만큼 요금, 인터넷 필수"
+    right:
+      title: 💻 내 컴퓨터 비서 (오픈 모델)
+      items:
+        - "*데이터가 내 컴퓨터에* 머묾"
+        - "한 번 받으면 오프라인·추가 요금 없음"
+        - "성능은 *내 컴퓨터 사양*에 묶임"
+        - "모델 선택·업데이트를 직접 관리"
+    note: "정답은 상황에 따라 다릅니다. 이 책은 로컬을 기본으로 하고, 필요할 때 API를 섞는 방법도 다룹니다(5장)"
+
+  - file: p01-3-comic-build.png
+    kicker: 01-3 · 비서 J의 설계도
+    layout: comic
+    columns: 2
+    title: 비서는 *한 덩어리가 아니다* — 4컷
+    subtitle: 모듈로 나눠 생각하면 어디부터 만들지 보입니다 (가상의 장면)
+    panels:
+    - color: indigo
+      scene: 🤖 ❓
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '비서를 만든다는 게 너무 막막해요. 어디서부터 시작하죠?'}
+      caption: 막막함 · 큰 그림이 안 보임
+    - color: cyan
+      scene: 🧠 ➕ 📚
+      bubbles:
+      - {who: 🧔, side: left, text: '먼저 *두뇌(모델)*로 대화만 되게 하고, 그다음에 *기억*을 붙여.'}
+      caption: 순서 · 두뇌 → 기억
+    - color: violet
+      scene: 🛠️ 🎙️
+      bubbles:
+      - {who: 🧔, side: left, text: '그다음이 *손(도구)*, 마지막이 *목소리*. 하나씩 붙일 때마다 테스트하고.'}
+      caption: 순서 · 손 → 목소리
+    - color: pink
+      sfx: 잠깐!
+      scene: 🛡️ 🙋
+      bubbles:
+      - {who: 🤖, side: right, text: '손이 생기면 *안전장치*도 같이 달아 주세요. 메일 발송은 꼭 물어볼게요.'}
+      caption: 원칙 · 손과 안전장치는 함께
+    note: 모듈마다 '입력 → 처리 → 출력'이 분명하면, 나중에 모델이나 도구를 바꾸기도 쉽습니다
+
+  - file: p01-3-hud-modules.png
+    kicker: 01-3 · 비서 J의 설계도
+    layout: hud
+    title: 요청 하나가 *J 안에서* 지나가는 길
+    subtitle: '"지난주 회의록 요약해서 팀장님께 보낼 메일 초안 써 줘"를 받았을 때'
+    status: ["REQUEST ··· 회의록 요약 + 메일 초안", "ROUTE ··· LOCAL", "APPROVAL ··· 발송 전 확인"]
+    core: { label: J, sub: "LOCAL LLM" }
+    modules:
+      - { icon: "🎙️", title: ① 듣기, desc: "말이나 글로 요청을 받음\n(음성은 *글자로 바꿔* 전달)", tag: 입력 }
+      - { icon: "📚", title: ② 찾기, desc: "내 문서에서 *지난주 회의록*\n검색해 근거로 붙임", tag: 기억 }
+      - { icon: "🧠", title: ③ 생각하기, desc: "요약하고 메일 초안 작성\n*할 일 순서*를 정함", tag: 두뇌, now: true }
+      - { icon: "🛠️", title: ④ 일하기, desc: "메일 앱에 *초안 저장*\n(발송은 하지 않음)", tag: 손 }
+      - { icon: "🛡️", title: ⑤ 확인받기, desc: "'보낼까요?' 하고\n*사람의 승인*을 기다림", tag: 안전장치, warn: true }
+    note: "이 다섯 칸이 이 책의 장 구성과 그대로 이어집니다. 01-3 본문의 표에서 장 번호를 확인하세요"
+
+  - file: p01-4-quest-setup.png
+    kicker: 01-4 · 준비물
+    layout: quest
+    columns: 4
+    start_label: 출발
+    goal_label: 준비 끝!
+    title: 비서 만들기 *준비 퀘스트*
+    subtitle: 네 단계를 마치면 2장부터 바로 실습할 수 있습니다
+    stages:
+      - { icon: "🔍", title: 내 컴퓨터 확인, desc: "*메모리·GPU*를\n예제 코드로 확인", xp: "01_check_my_pc.py", color: cyan }
+      - { icon: "🐍", title: 파이썬 준비, desc: "파이썬 3.10 이상\n*가상환경* 만들기", color: indigo }
+      - { icon: "📦", title: 실행기 설치, desc: "로컬 모델 실행기\n설치는 *3장*에서", color: violet }
+      - { icon: "🤖", title: 모델 크기 정하기, desc: "내 메모리에 맞는\n*모델 크기* 고르기", color: emerald }
+    note: 이 페이지에서는 아무것도 내려받지 않습니다. 내 컴퓨터가 어느 정도 모델을 감당할지만 확인합니다
+
+  - file: p01-4-cards-tiers.png
+    kicker: 01-4 · 준비물
+    layout: cards
+    columns: 3
+    title: 사양별 *추천 출발점*
+    subtitle: '*4비트 양자화* 모델 기준 어림값입니다. 실제 필요량은 실행기·문맥 길이에 따라 달라집니다'
+    cards:
+      - { icon: "💻", title: 메모리 8GB, desc: "*1B~3B* 모델\n가벼운 요약·분류·대화", ex: "이 책의 기본 예제", color: cyan }
+      - { icon: "🖥️", title: 메모리 16GB, desc: "*7B~8B* 모델까지\n일상 업무 비서", ex: "대부분의 실습", color: indigo }
+      - { icon: "🚀", title: 32GB 이상 · GPU, desc: "*14B 이상* 모델\n긴 문서·코드 작업", ex: "GPU 표시 예제", color: violet }
+    note: "계산 근거는 아래 공식 카드와 01_check_my_pc.py 실행 결과를 보세요"
+
+  - file: p01-4-chart-memory.png
+    kicker: 01-4 · 준비물
+    layout: chart
+    kind: bar
+    height: 420
+    unit: GB
+    title: 모델 크기별 *필요 메모리 어림값*
+    subtitle: '01_check_my_pc.py 실행 결과 (16비트·8비트·4비트, *여유분 1.2배 가정*)'
+    categories: [1B, 3B, 7B, 14B, 32B]
+    series:
+      - { name: 16비트, data: [2.4, 7.2, 16.8, 33.6, 76.8], color: indigo }
+      - { name: 8비트, data: [1.2, 3.6, 8.4, 16.8, 38.4], color: cyan }
+      - { name: 4비트, data: [0.6, 1.8, 4.2, 8.4, 19.2], color: emerald }
+    note: "실습 컴퓨터(메모리 15.7GB)에서 모델에 쓸 수 있다고 본 9.4GB 안에는 *4비트 14B*까지 들어갑니다"
