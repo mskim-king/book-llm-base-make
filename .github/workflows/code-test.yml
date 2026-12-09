@@ -16,4 +16,7 @@ jobs:
       - name: 모든 예제 실행
         run: |
           set -e
-          for f in code/[0-9]*.py; do echo "▶ $f"; python "$f"; done
+          for f in code/[0-9]*.py; do
+            if grep -q "^# ci: skip" "$f"; then echo "⏭ $f (건너뜀)"; continue; fi
+            echo "▶ $f"; (cd code && python "$(basename "$f")")
+          done
