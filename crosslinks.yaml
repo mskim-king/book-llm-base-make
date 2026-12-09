@@ -5,6 +5,18 @@
 #   chapter: 대상 페이지가 사라졌을 때 대신 보낼 장 번호 (예: "05")
 #   why:  독자에게 보여 줄 한 줄 설명
 pages:
+  04-1-persona:
+  - to:
+    - book: ai
+      id: 495840
+      chapter: '02'
+      why: 역할·맥락·과제·형식·예시로 프롬프트를 짜는 기본기
+  04-3-structured:
+  - to:
+    - book: ai
+      id: 496520
+      chapter: '03'
+      why: 채팅 서비스에서 표·JSON 으로 답을 받는 요령
   01-3-blueprint:
   - to:
     - book: ontology
