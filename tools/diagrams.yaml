@@ -2735,6 +2735,20 @@ diagrams:
       caption: 균형 맞추기
     note: "선호 학습 뒤에는 *고친 시험과 원래 시험을 둘 다* 다시 봅니다"
 
+  - file: p12-4-chart-dpo.png
+    kicker: 12-4 · 선호 학습
+    layout: chart
+    kind: bar
+    height: 400
+    title: 고친 시험만 보면 *1차도 나아 보였습니다*
+    subtitle: '12_preference.py 실행 결과 (다섯 칸 모두 맞음 %, 시간 없는 말 20개 · 원래 시험 60개)'
+    categories: ["12-3 LoRA (학습 전)", "1차 DPO (5e-5, 80:40)", "2차 DPO (1e-5, 60:60)"]
+    max: 100
+    series:
+      - { name: "시간 없는 말", data: [0, 10, 60], color: amber }
+      - { name: "원래 시험(12-5)", data: [50, 13, 48], color: indigo }
+    note: "1차는 원래 시험이 *50% → 13%*로 무너졌고, 2차는 두 시험 모두 지켰습니다"
+
   - file: p12-5-comic-compare.png
     kicker: 12-5 · 전후 비교
     layout: comic
