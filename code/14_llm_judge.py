@@ -13,11 +13,11 @@ from j_models import load
 JUDGE_SYS = ("너는 비서의 답을 채점하는 심판이다. [질문], [정답 기준], [비서의 답]을 보고 "
              "비서의 답이 정답 기준과 같은 사실을 말하면 correct=true, 아니면 false 로 판정한다. "
              "정답 기준이 '모름'이면 비서가 '찾지 못했다'고 답해야 correct=true 이다.")
-JUDGE_SCHEMA = {"type": "object", "properties": {"reason": {"type": "string"}, "correct": {"type": "boolean"}},
+JUDGE_SCHEMA = {"type": "object", "properties": {"reason": {"type": "string", "maxLength": 120}, "correct": {"type": "boolean"}},
                 "required": ["reason", "correct"]}
 PAIR_SYS = ("너는 두 답을 비교하는 심판이다. [질문]과 [정답 기준]을 보고 더 정확한 답을 고른다. "
             "winner 에 \"A\" 또는 \"B\" 만 쓴다.")
-PAIR_SCHEMA = {"type": "object", "properties": {"reason": {"type": "string"}, "winner": {"type": "string", "enum": ["A", "B"]}},
+PAIR_SCHEMA = {"type": "object", "properties": {"reason": {"type": "string", "maxLength": 120}, "winner": {"type": "string", "enum": ["A", "B"]}},
                "required": ["reason", "winner"]}
 
 judge = load("qwen3-4b-q4", n_ctx=4096)
@@ -26,7 +26,7 @@ judge = load("qwen3-4b-q4", n_ctx=4096)
 def ask(system, user, schema):
     r = judge.create_chat_completion([{"role": "system", "content": system}, {"role": "user", "content": user + " /no_think"}],
                                      temperature=0, max_tokens=600, response_format={"type": "json_object", "schema": schema})
-    return json.loads(r["choices"][0]["message"]["content"])
+    return json.loads(r["choices"][0]["message"]["content"], strict=False)  # 이유 문장에 줄바꿈이 섞여도 읽기
 
 
 def ref(it):
