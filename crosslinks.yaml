@@ -77,3 +77,21 @@ pages:
       id: 496507
       chapter: '07'
       why: 정답 세트로 LLM 답변을 채점하는 평가 설계 (GraphRAG 성능 평가)
+  07-3-temporal:
+  - to:
+    - book: ontology
+      id: 512549
+      chapter: '11'
+      why: 에이전트 기억을 시간 지식그래프로 설계하는 온톨로지 관점
+  07-4-graphrag:
+  - to:
+    - book: ontology
+      id: 496432
+      chapter: '05'
+      why: 엔티티·관계 추출부터 GraphRAG 구현까지 자세히
+  07-5-forget:
+  - to:
+    - book: pseudonym
+      id: 511586
+      chapter: '06'
+      why: 개인정보 보유기간을 정하고 파기하는 절차
