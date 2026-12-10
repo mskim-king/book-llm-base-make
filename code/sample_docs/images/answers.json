@@ -1,0 +1,45 @@
+{
+ "receipt_mart.png": {
+  "kind": "영수증",
+  "store": "행복마트 반포점",
+  "date": "2026-12-03",
+  "total": 24260,
+  "items": [
+   "우유",
+   "계란",
+   "식빵",
+   "사과"
+  ],
+  "business_no": null
+ },
+ "receipt_cafe_photo.png": {
+  "kind": "영수증",
+  "store": "숲속카페",
+  "date": "2026-12-06",
+  "total": 15800,
+  "items": [
+   "아메리카노",
+   "치즈케이크"
+  ],
+  "business_no": null
+ },
+ "card_jihoon.png": {
+  "kind": "명함",
+  "name": "박지훈",
+  "company": "케이엑스랩",
+  "title": "선임 연구원",
+  "mobile": "010-2345-6789",
+  "email": "jihoon.park@kxlab.example"
+ },
+ "whiteboard_kx200.png": {
+  "kind": "화이트보드",
+  "must": [
+   "2/24",
+   "15%",
+   "12/15",
+   "서연",
+   "지훈"
+  ],
+  "stale": "3/10"
+ }
+}
