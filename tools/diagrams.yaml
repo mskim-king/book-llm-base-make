@@ -2791,3 +2791,64 @@ diagrams:
       - { name: "모두 맞음", data: [0, 12, 18, 50], color: indigo }
       - { name: "요일 코드 보정 후", data: [2, 37, 45, 87], color: emerald }
     note: "D가 틀린 30개 중 *25개는 요일만* 틀렸습니다. 연월일 오류는 1개"
+
+  # ── 13장 띄우고 운영하기 ─────────────────────────────
+  - file: p13-2-comic-serving.png
+    kicker: 13-2 · 서빙 엔진
+    layout: comic
+    columns: 2
+    title: 줄 서는 J에서 *같이 계산하는 J*로 — 4컷
+    subtitle: 팀 채널에 J를 연결한 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 👥 ⏳
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: 'J가 *20초째* 생각 중이에요…'}
+      caption: 아침 회의 직전
+    - color: amber
+      scene: 🚶 🚶 🚶
+      bubbles:
+      - {who: 🧔, side: left, text: '요청을 *하나씩* 처리하니까 마지막 사람이 줄을 서는 거야.'}
+      caption: 한 줄 서기
+    - color: cyan
+      scene: 🧺 ⚙️
+      bubbles:
+      - {who: 🤖, side: right, text: '여덟 분의 다음 글자를 *한 번에 같이* 계산할게요.'}
+      caption: 연속 배치
+    - color: emerald
+      scene: 📈 😊
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '가장 늦은 사람이 *40.9초 → 17.9초*!'}
+      caption: 결과
+    note: "혼자 쓰는 J는 *llama.cpp*, 팀이 함께 쓰는 J는 *연속 배치 서버*"
+
+  - file: p13-2-chart-serving.png
+    kicker: 13-2 · 서빙 엔진
+    layout: chart
+    kind: line
+    height: 400
+    title: 연속 배치만 *사람이 늘수록* 더 많이 처리했습니다
+    subtitle: '13_serving.py 실행 결과 (Qwen3-0.6B · CPU 4코어 · 초당 토큰)'
+    categories: ["동시 1명", "동시 4명", "동시 8명"]
+    max: 30
+    series:
+      - { name: "llama.cpp 서버(Q8)", data: [20.5, 23.9, 22.0], color: amber }
+      - { name: "transformers serve", data: [9.4, 10.5, 10.6], color: pink }
+      - { name: "+ 연속 배치", data: [8.2, 19.2, 24.1], color: emerald }
+    note: "하나씩 처리하는 서버는 처리량이 그대로이고 *기다림만 길어집니다*"
+
+  - file: ch13-hud-serving.png
+    kicker: CHAPTER 13 · 띄우고 운영하기
+    layout: hud
+    title: J를 *늘 켜 둡니다*
+    subtitle: 배치 · 서빙 엔진 · 캐시 · 비용 · 버전 관리 — *CPU 4코어에서 직접 재 보기*
+    status: ["운영 준비 중… 13장 / 17장", "켜진 모듈 10 · *운영* + 맞춤 학습 + 눈 + 귀와 입 + 스스로 일하기 + 손 + 기억 + 두뇌 팀"]
+    core: { label: J, sub: "여덟 분 질문, 같이 처리할게요" }
+    modules:
+      - { icon: "🖥️", title: 운영, desc: "내 PC · 집 서버 · 사내 서버\n*연속 배치*로 함께 쓰기", tag: "13장", now: true }
+      - { icon: "⚡", title: 속도, desc: "KV 캐시 · 프롬프트 캐시\n추측 디코딩", tag: "13-3" }
+      - { icon: "💰", title: 비용, desc: "전기 · 장비 · API\n손익분기", tag: "13-5" }
+      - { icon: "🎯", title: 맞춤 학습, desc: "LoRA · 선호 학습", tag: "12장" }
+      - { icon: "📚", title: 기억, desc: "대화·문서 기억\n근거 인용", tag: "06·07장" }
+      - { icon: "🛡️", title: 안전장치, desc: "등록부 · 시험 통과해야 교체\n*한 줄 되돌리기*", tag: "13-6", warn: true }
+    note: "새로 받는 모델은 없습니다. 3·12장에서 받은 *Qwen3 0.6B·1.7B·4B*를 그대로 씁니다"

@@ -63,7 +63,7 @@ def section2():
         llm.reset()                       # 캐시를 비우고 처음부터 계산
         cold.append(first_token(q))
     llm.reset()
-    first_token(QS[0])                    # 시스템 프롬프트를 한 번 계산해 둠
+    first_token("안녕")                   # 다른 질문으로 시스템 프롬프트를 한 번 계산해 둠
     warm = [first_token(q) for q in QS]   # 앞부분(시스템 프롬프트)이 같으므로 이어서 계산
     for q, c, w in zip(QS, cold, warm):
         print(f"  {q:<18} 캐시 없음 {c:5.2f}초 → 캐시 있음 {w:5.2f}초")
@@ -77,13 +77,15 @@ DOC = (
     "3. 신입 교육: 민호가 다음 주 수요일 오후에 1시간 동안 사내 도구 사용법을 안내하기로 함.\n"
     "4. 기타: 다음 회의는 2026-12-17 (목) 10:00, 3층 큰 회의실.\n"
 )
-TASK = "아래 회의록을 그대로 옮겨 적되, '함'으로 끝나는 말만 '합니다'로 바꿔 줘. 다른 글자는 바꾸지 마.\n\n" + DOC + " /no_think"
+TASK = ("아래 회의록을 한 글자도 빼지 말고 그대로 다시 적어 줘. 단, 날짜 2026-12-10 은 2026년 12월 10일로, "
+        "2026-12-17 은 2026년 12월 17일로 바꿔 줘. 설명 없이 회의록만 적어.\n\n" + DOC + " /no_think")
+EXPECT = DOC.replace("2026-12-10", "2026년 12월 10일").replace("2026-12-17", "2026년 12월 17일")
 
 
 def section3():
     from llama_cpp import Llama
     from llama_cpp.llama_speculative import LlamaPromptLookupDecoding
-    print("\n[3] 추측 디코딩 (Qwen3-1.7B Q8, 회의록 고쳐 쓰기, 프롬프트 조회 방식으로 초안 10토큰)")
+    print("\n[3] 추측 디코딩 (Qwen3-1.7B Q8, 회의록 날짜만 고쳐 쓰기, 프롬프트 조회 방식으로 초안 10토큰)")
     res = {}
     for name, draft in [("보통 디코딩", None), ("추측 디코딩", LlamaPromptLookupDecoding(num_pred_tokens=10))]:
         llm = Llama(model_path=str(ROOT / "models" / "Qwen3-1.7B-Q8_0.gguf"), n_ctx=4096, n_threads=os.cpu_count(),
@@ -98,7 +100,9 @@ def section3():
         print(f"  {name}: {n}토큰 · {took:5.1f}초 · 초당 {n / took:5.1f}토큰")
         del llm
     print("  두 답이 같은가:", res["보통 디코딩"] == res["추측 디코딩"])
-    print("  답 앞부분:", res["추측 디코딩"].replace("<think>", "").replace("</think>", "").strip()[:120].replace("\n", " | "))
+    clean = res["추측 디코딩"].replace("<think>", "").replace("</think>", "").strip()
+    print("  바르게 고쳤나(기대한 회의록과 같은가):", clean.split() == EXPECT.split())
+    print("  답 앞부분:", clean[:90].replace("\n", " | "))
 
 
 if __name__ == "__main__":
