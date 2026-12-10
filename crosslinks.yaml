@@ -5,6 +5,30 @@
 #   chapter: 대상 페이지가 사라졌을 때 대신 보낼 장 번호 (예: "05")
 #   why:  독자에게 보여 줄 한 줄 설명
 pages:
+  06-1-collect:
+  - to:
+    - book: ai
+      id: 496195
+      chapter: '05'
+      why: 서비스형 문서·노트 AI로 내 자료를 다루는 방법과 비교하기
+  06-4-hybrid:
+  - to:
+    - book: ontology
+      id: 496498
+      chapter: '06'
+      why: 벡터·그래프·하이브리드 RAG를 한눈에 비교하기
+  06-5-cite:
+  - to:
+    - book: ontology
+      id: 496433
+      chapter: '05'
+      why: 근거 제시로 환각을 줄이는 방법을 온톨로지 관점에서 보기
+  06-6-long-context:
+  - to:
+    - book: ai
+      id: 496517
+      chapter: '03'
+      why: 채팅 서비스에서 긴 문서를 다루는 요령
   05-1-roles:
   - to:
     - book: ontology

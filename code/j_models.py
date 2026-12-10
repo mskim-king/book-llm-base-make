@@ -20,7 +20,11 @@ FILES = {
     "qwen3-0.6b-q4":   ("unsloth/Qwen3-0.6B-GGUF", "Qwen3-0.6B-Q4_K_M.gguf", "Apache-2.0"),
     "qwen3-0.6b-q2":   ("unsloth/Qwen3-0.6B-GGUF", "Qwen3-0.6B-Q2_K.gguf", "Apache-2.0"),
     "qwen3-1.7b-q8":   ("Qwen/Qwen3-1.7B-GGUF", "Qwen3-1.7B-Q8_0.gguf", "Apache-2.0 (Qwen 공식)"),
+    "qwen3-4b-q4":     ("Qwen/Qwen3-4B-GGUF", "Qwen3-4B-Q4_K_M.gguf", "Apache-2.0 (Qwen 공식)"),
     "gemma3-1b-q4":    ("ggml-org/gemma-3-1b-it-GGUF", "gemma-3-1b-it-Q4_K_M.gguf", "Gemma 이용 약관"),
+    # 6장: 임베딩·재정렬 모델
+    "qwen3-embed-0.6b-q8": ("Qwen/Qwen3-Embedding-0.6B-GGUF", "Qwen3-Embedding-0.6B-Q8_0.gguf", "Apache-2.0 (Qwen 공식)"),
+    "bge-reranker-m3-q8":  ("gpustack/bge-reranker-v2-m3-GGUF", "bge-reranker-v2-m3-Q8_0.gguf", "Apache-2.0 (원본 BAAI/bge-reranker-v2-m3)"),
 }
 
 
