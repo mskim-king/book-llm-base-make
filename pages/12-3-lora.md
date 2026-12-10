@@ -52,7 +52,7 @@ $$
 
 **③ 숫자로** Qwen3-0.6B의 q_proj는 1,024 × 2,048 = 2,097,152개입니다. r = 8이면 $8 \times (1{,}024 + 2{,}048) = 24{,}576$개로 약 1.2%입니다. 28개 층의 7가지 행렬(q·k·v·o·gate·up·down)에 모두 붙이면 5,046,272개, 실행 결과의 "5.05M 개"와 같습니다.
 
-**④ 코드로** `LoraConfig(r=RANK, lora_alpha=16, ...)` (RANK = 8) — `code/12_lora.py`
+**④ 코드로** `LoraConfig(r=8, lora_alpha=16, target_modules="all-linear")` — `code/12_lora.py`
 
 [[/TIP]]
 
