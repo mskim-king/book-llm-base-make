@@ -18,3 +18,4 @@
 - 2026-12-10 — 10장(장 페이지, 10-1~10-4·그림 10개·예제 10_*.py·j_voice.py) 작성, 새 모델 Whisper tiny·base·small(faster-whisper)·Supertonic 3, 교차 링크 3개 추가 (10장)
 - 2026-12-10 — 11장(장 페이지, 11-1~11-2·그림 6개·예제 11_*.py·j_vision.py·make_vision_samples.py와 가상 예제 그림 4장) 작성, 새 모델 Qwen3-VL 2B·4B(GGUF+mmproj), 교차 링크 2개 추가 (11장)
 - 2026-12-10 — 17-1 업데이트 노트 첫 공개: Solar 계열 성능 노트(업스테이지 모델 카드·기술 보고서·공식 블로그·콘솔 문서, Artificial Analysis 제3자 비교), 갱신 방법·갱신 기록, 그림 3개 (17장)
+- 2026-12-10 — 12장(장 페이지, 12-1~12-5·그림 12개·예제 12_*.py·j_finetune.py와 합성 데이터 sample_docs/finetune) 작성, 새 모델 Qwen3-0.6B(safetensors, LoRA·DPO), 교차 링크 2개 추가 (12장)
