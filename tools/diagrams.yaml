@@ -3228,3 +3228,45 @@ diagrams:
       - {who: 🧑‍💻, side: left, text: '9월 14일은 *지난번 교체일*이었네요. 확인하길 잘했어요.'}
       caption: 사람이 확인
     note: "다시 묻기는 틀린 답 9개 중 *5개*를 잡았지만, 맞는 답 *4개*에도 울렸습니다"
+
+  - file: p14-6-comic-observability.png
+    kicker: 14-6 · 관찰 가능성
+    layout: comic
+    columns: 2
+    title: 고치기 전에 *기록부터* 엽니다 — 4컷
+    subtitle: '"J가 카드 결제일을 모른대요" 소식을 들은 하린 (가상의 장면)'
+    panels:
+    - color: pink
+      scene: 💳 ❓
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: 'J가 카드 결제일을 *모른대요*. 검색이 고장 났나 봐요.'}
+      caption: 제보
+    - color: amber
+      scene: 📜 🔍
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '바꾸기 전에 그 질문의 *기록*부터 열어 볼게요.'}
+      caption: 추적 열기
+    - color: cyan
+      scene: 📂 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '검색은 카드 메일을 *찾았고*, 모델이 *found=false*라고 했어요.'}
+      caption: 구간별로 보기
+    - color: emerald
+      scene: 🛠️ 🎯
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '검색은 그대로. 고칠 곳은 *모델 쪽*이네요.'}
+      caption: 고칠 곳 찾기
+    note: "시간의 *82%*가 모델 호출이었고, 틀린 답 3개 모두 *정답 파일은 찾았습니다*"
+
+  - file: p14-6-chart-observability.png
+    kicker: 14-6 · 관찰 가능성
+    layout: chart
+    kind: bar
+    height: 380
+    title: 시간의 *82%*는 모델 호출이었습니다
+    subtitle: '14_observability.py 실행 결과 (질문 8개 합계, 초)'
+    categories: ["BM25", "임베딩", "재정렬", "모델 호출", "채점"]
+    max: 32
+    series:
+      - { name: "걸린 시간(초)", data: [0.0, 1.2, 5.6, 30.2, 0.0], color: indigo }
+    note: "빠르게 하려면 *비중이 큰 단계*부터. 재정렬을 없애도 *15%*만 줄어듭니다"
