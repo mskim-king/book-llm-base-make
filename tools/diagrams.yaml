@@ -2706,6 +2706,35 @@ diagrams:
       - { icon: "🎯", title: 좁고 반복되는 이해, desc: "파인튜닝(LoRA)\n*12-3*", color: pink }
     note: "이 장에서도 형식은 *예시 3개*로 100%, 날짜 이해는 *학습*으로, 요일은 *코드*로 해결했습니다"
 
+  - file: p12-4-comic-preference.png
+    kicker: 12-4 · 선호 학습
+    layout: comic
+    columns: 2
+    title: '"모르면 *확인 필요*라고 써 줘" — 4컷'
+    subtitle: 시간을 지어내는 J를 고치는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📅 ❓
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '시간을 말 안 했는데 J가 *10:00*이라고 적었어요.'}
+      caption: 지어낸 시간
+    - color: amber
+      scene: 👍 👎
+      bubbles:
+      - {who: 🧔, side: left, text: '좋은 답과 *나쁜 답을 짝*으로 보여 줘. 그게 선호 학습이야.'}
+      caption: 좋은 답·나쁜 답 짝
+    - color: cyan
+      scene: 📉 😵
+      bubbles:
+      - {who: 🤖, side: right, text: '이제 시간을 말해도 *확인 필요*라고 쓰게 됐어요…'}
+      caption: 너무 세게 배움
+    - color: emerald
+      scene: ⚖️ ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '학습률을 낮추고 *짝을 반반*으로. 두 시험 모두 확인!'}
+      caption: 균형 맞추기
+    note: "선호 학습 뒤에는 *고친 시험과 원래 시험을 둘 다* 다시 봅니다"
+
   - file: p12-5-comic-compare.png
     kicker: 12-5 · 전후 비교
     layout: comic
