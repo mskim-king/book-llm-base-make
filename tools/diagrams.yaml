@@ -2530,3 +2530,221 @@ diagrams:
       - { name: "Pro 4", data: [79.2, 77.5, 93.2], color: amber }
       - { name: "Mini 4.5", data: [75.8, 78.5, 92.3], color: emerald }
     note: "출처가 다른 표를 모은 것이라 *같은 조건의 비교는 아닙니다*. 2026-12-10 기준"
+
+  # ───────── 12장 ─────────
+  - file: ch12-hud-finetune.png
+    kicker: CHAPTER 12 · 나에게 맞추기
+    layout: hud
+    title: J를 *나에게 맞춥니다*
+    subtitle: 합성 데이터 · LoRA · 선호 학습 — *0.6B 모델을 CPU에서* 학습
+    status: ["맞춤 학습 중… 12장 / 17장", "켜진 모듈 9 · *맞춤 학습* + 눈 + 귀와 입 + 스스로 일하기 + 손 + 기억 + 두뇌 팀"]
+    core: { label: J, sub: "[일정 카드]로 정리할게요" }
+    modules:
+      - { icon: "🎯", title: 맞춤 학습, desc: "합성 데이터 → LoRA\n*좋은 답 쪽으로* 기울이기", tag: "12장", now: true }
+      - { icon: "👁️", title: 눈, desc: "영수증·명함·화이트보드", tag: "11장" }
+      - { icon: "🎙️", title: 귀와 입, desc: "받아쓰기·목소리·호출어", tag: "10장" }
+      - { icon: "🧭", title: 스스로 일하기, desc: "계획·그래프·협업\n검사는 코드로", tag: "09장" }
+      - { icon: "📚", title: 기억, desc: "대화·문서 기억\n근거 인용", tag: "06·07장" }
+      - { icon: "🛡️", title: 안전장치, desc: "전후 비교 · *어댑터 끄기*로\n언제든 되돌리기", tag: "12-5", warn: true }
+    note: "원래 모델 파일은 그대로 두고 *작은 어댑터 파일*만 더합니다. 새로 받는 모델: Qwen3-0.6B 원본 가중치(1.5GB)"
+
+  - file: p12-2-comic-synthetic.png
+    kicker: 12-2 · 합성 데이터
+    layout: comic
+    columns: 2
+    title: 정답은 코드가, *말투만 LLM이* — 4컷
+    subtitle: 학습 데이터 300개가 필요한 하린 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 📝 😩
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '예시 *300개*를 손으로 쓰라고요?'}
+      caption: 문제 · 데이터가 없음
+    - color: pink
+      sfx: 일요일?
+      scene: 🤖 📅
+      bubbles:
+      - {who: 🤖, side: right, text: '(다시 쓰기) "다음 주 월요일" → *"일요일"*에 회의가…'}
+      caption: LLM이 값을 바꿈
+    - color: amber
+      scene: 🧮 🔍
+      bubbles:
+      - {who: 🧔, side: left, text: '날짜와 정답은 *코드가 계산*해. 값이 빠진 문장은 버리고.'}
+      caption: 처방 · 만들고 거르기
+    - color: emerald
+      scene: 📦 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '학습 *282개*, 시험 60개. 겹치는 말은 0개입니다.'}
+      caption: 12-2 · 틀 + LLM + 거르기
+    note: "다시 쓴 60개 중 *18개(30%)*는 값이 빠지거나 바뀌어 버렸습니다"
+
+  - file: p12-2-chart-filter.png
+    kicker: 12-2 · 합성 데이터
+    layout: chart
+    kind: bar
+    height: 400
+    title: LLM이 다시 쓴 말, *10개 중 3개*는 버렸습니다
+    subtitle: '12_synthetic.py 실행 결과 (Qwen3-1.7B로 다시 쓰기 60개)'
+    categories: ["남김", "이름·회의·준비물 빠짐", "날짜 빠짐", "그대로 베낌", "시간 빠짐"]
+    max: 45
+    series:
+      - { name: "개수", data: [42, 8, 5, 4, 1], color: indigo }
+    note: "버린 18개를 그대로 학습에 넣었다면 J는 *틀린 날짜*를 배웠을 것입니다"
+
+  - file: p12-3-comic-lora.png
+    kicker: 12-3 · LoRA
+    layout: comic
+    columns: 2
+    title: GPU 없이 *점심시간 22분*에 — 4컷
+    subtitle: 노트북 CPU로 J를 학습하는 하린 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 💻 💸
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '파인튜닝하려면 *GPU를 사야* 하나요?'}
+      caption: 걱정 · 장비
+    - color: amber
+      scene: 🧊 ➕
+      bubbles:
+      - {who: 🧔, side: left, text: '원래 값은 얼리고 *작은 행렬 두 개*만 학습해. 그게 LoRA야.'}
+      caption: 0.85%만 학습
+    - color: indigo
+      scene: ⏱️ 🍱
+      bubbles:
+      - {who: 🤖, side: right, text: '282개 × 2바퀴, 손실 0.382 → *0.013*. 22분 걸렸어요.'}
+      caption: CPU 4코어
+    - color: emerald
+      scene: 📁 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '결과는 *20MB 어댑터* 하나. 원래 모델은 그대로예요.'}
+      caption: 12-3 · 붙였다 뗐다
+    note: "QLoRA(4비트)는 NVIDIA GPU용 도구가 필요해 *이 책에서는 개념만* 다룹니다"
+
+  - file: p12-3-chart-loss.png
+    kicker: 12-3 · LoRA
+    layout: chart
+    kind: line
+    height: 400
+    title: 손실은 *70단계쯤* 바닥에 닿았습니다
+    subtitle: '12_lora.py 실행 결과 (282개 × 2바퀴 = 142단계, 정답 카드 토큰의 평균 손실)'
+    categories: ["1", "10", "20", "30", "40", "50", "60", "70", "80", "90", "100", "110", "120", "130", "142"]
+    max: 0.4
+    series:
+      - { name: "손실", data: [0.382, 0.046, 0.046, 0.041, 0.044, 0.029, 0.024, 0.007, 0.014, 0.019, 0.024, 0.005, 0.007, 0.012, 0.012], color: indigo }
+    note: "손실이 낮다는 것은 *학습 데이터를 잘 따라 한다*는 뜻일 뿐 — 처음 보는 말투는 12-5에서 시험"
+
+  - file: ch12-comic-intro.png
+    kicker: 12장 · 나에게 맞추기
+    layout: comic
+    columns: 2
+    title: '"다음 주 수요일"을 *오늘로* 적는 J — 4컷'
+    subtitle: 일정 등록을 맡기는 하린 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🗣️ 📅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '다음 주 수요일 점심에 *시우랑* 배터리 회의 잡아 줘.'}
+      caption: 편하게 말하기
+    - color: pink
+      sfx: 오늘?!
+      scene: 🤖 📆
+      bubbles:
+      - {who: 🤖, side: right, text: '날짜: *2026-12-10*, 참석: 시우랑'}
+      caption: 0.6B · 지시문만
+    - color: amber
+      scene: 🧪 📦
+      bubbles:
+      - {who: 🧔, side: left, text: '예를 수백 개 만들어 *작은 어댑터*로 가르쳐 봐. 요일은 코드로.'}
+      caption: 처방 · 합성 데이터 + LoRA
+    - color: emerald
+      scene: 🤖 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '날짜: 2026-12-16 (수), 참석: 시우. *이대로 등록할까요?*'}
+      caption: 12장 · 만들고 · 학습하고 · 비교하기
+    note: "학습은 *CPU 4코어로 22분*. 원래 모델은 그대로 두고 20MB 어댑터만 더합니다"
+
+  - file: p12-1-comic-when.png
+    kicker: 12-1 · 언제 파인튜닝하나
+    layout: comic
+    columns: 2
+    title: '"파인튜닝부터"는 *잠깐* — 4컷'
+    subtitle: J를 맞추고 싶은 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🧑‍💻 🔥
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'J가 형식을 안 지켜요. *당장 학습*시킬래요!'}
+      caption: 성급한 결정
+    - color: amber
+      scene: 🧔 📋
+      bubbles:
+      - {who: 🧔, side: left, text: '예시 *세 개*부터 넣어 봐.'}
+      caption: 형식은 프롬프트로
+    - color: cyan
+      scene: 🤖 📏
+      bubbles:
+      - {who: 🤖, side: right, text: '형식은 *100%*가 됐어요. 그런데 날짜는 18%예요.'}
+      caption: 남은 문제 · 날짜 이해
+    - color: emerald
+      scene: 🎯 🧮
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '날짜 이해만 *학습*하고, 요일 계산은 *코드*로!'}
+      caption: 좁은 일만 학습
+    note: "형식은 프롬프트, 지식은 RAG, 계산은 코드 — *그래도 안 되는 좁은 일*만 학습합니다"
+
+  - file: p12-1-compare-choose.png
+    kicker: 12-1 · 언제 파인튜닝하나
+    layout: cards
+    columns: 5
+    title: 바꾸고 싶은 것에 따라 *도구를* 고릅니다
+    subtitle: 이 책에서 쓴 방법과 장
+    cards:
+      - { icon: "💬", title: 말투·규칙, desc: "시스템 프롬프트\n*04-1*", color: cyan }
+      - { icon: "📐", title: 답의 모양, desc: "예시 · JSON 스키마\n*04-3*", color: indigo }
+      - { icon: "📚", title: 지식, desc: "문서 검색(RAG)\n*6장*", color: amber }
+      - { icon: "🧮", title: 계산, desc: "코드 · 도구\n*08-4 · 12-5*", color: emerald }
+      - { icon: "🎯", title: 좁고 반복되는 이해, desc: "파인튜닝(LoRA)\n*12-3*", color: pink }
+    note: "이 장에서도 형식은 *예시 3개*로 100%, 날짜 이해는 *학습*으로, 요일은 *코드*로 해결했습니다"
+
+  - file: p12-5-comic-compare.png
+    kicker: 12-5 · 전후 비교
+    layout: comic
+    columns: 2
+    title: 50%에 실망하기 전에 *틀린 것을 읽기* — 4컷
+    subtitle: 학습한 J를 시험하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📊 😞
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '학습했는데 모두 맞음이 *50%*뿐이에요.'}
+      caption: 첫 결과
+    - color: amber
+      scene: 🔍 📅
+      bubbles:
+      - {who: 🧔, side: left, text: '틀린 30개를 나눠 봐. *요일만 틀린 게* 25개네.'}
+      caption: 틀린 칸 나누기
+    - color: cyan
+      scene: 🧮 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '요일을 코드로 다시 계산하면 *87%*입니다.'}
+      caption: 계산은 코드로
+    - color: emerald
+      scene: 🔌 ↩️
+      bubbles:
+      - {who: 🤖, side: right, text: '어댑터를 끄면 *원래 답과 글자까지 같아요*. 언제든 되돌릴 수 있어요.'}
+      caption: 되돌리기 확인
+    note: "일정과 상관없는 질문 4개에서 *일정 카드로 답한 경우는 0번*이었습니다"
+
+  - file: p12-5-chart-compare.png
+    kicker: 12-5 · 전후 비교
+    layout: chart
+    kind: bar
+    height: 400
+    title: 학습한 0.6B가 *예시를 준 1.7B*보다 나았습니다
+    subtitle: '12_compare.py 실행 결과 (처음 보는 말투 60개 · 다섯 칸 모두 맞음 %)'
+    categories: ["A 0.6B 지시문", "B 0.6B 예시 3개", "C 1.7B 예시 3개", "D 0.6B + LoRA"]
+    max: 100
+    series:
+      - { name: "모두 맞음", data: [0, 12, 18, 50], color: indigo }
+      - { name: "요일 코드 보정 후", data: [2, 37, 45, 87], color: emerald }
+    note: "D가 틀린 30개 중 *25개는 요일만* 틀렸습니다. 연월일 오류는 1개"
