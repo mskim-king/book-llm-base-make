@@ -167,3 +167,15 @@ pages:
       id: 496504
       chapter: '07'
       why: 정답 기준을 정해 품질을 재는 또 다른 방법
+  13-1-deploy:
+  - to:
+    - book: ai
+      id: 507403
+      chapter: '09'
+      why: 경량 LLM을 사내에 올릴 때 검토할 점
+  13-4-on-device:
+  - to:
+    - book: ai
+      id: 507410
+      chapter: '09'
+      why: GPU·CPU 종류별 성능을 비교해 장비 고르기

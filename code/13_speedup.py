@@ -77,8 +77,8 @@ DOC = (
     "3. 신입 교육: 민호가 다음 주 수요일 오후에 1시간 동안 사내 도구 사용법을 안내하기로 함.\n"
     "4. 기타: 다음 회의는 2026-12-17 (목) 10:00, 3층 큰 회의실.\n"
 )
-TASK = ("아래 회의록을 한 글자도 빼지 말고 그대로 다시 적어 줘. 단, 날짜 2026-12-10 은 2026년 12월 10일로, "
-        "2026-12-17 은 2026년 12월 17일로 바꿔 줘. 설명 없이 회의록만 적어.\n\n" + DOC + " /no_think")
+TASK = ("[회의록]\n" + DOC + "\n[할 일] 위 회의록을 다시 적되, 날짜 '2026-12-10'은 '2026년 12월 10일'로, "
+        "'2026-12-17'은 '2026년 12월 17일'로 바꿔. 나머지는 그대로. /no_think")   # 지시를 문서 뒤에 둬야 1.7B 가 따랐음
 EXPECT = DOC.replace("2026-12-10", "2026년 12월 10일").replace("2026-12-17", "2026년 12월 17일")
 
 
@@ -88,8 +88,10 @@ def section3():
     print("\n[3] 추측 디코딩 (Qwen3-1.7B Q8, 회의록 날짜만 고쳐 쓰기, 프롬프트 조회 방식으로 초안 10토큰)")
     res = {}
     for name, draft in [("보통 디코딩", None), ("추측 디코딩", LlamaPromptLookupDecoding(num_pred_tokens=10))]:
-        llm = Llama(model_path=str(ROOT / "models" / "Qwen3-1.7B-Q8_0.gguf"), n_ctx=4096, n_threads=os.cpu_count(),
-                    verbose=False, seed=42, draft_model=draft)
+        # n_batch=n_ctx: llama-cpp-python 0.3.38 은 초안 토큰 기록용 버퍼를 n_batch(기본 512) 크기로 잡아서,
+        # 프롬프트+답이 512토큰을 넘으면 추측 디코딩이 멈춥니다(이 책에서 겪은 문제). 두 방식 모두 같은 값으로 맞춤.
+        llm = Llama(model_path=str(ROOT / "models" / "Qwen3-1.7B-Q8_0.gguf"), n_ctx=4096, n_batch=4096,
+                    n_threads=os.cpu_count(), verbose=False, seed=42, draft_model=draft)
         llm.create_chat_completion([{"role": "user", "content": "안녕 /no_think"}], max_tokens=4)   # 예열
         llm.reset()
         t = time.perf_counter()
@@ -101,7 +103,8 @@ def section3():
         del llm
     print("  두 답이 같은가:", res["보통 디코딩"] == res["추측 디코딩"])
     clean = res["추측 디코딩"].replace("<think>", "").replace("</think>", "").strip()
-    print("  바르게 고쳤나(기대한 회의록과 같은가):", clean.split() == EXPECT.split())
+    body = clean.removeprefix("[회의록]").strip()
+    print("  바르게 고쳤나(기대한 회의록과 같은가):", body.split() == EXPECT.split())
     print("  답 앞부분:", clean[:90].replace("\n", " | "))
 
 

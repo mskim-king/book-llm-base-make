@@ -2842,8 +2842,8 @@ diagrams:
     layout: hud
     title: J를 *늘 켜 둡니다*
     subtitle: 배치 · 서빙 엔진 · 캐시 · 비용 · 버전 관리 — *CPU 4코어에서 직접 재 보기*
-    status: ["운영 준비 중… 13장 / 17장", "켜진 모듈 10 · *운영* + 맞춤 학습 + 눈 + 귀와 입 + 스스로 일하기 + 손 + 기억 + 두뇌 팀"]
-    core: { label: J, sub: "여덟 분 질문, 같이 처리할게요" }
+    status: ["운영 준비 중… 13장 / 17장", "켜진 모듈 10 · *운영* 추가"]
+    core: { label: J, sub: "같이 처리할게요" }
     modules:
       - { icon: "🖥️", title: 운영, desc: "내 PC · 집 서버 · 사내 서버\n*연속 배치*로 함께 쓰기", tag: "13장", now: true }
       - { icon: "⚡", title: 속도, desc: "KV 캐시 · 프롬프트 캐시\n추측 디코딩", tag: "13-3" }
@@ -2852,3 +2852,232 @@ diagrams:
       - { icon: "📚", title: 기억, desc: "대화·문서 기억\n근거 인용", tag: "06·07장" }
       - { icon: "🛡️", title: 안전장치, desc: "등록부 · 시험 통과해야 교체\n*한 줄 되돌리기*", tag: "13-6", warn: true }
     note: "새로 받는 모델은 없습니다. 3·12장에서 받은 *Qwen3 0.6B·1.7B·4B*를 그대로 씁니다"
+
+  - file: ch13-comic-intro.png
+    kicker: 13장 · 띄우고 운영하기
+    layout: comic
+    columns: 2
+    title: 노트북을 덮으면 *J도 잠듭니다* — 4컷
+    subtitle: 팀원들에게 J를 소개한 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 💻 😴
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '하린 씨 퇴근하니까 *J가 대답을 안 해요*.'}
+      caption: 노트북 속 J
+    - color: amber
+      scene: 👥 ⏳
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '여덟 명이 한꺼번에 물으니 *20초째* 기다려요.'}
+      caption: 몰리는 시간
+    - color: cyan
+      scene: 🖥️ ⚡
+      bubbles:
+      - {who: 🧔, side: left, text: '어디에 둘지, *같이 계산*할지, 캐시로 *다시 계산 안 할지* 정하자.'}
+      caption: 배치 · 서빙 · 캐시
+    - color: emerald
+      scene: 💰 🔖
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '비용도 계산하고, 바꿀 땐 *시험 통과한 모델만*!'}
+      caption: 13장 · 늘 켜 두는 J
+    note: "이 장의 모든 측정은 *CPU 4코어*에서 했습니다. GPU 서버 실험은 하지 않았습니다"
+
+  - file: p13-1-comic-deploy.png
+    kicker: 13-1 · 배치
+    layout: comic
+    columns: 2
+    title: 포트 포워딩 대신 *VPN과 사내 서버* — 4컷
+    subtitle: J를 어디에 둘지 고민하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🌐 🚪
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '공유기에서 *포트를 열면* 밖에서도 J를 쓸 수 있겠죠?'}
+      caption: 위험한 첫 생각
+    - color: amber
+      scene: 🔐 🧱
+      bubbles:
+      - {who: 🧔, side: left, text: '인터넷 누구나 두드려. *localhost부터*, 넓힐 땐 키와 VPN.'}
+      caption: 문을 하나씩
+    - color: cyan
+      scene: 🏠 📦
+      bubbles:
+      - {who: 🤖, side: right, text: '혼자 쓰는 J는 *집 미니 PC*에서, VPN으로만 들어오세요.'}
+      caption: 집 서버
+    - color: emerald
+      scene: 🏢 🤝
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '회사 자료를 쓰는 J는 *IT 담당자와 사내 서버*에!'}
+      caption: 사내 서버
+    note: "팀 8명이 하루 200번 물어도 계산은 *하루 6분*. 문제는 평균이 아니라 *몰릴 때*입니다"
+
+  - file: p13-1-cards-deploy.png
+    kicker: 13-1 · 배치
+    layout: cards
+    columns: 3
+    title: 쓰는 사람과 시간에 따라 *자리를* 고릅니다
+    subtitle: 세 가지 배치와 맞는 서버
+    cards:
+      - { icon: "💻", title: 내 PC, desc: "나 혼자 · 쓸 때만\nlocalhost · *llama.cpp*", color: cyan }
+      - { icon: "🏠", title: 집 서버, desc: "24시간 · 밖에서는 VPN\n*API 키* · 자동 재시작", color: amber }
+      - { icon: "🏢", title: 사내 서버, desc: "팀 · 로그인 · HTTPS\n*연속 배치 서버* · IT 승인", color: indigo }
+    note: "어디에 두든 시작은 *localhost*. 범위를 넓힐 때마다 *문을 하나씩* 더 답니다"
+
+  - file: p13-3-comic-speedup.png
+    kicker: 13-3 · 속도 높이기
+    layout: comic
+    columns: 2
+    title: 같은 계산을 *두 번 하지 않는* J — 4컷
+    subtitle: 일정표를 넣고 느려진 J를 살피는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📋 🐢
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '일정표를 넣었더니 질문마다 *5초씩* 걸려요.'}
+      caption: 매번 다시 읽기
+    - color: amber
+      scene: 🔁 💾
+      bubbles:
+      - {who: 🧔, side: left, text: '바뀌지 않는 앞부분은 *한 번만 읽고* 저장해 둬.'}
+      caption: 프롬프트 캐시
+    - color: cyan
+      scene: ⚡ ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '두 번째 질문부터 *0.15초*에 시작해요.'}
+      caption: 33배 빠르게
+    - color: emerald
+      scene: 📝 🔮
+      bubbles:
+      - {who: 🤖, side: right, text: '베껴 쓰는 글은 다음 글자를 *미리 짐작*해서 확인할게요.'}
+      caption: 추측 디코딩
+    note: "자주 바뀌는 값(오늘 날짜·시각)은 *질문 쪽(뒤)*에 두어야 캐시가 깨지지 않습니다"
+
+  - file: p13-3-chart-speedup.png
+    kicker: 13-3 · 속도 높이기
+    layout: chart
+    kind: bar
+    height: 400
+    title: 프롬프트 캐시가 *가장 큰 차이*를 냈습니다
+    subtitle: '13_speedup.py 실행 결과 (걸린 시간, 초 · 짧을수록 빠름)'
+    categories: ["KV 캐시 (답 128토큰)", "프롬프트 캐시 (첫 토큰)", "추측 디코딩 (답 210토큰)"]
+    max: 40
+    series:
+      - { name: "쓰지 않음", data: [34.6, 5.14, 9.8], color: pink }
+      - { name: "씀", data: [9.2, 0.15, 6.4], color: emerald }
+    note: "세 방법 모두 *답은 글자까지 같았습니다*. 계산을 아낄 뿐 결과를 바꾸지 않습니다"
+
+  - file: p13-4-comic-device.png
+    kicker: 13-4 · 온디바이스
+    layout: comic
+    columns: 2
+    title: 작은 기기에서는 *모델 크기가 먼저* — 4컷
+    subtitle: 비행기 안에서 J를 쓰고 싶은 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: ✈️ 🔋
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '배터리를 아끼려고 *코어를 줄였더니*…'}
+      caption: 작은 기기 흉내
+    - color: amber
+      scene: 🐢 🧠
+      bubbles:
+      - {who: 🤖, side: right, text: '1.7B는 1코어에서 *초당 7.2토큰*이에요.'}
+      caption: 큰 모델은 느림
+    - color: cyan
+      scene: 🐇 🧠
+      bubbles:
+      - {who: 🤖, side: right, text: '0.6B는 *초당 16.8토큰*. 메모 정리엔 충분해요.'}
+      caption: 작은 모델은 쓸 만함
+    - color: emerald
+      scene: 🔌 ⚙️
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '비행기 모드엔 0.6B, *전원 꽂으면* 1.7B로!'}
+      caption: 상황별로 나누기
+    note: "NPU는 대개 *양자화된 모델만* 받습니다. 쓰기 전에 기기·도구의 공식 문서를 확인하세요"
+
+  - file: p13-4-chart-threads.png
+    kicker: 13-4 · 온디바이스
+    layout: chart
+    kind: line
+    height: 400
+    title: 코어를 줄이면 *거의 비례해서* 느려졌습니다
+    subtitle: '13_on_device.py 실행 결과 (답 쓰기, 토큰/초)'
+    categories: ["코어 1개", "코어 2개", "코어 4개"]
+    max: 60
+    series:
+      - { name: "0.6B Q4 (378MB)", data: [12.6, 21.8, 34.9], color: amber }
+      - { name: "0.6B Q8 (610MB)", data: [16.8, 29.3, 51.2], color: emerald }
+      - { name: "1.7B Q8 (1,749MB)", data: [7.2, 13.7, 23.4], color: indigo }
+    note: "이 CPU에서는 *Q4가 Q8보다 느렸습니다*. 양자화는 내 기기에서 재 보고 고르세요"
+
+  - file: p13-5-comic-cost.png
+    kicker: 13-5 · 비용
+    layout: comic
+    columns: 2
+    title: '"로컬은 공짜"는 *반만 맞습니다* — 4컷'
+    subtitle: 서버를 사자고 말하기 전의 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🖥️ 💸
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'API 요금이 아까우니 *서버를 사면* 되겠죠?'}
+      caption: 첫 생각
+    - color: amber
+      scene: 🧮 ⚡
+      bubbles:
+      - {who: 🧔, side: left, text: '장비 값 나누기 + 전기 요금 vs *토큰 × 단가*. 계산해 봐.'}
+      caption: 같은 사용량으로
+    - color: cyan
+      scene: 📊 🤔
+      bubbles:
+      - {who: 🤖, side: right, text: '하루 200번이면 새 PC는 *본전까지 76개월*이에요.'}
+      caption: 혼자 쓰면
+    - color: emerald
+      scene: 🏠 ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '지금 쓰는 데스크톱이면 *전기 요금만*! 그걸로 할게요.'}
+      caption: 이미 있는 PC
+    note: "가격·전력은 *가정 값*입니다. 실제 고지서와 공식 가격표로 바꿔 계산하세요"
+
+  - file: p13-5-chart-cost.png
+    kicker: 13-5 · 비용
+    layout: chart
+    kind: line
+    height: 400
+    title: 하루 *500번*부터 새 PC가 더 쌌습니다
+    subtitle: '13_cost.py 실행 결과 (한 달 비용, 천 원 · 가격은 가정)'
+    categories: ["20", "100", "200", "500", "1000", "3000"]
+    max: 210
+    series:
+      - { name: "새 PC (장비+전기)", data: [26.6, 26.8, 26.9, 27.3, 27.9, 30.6], color: indigo }
+      - { name: "API", data: [1.4, 6.9, 13.8, 34.5, 69.0, 207.0], color: pink }
+    note: "가로축은 *하루 요청 수*. 이미 있는 PC라면 장비 값이 빠져 *월 약 1,900원(전기)*입니다"
+
+  - file: p13-6-comic-version.png
+    kicker: 13-6 · 버전 관리
+    layout: comic
+    columns: 2
+    title: 새 모델은 *시험을 통과해야* 들어옵니다 — 4컷
+    subtitle: 새 모델 소식을 들은 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📰 ✨
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '새로 나온 4B가 *훨씬 똑똑하대요*. 바로 바꿔요!'}
+      caption: 새 모델 소식
+    - color: amber
+      scene: 📒 🔏
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '먼저 *등록부*에 지문·라이선스·점수를 적고 같은 시험부터.'}
+      caption: 등록과 시험
+    - color: cyan
+      scene: ⏱️ ✋
+      bubbles:
+      - {who: 🤖, side: right, text: '4B는 45%지만 한 개에 *10초*. 시간 문턱에서 보류예요.'}
+      caption: 문턱
+    - color: emerald
+      scene: ↩️ ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '문제가 생기면 *한 줄로* 이전 버전으로 돌아갈게요.'}
+      caption: 되돌리기
+    note: "시험 20개의 *5%p 차이는 1문제*입니다. 시험을 늘리고 *여유 폭*을 두세요"

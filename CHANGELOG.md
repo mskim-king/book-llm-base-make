@@ -19,3 +19,4 @@
 - 2026-12-10 — 11장(장 페이지, 11-1~11-2·그림 6개·예제 11_*.py·j_vision.py·make_vision_samples.py와 가상 예제 그림 4장) 작성, 새 모델 Qwen3-VL 2B·4B(GGUF+mmproj), 교차 링크 2개 추가 (11장)
 - 2026-12-10 — 17-1 업데이트 노트 첫 공개: Solar 계열 성능 노트(업스테이지 모델 카드·기술 보고서·공식 블로그·콘솔 문서, Artificial Analysis 제3자 비교), 갱신 방법·갱신 기록, 그림 3개 (17장)
 - 2026-12-10 — 12장(장 페이지, 12-1~12-5·그림 12개·예제 12_*.py·j_finetune.py와 합성 데이터 sample_docs/finetune) 작성, 새 모델 Qwen3-0.6B(safetensors, LoRA·DPO), 교차 링크 2개 추가 (12장)
+- 2026-12-10 — 13장(장 페이지, 13-1~13-6·그림 13개·예제 13_*.py) 작성, 서버 2종(llama.cpp 서버·transformers serve 연속 배치) 실측, 교차 링크 2개 추가 (13장)
