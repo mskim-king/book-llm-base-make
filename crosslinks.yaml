@@ -95,3 +95,15 @@ pages:
       id: 511586
       chapter: '06'
       why: 개인정보 보유기간을 정하고 파기하는 절차
+  08-3-mcp:
+  - to:
+    - book: ai
+      id: 496535
+      chapter: '07'
+      why: 채팅 서비스에서 MCP로 도구를 잇는 방법(사용자 관점)
+  08-5-computer-use:
+  - to:
+    - book: ai
+      id: 496534
+      chapter: '07'
+      why: AI 에이전트가 무엇이고 어디까지 맡길 수 있는지
