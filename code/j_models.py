@@ -25,6 +25,11 @@ FILES = {
     # 6장: 임베딩·재정렬 모델
     "qwen3-embed-0.6b-q8": ("Qwen/Qwen3-Embedding-0.6B-GGUF", "Qwen3-Embedding-0.6B-Q8_0.gguf", "Apache-2.0 (Qwen 공식)"),
     "bge-reranker-m3-q8":  ("gpustack/bge-reranker-v2-m3-GGUF", "bge-reranker-v2-m3-Q8_0.gguf", "Apache-2.0 (원본 BAAI/bge-reranker-v2-m3)"),
+    # 11장: 사진을 보는 모델(멀티모달) — 본체 + 그림 해석기(mmproj) 두 파일이 한 쌍  (2026-12-10 확인)
+    "qwen3vl-2b-q4":     ("Qwen/Qwen3-VL-2B-Instruct-GGUF", "Qwen3VL-2B-Instruct-Q4_K_M.gguf", "Apache-2.0 (Qwen 공식)"),
+    "qwen3vl-2b-mmproj": ("Qwen/Qwen3-VL-2B-Instruct-GGUF", "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf", "Apache-2.0 (Qwen 공식)"),
+    "qwen3vl-4b-q4":     ("Qwen/Qwen3-VL-4B-Instruct-GGUF", "Qwen3VL-4B-Instruct-Q4_K_M.gguf", "Apache-2.0 (Qwen 공식)"),
+    "qwen3vl-4b-mmproj": ("Qwen/Qwen3-VL-4B-Instruct-GGUF", "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf", "Apache-2.0 (Qwen 공식)"),
 }
 
 

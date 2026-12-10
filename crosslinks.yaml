@@ -143,3 +143,15 @@ pages:
       id: 496565
       chapter: '04'
       why: 음성 같은 비정형 데이터를 가명처리하는 방법
+  11-1-multimodal:
+  - to:
+    - book: ai
+      id: 496197
+      chapter: '05'
+      why: 서비스형 이미지·영상 AI와 비교하기
+  11-2-receipts:
+  - to:
+    - book: pseudonym
+      id: 496565
+      chapter: '04'
+      why: 영수증·명함 같은 이미지 속 개인정보를 가명처리하는 방법
