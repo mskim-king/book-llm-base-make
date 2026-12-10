@@ -18,3 +18,4 @@ exempt:
 # diagrams.yaml 밖에서 만든 그림 중 허용할 파일 (예: 옛 버전 그림)
 extra_allowed_images:
   - p04-4-screenshot.png   # 04_chat_ui.py 실제 실행 화면 캡처(Playwright)
+  - p06-2-scan.png         # 06_scan_check.py 가 스캔본 PDF 에서 꺼낸 실제 그림

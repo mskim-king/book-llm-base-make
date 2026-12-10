@@ -1158,3 +1158,266 @@ diagrams:
     series:
       - { name: "사람 정답과 일치 (12개 중)", data: [9, 8, 6], color: indigo }
     note: "메일당 시간: 0.54초 · 0.74초 · 0.90초 — 학생과 비슷한 크기의 선생은 *가르칠 실력이 부족*했습니다"
+
+  # ───────────── 06장 · 비서의 기억 ①: 내 문서를 읽는 비서 ─────────────
+  - file: ch06-hud-memory.png
+    kicker: CHAPTER 06 · 비서의 기억 ①
+    layout: hud
+    title: J가 *내 문서*를 읽기 시작합니다
+    subtitle: 모으고 · 찾고 · 다시 줄 세우고 · *근거를 대며* 답하기
+    status: ["문서 기억 켜는 중… 6장 / 17장", "켜진 모듈 3/6 · *기억(문서)* + 두뇌 팀 + 대화"]
+    core: { label: J, sub: "어디에 적혀 있었냐면요…" }
+    modules:
+      - { icon: "📚", title: 기억(문서), desc: "메모·메일·일정·PDF\n*찾아서* 근거로 답함", tag: "06장", now: true }
+      - { icon: "🧠", title: 두뇌 팀, desc: "라우터·답변·검증\n로컬·클라우드", tag: "05장" }
+      - { icon: "💬", title: 대화, desc: "규칙·맥락 창·JSON\n채팅 화면·API", tag: "04장" }
+      - { icon: "🗂️", title: 기억(대화), desc: "무엇을 기억할지\n시간·관계·잊기", tag: "07장", on: false }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n에이전트", tag: "08–09장", on: false }
+      - { icon: "🛡️", title: 안전장치, desc: "자료에 없으면\n*모른다고* 말하기", tag: "14장", warn: true }
+    note: "이 장의 문서는 모두 가상입니다. 임베딩·재정렬 모델 두 개(각 약 0.64GB)와 비교용 Qwen3-4B(2.5GB)를 새로 받습니다"
+
+  - file: ch06-comic-intro.png
+    kicker: 06장 · 내 문서를 읽는 비서
+    layout: comic
+    columns: 2
+    title: 비서가 *모르는 걸 지어낼 때* — 4컷
+    subtitle: 06_cite.py 의 '자료 없이 물었을 때' 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🦷 📅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'J, 다음 *치과 예약* 언제야?'}
+      caption: 질문 · 내 일정
+    - color: pink
+      sfx: 땡!
+      scene: 🤖 ❓
+      bubbles:
+      - {who: 🤖, side: right, text: '오전 10시에 있습니다. (*실제는 18일 오후 4시*)'}
+      caption: 함정 · 그럴듯한 지어내기
+    - color: amber
+      scene: 📂 🔎
+      bubbles:
+      - {who: 🧔, side: left, text: '모델은 네 일정을 *본 적이 없어*. 문서를 *찾아서* 같이 줘야지.'}
+      caption: 처방 · 찾아서 넣기(RAG)
+    - color: emerald
+      scene: 📎 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '12월 18일(금) 오후 4시예요. *근거: schedule_2026-12.csv*'}
+      caption: 6장 · 찾고 · 근거 대며 답하기
+    note: 2장의 '검색 증강(RAG)' 패턴을 이 장에서 직접 만듭니다
+
+  - file: p06-1-quest-pipeline.png
+    kicker: 06-1 · 내 문서 모으기와 정리
+    layout: quest
+    columns: 4
+    start_label: 내 문서
+    goal_label: 조각!
+    title: 흩어진 문서가 *검색할 수 있는 조각*이 되기까지
+    subtitle: 형식마다 읽는 방법이 다르고, *출처와 날짜*를 꼭 붙여 둡니다
+    stages:
+      - { icon: "📥", title: 읽기, desc: "md·eml·csv·PDF\n형식마다 *읽는 법*이 다름", color: cyan }
+      - { icon: "🧹", title: 정리, desc: "PDF 띄어쓰기 고치기\n표 한 줄 → *문장 한 줄*", color: indigo }
+      - { icon: "🏷️", title: 꼬리표, desc: "종류·날짜·파일 이름\n*출처*를 붙임", color: amber }
+      - { icon: "✂️", title: 조각내기, desc: "200자씩, 50자 겹침\n문단·마침표에서 자름", xp: "06_collect.py", color: emerald }
+    note: "실행 결과: 문서 12개 → 조각 15개 · 그림만 든 스캔본 PDF 1개는 *글자를 못 꺼내 건너뜀*(6-2)"
+
+  - file: p06-2-chat-scan.png
+    kicker: 06-2 · 문서 이해 모델
+    layout: chat
+    title: 영수증 PDF인데 *글자가 0자*래요
+    subtitle: 스캔본은 PDF 안에 글자가 아니라 *그림*이 들어 있습니다 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 치과 영수증 PDF를 넣었는데 06_collect.py 가 *글자를 하나도 못 꺼냈대요*.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 스캔본이라 그래. 사람 눈엔 글자지만 파일 안에는 *그림 한 장*뿐이야.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 그럼 그림에서 글자를 읽어 줄 모델이 필요하겠네요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 응. *OCR*이나 *문서 이해 모델(VLM)*이 할 일이야. 표 구조까지 살리려면 VLM이나 문서 파싱 API를 쓰고.
+    - name: 비서 J
+      avatar: 🤖
+      text: 먼저 *글자 수와 그림 수*를 세서 어떤 파일이 스캔본인지 골라 드릴게요!
+
+  - file: p06-2-cards-readers.png
+    kicker: 06-2 · 문서 이해 모델
+    layout: cards
+    columns: 2
+    title: 문서에서 글자를 꺼내는 *네 가지 길*
+    subtitle: 파일이 어떤 모양인지에 따라 고릅니다 (2026-12-10 확인)
+    cards:
+      - { icon: "📄", title: "텍스트 추출 (pypdf)", desc: "글자가 든 PDF에 적합\n*스캔본·그림 속 글자는 못 읽음*", color: cyan }
+      - { icon: "🔤", title: "OCR (예: Tesseract)", desc: "그림에서 글자를 읽음\n표·단 구조는 *따로 복원*해야 함", color: indigo }
+      - { icon: "👁️", title: "문서 VLM (예: Qwen2.5-VL)", desc: "글자·표·차트·배치를 함께 이해\n영수증·서식을 *JSON으로* 뽑기", color: violet }
+      - { icon: "☁️", title: "문서 파싱 API (예: Upstage)", desc: "HTML·Markdown으로 변환, 표 인식\n*파일이 밖으로 나감* → 약관 확인", color: amber }
+    note: "이 책은 먼저 '글자 수·그림 수'로 스캔본을 골라냅니다(06_scan_check.py). 그림 이해는 11장에서 직접 해 봅니다"
+
+  - file: p06-3-comic-meaning.png
+    kicker: 06-3 · 임베딩과 벡터 검색
+    layout: comic
+    columns: 2
+    title: 낱말이 달라도 *뜻으로 찾기* — 4컷
+    subtitle: 06_vector.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🦷 ❓
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '"이가 아파서 다니는 병원"이라고 물으면 *치과*를 찾을까요?'}
+      caption: 질문 · 낱말이 안 겹침
+    - color: indigo
+      scene: 🔢 📍
+      bubbles:
+      - {who: 🧔, side: left, text: '문장을 *숫자 1024개*로 바꾸면, 뜻이 비슷한 문장끼리 *가까이* 모여.'}
+      caption: 원리 · 임베딩
+    - color: emerald
+      scene: 🎯 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '일정표와 건강 메모가 *1·2등*이에요!'}
+      caption: 성공 · 뜻으로 찾음
+    - color: pink
+      sfx: 앗!
+      scene: 🔢 ❌
+      bubbles:
+      - {who: 🧔, side: left, text: '대신 *HL-2025-00931* 같은 번호는 약해. 보험 요약서가 *3등*이었어.'}
+      caption: 한계 · 코드·번호
+    note: 질문 14개 중 1등에 정답 10개, 3등 안에 정답 14개(지시문 붙임)
+
+  - file: p06-3-chart-instruct.png
+    kicker: 06-3 · 임베딩과 벡터 검색
+    layout: chart
+    kind: bar
+    height: 400
+    title: 질문 앞 *지시문 한 줄*의 효과
+    subtitle: '06_vector.py 실행 결과 (질문 14개, Qwen3-Embedding-0.6B)'
+    categories: ["지시문 없음", "지시문 붙임"]
+    max: 14
+    series:
+      - { name: "1등에 정답", data: [10, 10], color: indigo }
+      - { name: "3등 안에 정답", data: [13, 14], color: emerald }
+    note: "1등은 그대로였고 *3등 안*이 13 → 14로 늘었습니다. 틀린 질문의 종류는 바뀌었습니다(난방 ↔ 신경 치료)"
+
+  - file: p06-4-quest-hybrid.png
+    kicker: 06-4 · 하이브리드 검색과 재정렬
+    layout: quest
+    columns: 4
+    start_label: 질문
+    goal_label: 3조각!
+    title: 두 검색기의 *장점을 합치는* 길
+    subtitle: 낱말이 같은지(BM25)와 뜻이 비슷한지(벡터)를 *둘 다* 봅니다
+    stages:
+      - { icon: "🔤", title: BM25, desc: "낱말·번호가 *같은* 조각\n코드 검색에 강함", color: cyan }
+      - { icon: "🧭", title: 벡터, desc: "뜻이 *비슷한* 조각\n바꿔 말한 질문에 강함", color: indigo }
+      - { icon: "🤝", title: RRF로 합치기, desc: "순위만 보고 합산\n점수 단위가 달라도 OK", color: amber }
+      - { icon: "🏅", title: 재정렬, desc: "후보 5개를 질문과 *한 쌍씩*\n다시 채점해 줄 세움", xp: "06_hybrid.py", color: emerald }
+    note: "실행 결과: 1등 정답 BM25 12 · 벡터 10 · RRF 12 · *RRF+재정렬 13* (14개 중), 재정렬은 질문당 0.86초"
+
+  - file: p06-4-chart-methods.png
+    kicker: 06-4 · 하이브리드 검색과 재정렬
+    layout: chart
+    kind: bar
+    height: 400
+    title: 검색 방법별 *정답을 찾은 질문 수*
+    subtitle: '06_hybrid.py 실행 결과 (질문 14개, 같은 조각 15개)'
+    categories: ["BM25", "벡터", "RRF", "RRF+재정렬"]
+    max: 14
+    series:
+      - { name: "1등에 정답", data: [12, 10, 12, 13], color: indigo }
+      - { name: "3등 안에 정답", data: [13, 14, 13, 14], color: emerald }
+    note: "남은 1개는 *KX-200 출시일*: 옛 회의록(3월 10일)과 새 회의록(2월 24일)이 모두 비슷해 보이는 문제 → 6-5에서 날짜 규칙으로"
+
+  - file: p06-5-comic-reader.png
+    kicker: 06-5 · 근거를 인용하며 답하기
+    layout: comic
+    columns: 2
+    title: 찾기는 했는데 *읽지를 못했다* — 4컷
+    subtitle: 06_cite.py 실행 결과를 만화로 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 📎📎📎 🤖
+      bubbles:
+      - {who: 🧔, side: left, text: '검색은 *정답 조각을 다 찾았어*. 이제 1.7B가 읽고 답하면 돼.'}
+      caption: 기대 · 검색 성공
+    - color: pink
+      sfx: 엥?
+      scene: 🤖 🙅
+      bubbles:
+      - {who: 🤖, side: right, text: '"자료에서 찾지 못했습니다." (*자료 안에 답이 있는데도*)'}
+      caption: 함정 · 읽기 실패 6/14
+    - color: amber
+      scene: 🔀 🧾
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'JSON에서 *answer를 먼저* 쓰게 했더니 8/14로 올랐어요.'}
+      caption: 개선 · 키 순서
+    - color: emerald
+      scene: 🧠⬆️ ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '읽는 모델을 *4B*로 바꾸니 11/14. 대신 *세 배* 느려졌어요.'}
+      caption: 정리 · 읽는 쪽이 병목
+    note: 문서에 없는 질문(여권 만료일)에는 세 경우 모두 '찾지 못했습니다'라고 바르게 답했습니다
+
+  - file: p06-5-chart-readers.png
+    kicker: 06-5 · 근거를 인용하며 답하기
+    layout: chart
+    kind: bar
+    height: 400
+    title: 같은 검색, *읽는 쪽*만 바꿨을 때
+    subtitle: '06_cite.py 실행 결과 (질문 14개, 찾은 3조각을 주고 답과 출처를 JSON으로)'
+    categories: ["1.7B · found 먼저", "1.7B · answer 먼저", "4B(Q4) · answer 먼저"]
+    max: 14
+    series:
+      - { name: "답 맞음", data: [6, 8, 11], color: indigo }
+      - { name: "인용 맞음", data: [6, 10, 12], color: emerald }
+    note: "질문당 시간(검색+재정렬+답): 7.4초 · 6.8초 · *19.1초* — CPU 4코어 기준"
+
+  - file: p06-6-compare-long.png
+    tone: neutral
+    kicker: 06-6 · 긴 문맥 vs RAG
+    layout: compare
+    title: 통째로 넣기 vs *찾아서 넣기*
+    left:
+      title: 📚 통째로 (문서 12개 전부)
+      items:
+        - "프롬프트 *2,164토큰*"
+        - "1.7B 7/14 · 4B 7/14"
+        - "첫 질문 느림(4B 48초), 다음부터 빠름(6.2초) — *앞부분 재사용*"
+        - "문서가 늘면 *문맥 창을 넘음*"
+    right:
+      title: 🔎 RAG (찾은 3조각)
+      items:
+        - "프롬프트 *607토큰*"
+        - "1.7B 8/14 · 4B *11/14*"
+        - "질문마다 검색·재정렬·읽기(4B 15.3초)"
+        - "문서가 늘어도 *넣는 양은 그대로*"
+    note: "06_long_context.py 실행 결과. 문서가 적고 질문이 많으면 통째로가 빠를 수 있지만, 이 실험에선 정확도가 RAG보다 낮았습니다"
+
+  - file: p06-6-chat-long.png
+    kicker: 06-6 · 긴 문맥 vs RAG
+    layout: chat
+    title: 문맥 창이 크면 *다 넣으면* 되지 않아요?
+    subtitle: 긴 문맥과 RAG는 경쟁이 아니라 *조합*입니다 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 요즘 모델은 문맥이 엄청 길잖아요. 검색 없이 문서를 *다 넣으면* 안 돼요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 해 봤지. 문서 12개를 다 넣었더니 4B가 *7/14*, 찾은 3조각만 줬을 땐 *11/14*였어.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 더 많이 줬는데 더 못 맞혔다고요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 관련 없는 글이 많으면 모델이 *엉뚱한 곳*을 보기 쉬워. 긴 글 *가운데*에 있는 정보를 잘 못 쓴다는 연구도 있고.
+    - name: 비서 J
+      avatar: 🤖
+      text: 꼭 필요한 조각만 골라 드릴게요. 그래도 *통째로가 나은 경우*도 있어요!
