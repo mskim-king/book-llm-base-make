@@ -3081,3 +3081,20 @@ diagrams:
       - {who: 🤖, side: right, text: '문제가 생기면 *한 줄로* 이전 버전으로 돌아갈게요.'}
       caption: 되돌리기
     note: "시험 20개의 *5%p 차이는 1문제*입니다. 시험을 늘리고 *여유 폭*을 두세요"
+
+  # ── 14장 믿을 수 있는 비서 만들기 ─────────────────────────────
+  - file: ch14-hud-trust.png
+    kicker: CHAPTER 14 · 믿을 수 있는 비서
+    layout: hud
+    title: J를 *믿을 수 있게* 만듭니다
+    subtitle: 평가 세트 · LLM 심판 · 환각 경보 · 주입 방어 · 개인정보 · 추적 — *재고, 막고, 기록하기*
+    status: ["점검 중… 14장 / 17장", "켜진 모듈 11 · *점검* 추가"]
+    core: { label: J, sub: "모르면 모른다고 할게요" }
+    modules:
+      - { icon: "📏", title: 점검, desc: "평가 세트 28문항\n*모름·전제 오류*까지", tag: "14장", now: true }
+      - { icon: "⚖️", title: 심판, desc: "LLM 심판의\n*치우침* 알기", tag: "14-2" }
+      - { icon: "🔔", title: 환각 경보, desc: "근거 대조\n다시 묻기", tag: "14-3" }
+      - { icon: "🖥️", title: 운영, desc: "서빙 · 캐시 · 버전", tag: "13장" }
+      - { icon: "🔍", title: 추적, desc: "구간별 기록\n*느린 곳·틀린 곳*", tag: "14-6" }
+      - { icon: "🛡️", title: 안전장치, desc: "주입 방어 · 개인정보 가리기\n*코드로 막기*", tag: "14-4·5", warn: true }
+    note: "새로 받는 모델은 없습니다. 3·6장의 *Qwen3 1.7B·4B*와 검색 색인을 그대로 씁니다"
