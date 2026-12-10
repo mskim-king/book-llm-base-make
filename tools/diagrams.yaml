@@ -2475,3 +2475,58 @@ diagrams:
       - { name: "2B", data: [3, 2, 6, 5], color: cyan }
       - { name: "4B", data: [3, 4, 5, 6], color: indigo }
     note: "합 16/22칸(81.9초) vs 18/22칸(117.0초). *금액·합계는 두 모델 모두 정확*했습니다"
+
+  # ───────── 17장 ─────────
+  - file: p17-1-chat-bench.png
+    kicker: 17-1 · 업데이트 노트
+    layout: chat
+    title: "벤치마크 숫자는 *출처와 날짜*와 함께"
+    subtitle: Solar 성능 자료를 정리하는 하린 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 이상해요. 제3자 지수에서는 작은 *Mini 4.5가 24점*, 큰 Pro 4가 14점이에요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 지수 버전과 재는 문제가 바뀌면 순위도 바뀌어. 그래서 *잰 곳과 날짜*를 꼭 같이 적는 거야.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 업스테이지 발표 표에서는 한국어 법률·의료 점수가 다 올랐던데요?
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 대부분 *직접 잰 값*이야. 같은 표 안의 숫자끼리만 비교하고, 내 일은 내 평가 세트로 재.
+    - name: 비서 J
+      avatar: 🤖
+      text: 새 발표가 나오면 표를 고치고 *갱신 기록*에 한 줄 남기겠습니다.
+
+  - file: p17-1-timeline-solar.png
+    kicker: 17-1 · 업데이트 노트
+    layout: timeline
+    title: Solar 계열, *공개 모델과 API*로 나뉘었습니다
+    subtitle: 업스테이지 논문·모델 카드·공식 문서 기준 (2026-12-10 확인)
+    events:
+      - { date: "2023-12", title: SOLAR 10.7B, desc: "깊이 확장(DUS) 논문\n공개 가중치 · 4K", color: cyan }
+      - { date: "2026-01", title: Solar Open 100B, desc: "102B / 활성 12B\n128K · *A100 × 4*", color: indigo }
+      - { date: "2026-07", title: Solar Open 2, desc: "250B / 활성 15B\n*1M 문맥* · H200 × 4", color: indigo }
+      - { date: "2026-08", title: Solar Pro 4, desc: "API · 512K\n*에이전트 작업* 주력", color: amber }
+      - { date: "2026-12", title: Solar Mini 4.5, desc: "API · 34B / 활성 3B\n*빠르고 싼* 에이전트용", color: emerald }
+    note: "공개 모델은 GPU 여러 장이 필요해 *이 책에서는 API로만* 다룹니다"
+
+  - file: p17-1-chart-korean.png
+    kicker: 17-1 · 업데이트 노트
+    layout: chart
+    kind: bar
+    height: 400
+    title: 한국어 전문 벤치마크, *8~15점* 올랐습니다
+    subtitle: '업스테이지 발표 자료 (Open 2 모델 카드 · Pro 4 블로그 · Mini 4.5 블로그), 점수 높을수록 좋음'
+    categories: ["KMMLU-Pro", "KBL(법률)", "KorMedMCQA(의료)"]
+    max: 100
+    series:
+      - { name: "Open 100B", data: [64.0, 65.5, 84.4], color: slate }
+      - { name: "Open 2", data: [78.4, 75.5, 93.0], color: indigo }
+      - { name: "Pro 4", data: [79.2, 77.5, 93.2], color: amber }
+      - { name: "Mini 4.5", data: [75.8, 78.5, 92.3], color: emerald }
+    note: "출처가 다른 표를 모은 것이라 *같은 조건의 비교는 아닙니다*. 2026-12-10 기준"

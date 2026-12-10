@@ -59,3 +59,5 @@
 - [11. 보고 이해하는 비서](pages/11-vision.md)
   - [11-1. 🔥 멀티모달 모델: 사진·화면·문서를 보는 비서](pages/11-1-multimodal.md)
   - [11-2. 영수증·명함·화이트보드 읽어서 정리하기](pages/11-2-receipts.md)
+- [17. 최신 동향](pages/17-trends.md)
+  - [17-1. 모델·도구·플랫폼 업데이트 노트](pages/17-1-updates.md)
