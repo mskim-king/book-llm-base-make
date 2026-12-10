@@ -125,3 +125,21 @@ pages:
       id: 512547
       chapter: '11'
       why: 에이전트가 할 수 있는 행동(액션)을 온톨로지로 정의하는 방법
+  10-1-stt:
+  - to:
+    - book: ai
+      id: 496878
+      chapter: '10'
+      why: 서비스형 회의·받아쓰기 AI와 비교하기
+  10-2-tts:
+  - to:
+    - book: ai
+      id: 496877
+      chapter: '10'
+      why: 서비스형 음성·음악 AI 살펴보기
+  10-3-wake-word:
+  - to:
+    - book: pseudonym
+      id: 496565
+      chapter: '04'
+      why: 음성 같은 비정형 데이터를 가명처리하는 방법
