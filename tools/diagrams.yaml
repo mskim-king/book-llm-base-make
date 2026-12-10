@@ -2140,3 +2140,208 @@ diagrams:
     series:
       - { name: "필수 항목", data: [4, 4, 7], color: indigo }
     note: "시간은 49.3초 · 73.3초 · 75.8초. 검토 에이전트는 *B·C 모두 '문제없음'*이라고 했습니다"
+
+  # ───────── 10장 ─────────
+  - file: ch10-hud-voice.png
+    kicker: CHAPTER 10 · 말하고 듣는 비서
+    layout: hud
+    title: J가 *말하고 듣습니다*
+    subtitle: 받아쓰기 · 목소리 · 호출어 · *첫 소리까지 3초*대 — 모두 CPU에서
+    status: ["목소리 켜는 중… 10장 / 17장", "켜진 모듈 7 · *귀와 입* + 스스로 일하기 + 손 + 기억 + 두뇌 팀"]
+    core: { label: J, sub: "네, 말씀하세요" }
+    modules:
+      - { icon: "🎙️", title: 귀와 입, desc: "받아쓰기·목소리·호출어\n*소리는 내 컴퓨터 안에서*", tag: "10장", now: true }
+      - { icon: "🧭", title: 스스로 일하기, desc: "계획·그래프·협업\n검사는 코드로", tag: "09장" }
+      - { icon: "🛠️", title: 손, desc: "도구 호출·MCP\n바꾸는 일은 확인 후", tag: "08장" }
+      - { icon: "📚", title: 기억, desc: "대화·문서 기억\n근거 인용", tag: "06·07장" }
+      - { icon: "🧠", title: 두뇌 팀, desc: "라우터·답변·검증\n로컬·클라우드", tag: "05장" }
+      - { icon: "🛡️", title: 안전장치, desc: "늘 듣는 기계의 예절\n*호출 전 소리는 버리기*", tag: "10-3", warn: true }
+    note: "새로 받는 모델: Whisper tiny·base·small(faster-whisper)과 Supertonic 3. 마이크 없이 합성 음성으로 시험합니다"
+
+  - file: ch10-comic-intro.png
+    kicker: 10장 · 말하고 듣는 비서
+    layout: comic
+    columns: 2
+    title: 글로만 대화하던 비서에게 *귀와 입*을 — 4컷
+    subtitle: 설거지하면서 J를 부르고 싶은 하린 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🍳 🧽
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '손에 거품 묻었는데… *말로 물어보고* 싶다.'}
+      caption: 문제 · 손이 바쁠 때
+    - color: pink
+      sfx: 엥?
+      scene: 🤖 📝
+      bubbles:
+      - {who: 🤖, side: right, text: '"관리 드는 대팔"이 *무슨 뜻*인가요?'}
+      caption: 잡음 속 받아쓰기 실수
+    - color: amber
+      scene: 🎙️ 🔊
+      bubbles:
+      - {who: 🧔, side: left, text: '받아쓰기는 *small*, 숫자는 *읽는 말로*, 답은 *문장 단위*로.'}
+      caption: 처방 · 부품마다 재 보기
+    - color: emerald
+      scene: 🔊 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '12월 관리비는 *18만 4천 원*, 25일까지입니다.'}
+      caption: 10장 · 듣고 · 답하고 · 말하기
+    note: "이 장의 소리는 모두 내 컴퓨터 안에서 처리합니다. *목소리는 밖으로 나가지 않습니다*"
+
+  - file: p10-1-comic-stt.png
+    kicker: 10-1 · 음성 인식
+    layout: comic
+    columns: 2
+    title: 받아쓰기, *크기와 잡음*에 따라 — 4컷
+    subtitle: 환기팬을 켠 주방에서 (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🌀 🎙️
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: 'J야, 주간 회의 *12월 15일* 맞지?'}
+      caption: 잡음 속 질문
+    - color: pink
+      sfx: 7월?
+      scene: 🤖 🐣
+      bubbles:
+      - {who: 🤖, side: right, text: '(tiny) "주변에 있는 *7월 15일*"로 들었어요.'}
+      caption: tiny · 잡음에서 오류율 39.6%
+    - color: amber
+      scene: 📏 🔢
+      bubbles:
+      - {who: 🧔, side: left, text: '글자 오류율(CER)로 *재 보고* 골라. 모델을 small로 올려 봐.'}
+      caption: 처방 · 숫자로 비교
+    - color: emerald
+      scene: 🤖 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '(small) "12월 15일 화요일 *오전 10시*"로 들었어요.'}
+      caption: small · 잡음에서 7.1%
+    note: "그래도 small이 '25일'을 '95일'로 적은 적이 있습니다. *중요한 숫자는 되물어 확인*합니다"
+
+  - file: p10-1-chart-cer.png
+    kicker: 10-1 · 음성 인식
+    layout: chart
+    kind: bar
+    height: 400
+    title: 잡음 속에서는 *small만 버텼습니다*
+    subtitle: '10_stt.py 실행 결과 (문장 8개 · 글자 오류율 %, 낮을수록 좋음)'
+    categories: ["tiny", "base", "small"]
+    max: 40
+    series:
+      - { name: "깨끗 F1", data: [12.5, 13.2, 5.8], color: cyan }
+      - { name: "깨끗 M1", data: [11.7, 9.5, 8.1], color: indigo }
+      - { name: "잡음 5dB F1", data: [39.6, 22.2, 7.1], color: pink }
+    note: "속도(RTF)는 tiny 0.09 · base 0.14 · small 0.29 — *small도 10초 말을 3초 안에* 받아씁니다"
+
+  - file: p10-2-chat-voice.png
+    kicker: 10-2 · 음성 합성
+    layout: chat
+    title: "목소리보다 먼저 *알아들을 수 있게*"
+    subtitle: 숫자와 기호는 *읽는 말로* 바꿔서 (가상의 대화)
+    chat_title: 💬 하린 · 민호 선배
+    messages:
+    - name: 하린
+      avatar: 🧑‍💻
+      text: J 목소리를 F5로 정했는데, "12/15(화) 10:00"을 읽으니 *시위의 보호화*처럼 들려요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 기호는 모델이 어떻게 읽을지 몰라. 소리로 내기 직전에 *"12월 15일 화요일 오전 10시"*로 바꿔.
+    - name: 하린
+      avatar: 🧑‍💻
+      text: 듣기 좋은지는 어떻게 재요? 제 귀만 믿기엔 불안해서요.
+    - name: 민호 선배
+      avatar: 🧔
+      side: right
+      text: 만든 소리를 받아쓰기 모델로 *다시 받아써* 봐. 정답과 다르면 못 알아들은 거야.
+    - name: 비서 J
+      avatar: 🤖
+      text: 다듬은 글은 되받아쓰기에서 핵심 값이 대부분 그대로 나왔습니다.
+
+  - file: p10-2-chart-steps.png
+    kicker: 10-2 · 음성 합성
+    layout: chart
+    kind: bar
+    height: 400
+    title: 단계는 *4부터* 안정적이었습니다
+    subtitle: '10_tts.py 실행 결과 (F1 · 문장 4개 · 되받아쓰기 글자 오류율 %)'
+    categories: ["단계 2", "단계 4", "단계 8", "단계 16"]
+    max: 20
+    series:
+      - { name: "되받아쓰기 CER(%)", data: [18.3, 0, 0, 0], color: pink }
+      - { name: "합성 RTF ×10", data: [0.77, 1.28, 2.17, 3.89], color: indigo }
+    note: "단계 2는 시작 잡음(seed)만 바꿔도 *18~33%*로 흔들렸습니다. RTF는 보기 쉽게 10을 곱했습니다"
+
+  - file: p10-3-comic-wake.png
+    kicker: 10-3 · 호출어
+    layout: comic
+    columns: 2
+    title: "'제이야'와 *'제이슨이'* 사이 — 4컷"
+    subtitle: 늘 듣고 있는 거실의 J (가상의 장면)
+    panels:
+    - color: cyan
+      scene: 🛋️ 🗣️
+      bubbles:
+      - {who: 👦, side: left, text: '누나, *제이슨이* 내일 온대.'}
+      caption: 호출이 아닌 말
+    - color: pink
+      sfx: 네?!
+      scene: 🤖 💡
+      bubbles:
+      - {who: 🤖, side: right, text: '"재이스니"… *한 글자 차이*니까 부르신 거죠?'}
+      caption: 잘못 깨어남
+    - color: amber
+      scene: 📈 🔇
+      bubbles:
+      - {who: 🧔, side: left, text: '말소리 감지로 *말할 때만* 들어. CPU가 4분의 1로 줄어.'}
+      caption: 처방 · VAD로 거르기
+    - color: emerald
+      scene: 🤖 ⚖️
+      bubbles:
+      - {who: 🤖, side: right, text: '대신 *한 번 놓치면* 끝이에요. 못 들음과 잘못 깨어남 중 골라 주세요.'}
+      caption: 늘 받아쓰기 9/10 · VAD 7/10
+    note: "호출 전의 소리는 저장하지 말고 *바로 버립니다*. 깨어나면 불빛이나 소리로 알립니다"
+
+  - file: p10-3-chart-wake.png
+    kicker: 10-3 · 호출어
+    layout: chart
+    kind: bar
+    height: 400
+    title: 말소리 감지로 *CPU를 4분의 1*로
+    subtitle: '10_wake_word.py 실행 결과 (82초 · 호출 10번 · 다른 말 12번)'
+    categories: ["A 늘 받아쓰기", "B 말소리 감지"]
+    max: 25
+    series:
+      - { name: "호출 깨어남(10번 중)", data: [9, 7], color: emerald }
+      - { name: "잘못 깨어남", data: [1, 0], color: pink }
+      - { name: "소리 1분당 CPU(초)", data: [23.0, 6.3], color: indigo }
+    note: "하루 종일 켜 두면 A는 *CPU 코어 하나를 약 9시간*, B는 약 2.5시간 씁니다"
+
+  - file: p10-4-quest-pipeline.png
+    kicker: 10-4 · 실시간 음성 대화
+    layout: quest
+    columns: 4
+    start_label: 말 끝
+    goal_label: 첫 소리!
+    title: 첫 소리까지 *네 단계*를 지납니다
+    subtitle: 질문 1(끝 감지 800ms)의 *문장 단위* 시간
+    stages:
+      - { icon: "🔇", title: 말 끝 감지, desc: "0.8초 조용하면 끝\n*0.88초*", color: cyan }
+      - { icon: "📝", title: 받아쓰기, desc: "Whisper base\n0.51초", color: amber }
+      - { icon: "🧠", title: 첫 문장, desc: "Qwen3-1.7B 흘려 받기\n*1.68초*", color: indigo }
+      - { icon: "🔊", title: 첫 문장 소리, desc: "Supertonic 3\n0.68초", xp: "합계 3.75초", color: emerald }
+    note: "통째로 만들면 LLM 전체 5.38초 + TTS 전체 2.38초를 기다려 *9.15초*였습니다"
+
+  - file: p10-4-chart-latency.png
+    kicker: 10-4 · 실시간 음성 대화
+    layout: chart
+    kind: bar
+    height: 400
+    title: 문장 단위로 흘려보내면 *첫 소리가 빨라집니다*
+    subtitle: '10_realtime.py 실행 결과 (끝 감지 800ms · 말이 끝난 뒤 첫 소리까지 초)'
+    categories: ["질문 1(긴 답)", "질문 2", "질문 3(한 문장)"]
+    max: 10
+    series:
+      - { name: "통째로", data: [9.15, 2.95, 4.35], color: pink }
+      - { name: "문장 단위", data: [3.75, 2.88, 4.24], color: emerald }
+    note: "*답이 길수록* 차이가 큽니다. 한 문장짜리 답은 거의 그대로였습니다"
