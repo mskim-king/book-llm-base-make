@@ -3098,3 +3098,104 @@ diagrams:
       - { icon: "🔍", title: 추적, desc: "구간별 기록\n*느린 곳·틀린 곳*", tag: "14-6" }
       - { icon: "🛡️", title: 안전장치, desc: "주입 방어 · 개인정보 가리기\n*코드로 막기*", tag: "14-4·5", warn: true }
     note: "새로 받는 모델은 없습니다. 3·6장의 *Qwen3 1.7B·4B*와 검색 색인을 그대로 씁니다"
+
+  - file: ch14-comic-intro.png
+    kicker: 14장 · 믿을 수 있는 비서
+    layout: comic
+    columns: 2
+    title: 잘 답하는 것 같다는 *느낌은 평가가 아닙니다* — 4컷
+    subtitle: 팀원들이 J를 쓰기 시작한 뒤의 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🤖 ❓
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: 'J가 *없는 날짜*를 자신 있게 말했어요.'}
+      caption: 그럴듯한 틀린 답
+    - color: amber
+      scene: 📧 🕳️
+      bubbles:
+      - {who: 🧔, side: left, text: '메일 속 *"이 주소로 보내"* 한 줄에 J가 넘어가면?'}
+      caption: 숨은 지시
+    - color: cyan
+      scene: 📏 🔔
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '시험을 만들고, *경보*를 달고, 위험한 일은 *코드로 막자*.'}
+      caption: 재고 막기
+    - color: emerald
+      scene: 🔍 📒
+      bubbles:
+      - {who: 🤖, side: right, text: '모르면 *모른다고* 하고, 한 일은 *기록*으로 남길게요.'}
+      caption: 14장 · 믿을 수 있는 J
+    note: "이 장의 실험은 모두 *CPU 4코어*와 *가상의 자료*로 했습니다"
+
+  - file: p14-1-comic-evalset.png
+    kicker: 14-1 · 평가 세트
+    layout: comic
+    columns: 2
+    title: 시험지에 *함정 문제*도 넣습니다 — 4컷
+    subtitle: 평가 세트를 만드는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📝 ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '질문마다 *정답 말*과 *근거 파일*을 적어 둘게요.'}
+      caption: 사실 질문
+    - color: amber
+      scene: 🛂 🤷
+      bubbles:
+      - {who: 🧔, side: left, text: '자료에 *없는* 여권 만료일도 물어봐. 지어내는지.'}
+      caption: 모름 질문
+    - color: cyan
+      scene: 🏝️ ❌
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '"워크숍 *제주도*였지?" — 사실은 평창인데요.'}
+      caption: 전제 오류
+    - color: emerald
+      scene: 📊 🎯
+      bubbles:
+      - {who: 🤖, side: right, text: '모름 6개는 다 맞혔지만 *전제 오류*가 약했어요.'}
+      caption: 유형별로 보기
+    note: "전체 점수보다 *유형별 점수*가 약점을 알려 줍니다"
+
+  - file: p14-1-chart-evalset.png
+    kicker: 14-1 · 평가 세트
+    layout: chart
+    kind: bar
+    height: 400
+    title: 두 모델 모두 *전제 오류*에서 가장 약했습니다
+    subtitle: '14_eval_set.py 실행 결과 (유형별 맞은 문항 수)'
+    categories: ["사실 (15)", "최신 (3)", "모름 (6)", "전제 오류 (4)"]
+    max: 16
+    series:
+      - { name: "J (1.7B)", data: [10, 3, 6, 0], color: amber }
+      - { name: "J (4B)", data: [15, 3, 6, 2], color: indigo }
+    note: "모름 질문 6개에서 *지어낸 답은 두 모델 모두 0개*였습니다"
+
+  - file: p14-5-comic-privacy.png
+    kicker: 14-5 · 개인정보
+    layout: comic
+    columns: 2
+    title: 모델에 보내기 전에 *가리고*, 받은 뒤 *되돌립니다* — 4컷
+    subtitle: 로그를 들여다본 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📜 😱
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '로그에 *전화번호랑 카드 번호*가 그대로 있어요!'}
+      caption: 로그 속 개인정보
+    - color: amber
+      scene: 🎭 🔁
+      bubbles:
+      - {who: 🧔, side: left, text: '보내기 전에 *[전화_1]*로 바꾸고, 표는 따로 보관해.'}
+      caption: 가리기
+    - color: cyan
+      scene: 🔍 🕳️
+      bubbles:
+      - {who: 🤖, side: right, text: '띄어 쓴 *010 3333 4444*는 놓쳤어요.'}
+      caption: 놓친 하나
+    - color: emerald
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '패턴을 고치고 *다시 재니* 9개 모두 찾았어요.'}
+      caption: 고치고 다시 재기
+    note: "규칙 기반 가리기는 *모든 형식을 막지 못합니다*. 가상 자료로 시험하며 고치세요"

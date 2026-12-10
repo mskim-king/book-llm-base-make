@@ -179,3 +179,21 @@ pages:
       id: 507410
       chapter: '09'
       why: GPU·CPU 종류별 성능을 비교해 장비 고르기
+  14-1-eval-set:
+  - to:
+    - book: ontology
+      id: 496507
+      chapter: '07'
+      why: 정답 세트로 GraphRAG 답을 평가하는 방법
+  14-3-hallucination:
+  - to:
+    - book: ai
+      id: 496189
+      chapter: '01'
+      why: 사람이 AI 답을 확인하는 습관
+  14-5-privacy:
+  - to:
+    - book: pseudonym
+      id: 512111
+      chapter: '08'
+      why: AI에 데이터를 넣을 때 가명정보를 다루는 기준
