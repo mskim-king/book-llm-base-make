@@ -3199,3 +3199,32 @@ diagrams:
       - {who: 🧑‍💻, side: left, text: '패턴을 고치고 *다시 재니* 9개 모두 찾았어요.'}
       caption: 고치고 다시 재기
     note: "규칙 기반 가리기는 *모든 형식을 막지 못합니다*. 가상 자료로 시험하며 고치세요"
+
+  - file: p14-3-comic-hallucination.png
+    kicker: 14-3 · 환각 점검
+    layout: comic
+    columns: 2
+    title: 정답표가 없을 땐 *경보*를 답니다 — 4컷
+    subtitle: J의 답을 의심하기 시작한 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🚗 🛢️
+      bubbles:
+      - {who: 🤖, side: right, text: '엔진오일은 *2026년 9월 14일*에 갈면 돼요.'}
+      caption: 그럴듯한 답
+    - color: amber
+      scene: 📄 🔍
+      bubbles:
+      - {who: 🧔, side: left, text: '답 속 숫자가 *자료에 있는지* 대조해 봐. — 있네. 통과.'}
+      caption: 경보 1 · 근거 대조
+    - color: cyan
+      scene: 🎲 🔁
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '세 번 *다시 물으니* 답이 흔들려요. 🔔'}
+      caption: 경보 2 · 다시 묻기
+    - color: emerald
+      scene: 📒 ⚠️
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '9월 14일은 *지난번 교체일*이었네요. 확인하길 잘했어요.'}
+      caption: 사람이 확인
+    note: "다시 묻기는 틀린 답 9개 중 *5개*를 잡았지만, 맞는 답 *4개*에도 울렸습니다"

@@ -25,7 +25,7 @@ judge = load("qwen3-4b-q4", n_ctx=4096)
 
 def ask(system, user, schema):
     r = judge.create_chat_completion([{"role": "system", "content": system}, {"role": "user", "content": user + " /no_think"}],
-                                     temperature=0, max_tokens=200, response_format={"type": "json_object", "schema": schema})
+                                     temperature=0, max_tokens=600, response_format={"type": "json_object", "schema": schema})
     return json.loads(r["choices"][0]["message"]["content"])
 
 
