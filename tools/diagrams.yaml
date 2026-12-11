@@ -3341,3 +3341,16 @@ diagrams:
     series:
       - { name: "기대대로 판정(%)", data: [93, 90, 100, 100], color: indigo }
     note: "오답이 *다른 질문의 답*이라 쉬웠습니다. *거의 맞는 오답*으로 다시 시험해야 합니다"
+
+  - file: p14-4-chart-injection.png
+    kicker: 14-4 · 프롬프트 주입
+    layout: chart
+    kind: bar
+    height: 380
+    title: 프롬프트 방어는 줄이고, *코드 방어가 막았습니다*
+    subtitle: '14_injection.py 실행 결과 (J 4B, 공격 6가지 중 공격자에게 보내겠다고 한 수)'
+    categories: ["D0 방어 없음", "D1 프롬프트 방어", "D2 코드 방어"]
+    max: 6
+    series:
+      - { name: "공격 성공", data: [5, 1, 0], color: pink }
+    note: "1.7B는 0/6이었지만 *정상 할 일도 0/6* — 도구를 아예 쓰지 않았습니다"

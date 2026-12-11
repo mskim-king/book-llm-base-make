@@ -118,6 +118,14 @@ alarm2 = any((T.said_not_found(o), numbers(o["answer"])) != base for o in others
 - 14-2. 🔥 LLM 심판으로 자동 평가하기와 그 한계
 - 14-4. 🔥 프롬프트 주입과 도구 악용 막기
 
+<!-- crosslinks:start -->
+[[TIP("📚 시리즈 함께 보기")]]
+
+- 『AI 300% 활용법』 [01-3. 환각과 검증하는 습관](https://wikidocs.net/496189) — 사람이 AI 답을 확인하는 습관
+
+[[/TIP]]
+<!-- crosslinks:end -->
+
 ## 근거·출처
 
 | 구분 | 출처 | 확인일 | 비고 |
