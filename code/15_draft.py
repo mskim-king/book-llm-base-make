@@ -77,6 +77,8 @@ for name in ["qwen3-1.7b-q8", "qwen3-4b-q4"]:
         fixed, _ = B.chat(llm, GUIDE, f"[초안]\n{c}\n\n[고칠 점]\n- " + "\n- ".join(probs) +
                           "\n\n사실과 내용은 그대로 두고 고칠 점만 고쳐서 본문을 다시 써 줘.", max_tokens=700)
         results[(name, "D 다듬기")] = show("D 다듬기", fixed, time.perf_counter() - t0)
+        drafts["D 다듬기"] = fixed
+        print(f"  D 와 C 의 글이 글자까지 같은가: {fixed.strip() == c.strip()}")
         print("  (다듬기 요청:", "; ".join(probs), ")")
     else:
         print("  C 초안이 문체 점검을 모두 통과해 다듬기는 하지 않았습니다.")
@@ -86,6 +88,10 @@ for name in ["qwen3-1.7b-q8", "qwen3-4b-q4"]:
     for label, text in drafts.items():
         extra = sorted(set(re.findall(r"\d+", text.replace(",", ""))) - set(re.findall(r"\d+", FACTS.replace(",", ""))))
         print(f"  {label:<14} 준 사실에 없는 숫자: {extra if extra else '없음'}")
+    past = [(p["title"], p["body"]) for p in posts]
+    for label, text in drafts.items():
+        (r, src, sent), hit = B.copy_sentences(text, past)
+        print(f"  {label:<14} 예전 글과 가장 많이 겹친 문장 {r:4.0%}" + (f" ← 「{src[:12]}」: {sent[:36]}…" if hit else ""))
     (B.OUT / f"draft_{name}.md").write_text("\n\n=====\n\n".join(f"## {k}\n{v}" for k, v in drafts.items()), encoding="utf-8")
     if name == "qwen3-4b-q4":
         print("\n[4B C 초안 앞부분]\n" + drafts["C 안내+예시"][:260].replace("\n", " ⏎ "))

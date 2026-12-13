@@ -3354,3 +3354,293 @@ diagrams:
     series:
       - { name: "공격 성공", data: [5, 1, 0], color: pink }
     note: "1.7B는 0/6이었지만 *정상 할 일도 0/6* — 도구를 아예 쓰지 않았습니다"
+
+  # ── 15장 블로그 자동화 비서 ─────────────────────────────
+  - file: ch15-hud-blog.png
+    kicker: CHAPTER 15 · 블로그 비서
+    layout: hud
+    title: 글쓰기를 *맡기되, 발행은 내가* 합니다
+    subtitle: 글감 · 초안 · 그림·태그 · 검토 · 예약 · 보고 — *사람이 확인하는 반자동 흐름*
+    status: ["점검 중… 15장 / 17장", "켜진 모듈 12 · *블로그* 추가"]
+    core: { label: J, sub: "발행은 승인 뒤에" }
+    modules:
+      - { icon: "🔎", title: 글감, desc: "피드 · 메모에서\n*후보 점수 매기기*", tag: "15-2", now: true }
+      - { icon: "✍️", title: 초안, desc: "개요 → 초안 → 다듬기\n*내 문체 숫자로 재기*", tag: "15-3" }
+      - { icon: "🏷️", title: 그림·태그, desc: "요약 · 태그 · 썸네일", tag: "15-4" }
+      - { icon: "🧐", title: 검토, desc: "금칙어 · 베낌 · 숫자\n*사람이 볼 곳만*", tag: "15-5", warn: true }
+      - { icon: "📅", title: 예약, desc: "공식 API · MCP\n*지금 발행 도구는 없음*", tag: "15-6", warn: true }
+      - { icon: "📈", title: 보고, desc: "같은 기간으로 비교\n*표본을 따져 추천*", tag: "15-7" }
+    note: "이 장의 블로그 서버는 *연습용 가짜*입니다. 실제 블로그에는 아무것도 올리지 않았습니다"
+
+  - file: ch15-comic-intro.png
+    kicker: 15장 · 블로그 자동화 비서
+    layout: comic
+    columns: 2
+    title: 쓰는 건 J가, *누르는 건 하린이* — 4컷
+    subtitle: 블로그를 J와 함께 쓰기로 한 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📝 😩
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '글감 찾고, 쓰고, 올리고… *매주 반복*이라 지쳐요.'}
+      caption: 반복되는 일
+    - color: amber
+      scene: 🔎 ✍️
+      bubbles:
+      - {who: 🤖, side: right, text: '글감 후보와 *초안*까지는 제가 만들게요.'}
+      caption: J의 몫
+    - color: cyan
+      scene: 🧐 ✋
+      bubbles:
+      - {who: 🧔, side: left, text: '올리기 전에 *금칙어·베낌·숫자*를 점검하고, 승인은 사람이.'}
+      caption: 사람의 몫
+    - color: emerald
+      scene: 📅 📈
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '*예약*은 공식 API로, 성과는 *같은 기간*으로 비교해요.'}
+      caption: 15장 · 블로그 비서
+    note: "이 장의 글·피드·조회 기록은 모두 *가상의 자료*입니다"
+
+  - file: p15-1-comic-design.png
+    kicker: 15-1 · 설계
+    layout: comic
+    columns: 2
+    title: 되돌리기 어려운 일일수록 *사람이 먼저* 봅니다 — 4컷
+    subtitle: 블로그 비서의 역할을 나누는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🚀 😨
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: 'J가 *알아서 올리면* 틀린 글이 그대로 나가겠죠?'}
+      caption: 걱정
+    - color: amber
+      scene: 🗂️ 🪜
+      bubbles:
+      - {who: 🧔, side: left, text: '일곱 단계로 나누고 *단계마다* 누가 할지 정하자.'}
+      caption: 단계 나누기
+    - color: cyan
+      scene: ↩️ ↪️
+      bubbles:
+      - {who: 🤖, side: right, text: '초안은 지우면 그만, *발행은 되돌리기 어려워요*.'}
+      caption: 되돌릴 수 있나?
+    - color: emerald
+      scene: ✅ 📅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '초안·검토는 J, *승인과 예약 확인*은 내가 할게요.'}
+      caption: 역할 정하기
+    note: "이 책의 기본값: J는 *예약까지만*, '지금 발행'은 도구로 열어 두지 않습니다"
+
+  - file: p15-2-comic-topics.png
+    kicker: 15-2 · 글감
+    layout: comic
+    columns: 2
+    title: 후보는 *점수표*로 거릅니다 — 4컷
+    subtitle: 이번 주 글감을 고르는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📰 🗒️
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '피드랑 메모가 *열세 개*나 쌓였어요.'}
+      caption: 후보 모으기
+    - color: amber
+      scene: 🧮 🏷️
+      bubbles:
+      - {who: 🧔, side: left, text: '내 키워드와 *겹치는지*, 이미 쓴 글과 *비슷한지* 점수를 매겨.'}
+      caption: 점수 매기기
+    - color: cyan
+      scene: 🚫 ⚾
+      bubbles:
+      - {who: 🤖, side: right, text: '야구·스마트폰 소식은 *주제 밖*이라 뺐어요.'}
+      caption: 걸러내기
+    - color: emerald
+      scene: 💡 📋
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '남은 후보로 *기획 3개*를 근거와 함께 받을게요.'}
+      caption: 기획 받기
+    note: "점수표는 *키워드 목록의 빈틈*도 보여 줍니다. 목록에 없는 낱말은 '주제 밖'으로 분류됩니다"
+
+  - file: p15-3-comic-draft.png
+    kicker: 15-3 · 문체
+    layout: comic
+    columns: 2
+    title: "\"내 글 같은가\"를 *숫자로* 잽니다 — 4컷"
+    subtitle: J의 초안을 읽어 보는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🤖 📄
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '글이 *내 말투*가 아니에요. 어디가 다를까요?'}
+      caption: 어색한 초안
+    - color: amber
+      scene: 📏 📊
+      bubbles:
+      - {who: 🧔, side: left, text: '*해요체 비율·문장 길이·이모지*를 내 글 5편과 비교해 보자.'}
+      caption: 문체 재기
+    - color: cyan
+      scene: 📚 ✨
+      bubbles:
+      - {who: 🤖, side: right, text: '안내문에 *예전 글 두 편*을 예시로 붙여 볼게요.'}
+      caption: 예시 붙이기
+    - color: emerald
+      scene: 🔧 🔁
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '어긋난 점만 알려 주고 *한 번 더* 고치게 해요.'}
+      caption: 다듬기
+    note: "문체 숫자는 *어긋남을 찾는 도구*일 뿐, 글이 좋은지는 사람이 읽고 정합니다"
+
+  - file: p15-4-comic-meta.png
+    kicker: 15-4 · 그림·요약·태그
+    layout: comic
+    columns: 2
+    title: 요약·태그·그림도 *규칙으로 확인*합니다 — 4컷
+    subtitle: 글을 올릴 채비를 하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🏷️ 🌀
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '태그가 *글마다 제각각*이라 모아 보기 어려워요.'}
+      caption: 들쭉날쭉한 태그
+    - color: amber
+      scene: 📖 ☑️
+      bubbles:
+      - {who: 🧔, side: left, text: '내 태그 *어휘 목록*에서 고르게 하고, 새 태그는 한 개까지만.'}
+      caption: 어휘 목록
+    - color: cyan
+      scene: 🖼️ 🔤
+      bubbles:
+      - {who: 🤖, side: right, text: '썸네일은 제목을 얹은 *카드*로 만들고, 대체 텍스트도 적을게요.'}
+      caption: 썸네일과 alt
+    - color: emerald
+      scene: 📏 ✅
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '요약 길이·태그·*숫자*는 코드로 점검해요.'}
+      caption: 코드로 확인
+    note: "이미지 생성 모델은 돌리지 않았습니다. 글자가 깨졌는지는 *눈으로 확인*하세요"
+
+  - file: p15-5-comic-review.png
+    kicker: 15-5 · 발행 전 검토
+    layout: comic
+    columns: 2
+    title: 한 문장만 베껴도 *문장 단위로* 잡습니다 — 4컷
+    subtitle: 발행 전 점검표를 돌려 본 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📑 🔍
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '글 전체로 재니 *16%*라 괜찮다고 나왔어요.'}
+      caption: 전체 겹침
+    - color: amber
+      scene: ✂️ 📌
+      bubbles:
+      - {who: 🧔, side: left, text: '문장 하나씩 재면 *한 문장이 100%* 겹쳐. 베낀 거야.'}
+      caption: 문장 단위
+    - color: cyan
+      scene: 🔢 ⚠️
+      bubbles:
+      - {who: 🤖, side: right, text: '"12%"는 *근거에 없는* 숫자예요. "12월"과는 달라요.'}
+      caption: 숫자+단위
+    - color: emerald
+      scene: 👀 📋
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '점검은 *볼 곳을 줄여* 줄 뿐, 통과도 내가 정해요.'}
+      caption: 사람이 결정
+    note: "계산해서 나온 숫자(184,000−171,000)도 경보가 울립니다. *헛경보*는 사람이 걸러요"
+
+  - file: p15-6-comic-publish.png
+    kicker: 15-6 · 예약 발행
+    layout: comic
+    columns: 2
+    title: J의 도구함에는 *'지금 발행'이 없습니다* — 4컷
+    subtitle: 예약 발행 도구를 만든 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🔑 🌐
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '*공식 API*와 앱 비밀번호로 연결할게요.'}
+      caption: 공식 통로
+    - color: amber
+      scene: 🧰 🚫
+      bubbles:
+      - {who: 🧔, side: left, text: '도구는 *예약*만. 즉시 발행과 승인은 도구로 열지 마.'}
+      caption: 도구 고르기
+    - color: cyan
+      scene: ✋ 🔁
+      bubbles:
+      - {who: 🤖, side: right, text: '승인 전엔 거절하고, *같은 글은 두 번* 보내지 않아요.'}
+      caption: 거절과 기록
+    - color: emerald
+      scene: 📅 ✅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '예약 목록을 보고 *내가 승인*할게요.'}
+      caption: 사람의 승인
+    note: "공식 API가 없는 서비스를 *브라우저로 우회*해 올리는 방법은 다루지 않습니다"
+
+  - file: p15-7-comic-report.png
+    kicker: 15-7 · 성과 보고
+    layout: comic
+    columns: 2
+    title: 순위는 *같은 기간*으로 맞춰 봅니다 — 4컷
+    subtitle: 주간 보고를 읽는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📊 🏆
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '조회가 가장 많은 글이 *가장 잘 쓴 글*이죠?'}
+      caption: 첫 생각
+    - color: amber
+      scene: 📆 ⚖️
+      bubbles:
+      - {who: 🧔, side: left, text: '올린 지 *오래된 글*이 유리해. *처음 7일*로 맞춰 봐.'}
+      caption: 같은 기간
+    - color: cyan
+      scene: ⚡ 🎢
+      bubbles:
+      - {who: 🤖, side: right, text: '하루 *튄 날*이 전체의 *39%*였어요. 중앙값도 같이 볼게요.'}
+      caption: 튀는 날
+    - color: emerald
+      scene: 🔢 🤏
+      bubbles:
+      - {who: 🧑‍💻, side: left, text: '*1편뿐인 태그*는 순위를 안 믿고, 다음 글을 골라요.'}
+      caption: 표본 따지기
+    note: "조회 기록은 *이 책이 만든 가상의 데이터*입니다. 결과보다 *비교하는 방법*을 보세요"
+
+  - file: p15-2-chart-topics.png
+    kicker: 15-2 · 글감
+    layout: chart
+    kind: bar
+    height: 420
+    title: 점수표 위쪽은 *내 키워드와 겹치는* 후보였습니다
+    subtitle: '15_topics.py 실행 결과 (후보 점수, 1.0이 만점)'
+    categories: ["난방 메모", "보험 메모", "보험 피드", "결제일 메모", "구독 피드", "동파 피드", "난방비 피드", "관리비 메모", "주문 메모", "야구", "스마트폰", "연말정산", "전기요금 피드"]
+    max: 1
+    series:
+      - { name: "점수", data: [1.0, 1.0, 0.91, 0.73, 0.70, 0.69, 0.64, 0.62, 0.50, 0.47, 0.44, 0.35, 0.32], color: indigo }
+    note: "*전기요금 피드*는 이미 쓴 글과 비슷해 낮은데, 키워드에 '전기'가 없어 *주제 밖*으로도 분류됐습니다"
+
+  - file: p15-5-chart-review.png
+    kicker: 15-5 · 발행 전 검토
+    layout: chart
+    kind: bar
+    height: 400
+    title: 한 문장 베낌은 *글 전체로 재면 묻힙니다*
+    subtitle: '15_review.py 실행 결과 (출처와 겹친 5-gram 비율 %, 시험 글 4편)'
+    categories: ["A 괜찮은 글", "B 금칙어 포함", "C 베낀 글", "D 근거 없는 숫자"]
+    max: 100
+    series:
+      - { name: "글 전체 겹침", data: [8, 1, 16, 3], color: amber }
+      - { name: "문장 하나의 최대 겹침", data: [33, 6, 100, 21], color: indigo }
+    note: "C는 *한 문장*을 그대로 옮겼지만 글 전체 겹침은 16%뿐이라 *25% 문턱*을 넘지 못했습니다"
+
+  - file: p15-7-chart-report.png
+    kicker: 15-7 · 성과 보고
+    layout: chart
+    kind: bar
+    height: 400
+    title: 올린 지 오래된 글이 *전체 조회에서 유리*합니다
+    subtitle: '15_report.py 실행 결과 (가상의 조회 기록, 회)'
+    categories: ["전기 요금 (67일)", "영수증 (53일)", "엔진오일 (39일)", "구독 (25일)", "보일러 (11일)"]
+    max: 1100
+    series:
+      - { name: "전체 조회", data: [572, 1070, 306, 504, 241], color: amber }
+      - { name: "처음 7일", data: [214, 300, 130, 255, 188], color: indigo }
+    note: "영수증 글 전체 조회의 *39%*는 하루(*튄 날*)에서 나왔습니다. 처음 7일 비교에는 그 날이 없습니다"

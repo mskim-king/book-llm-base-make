@@ -17,9 +17,7 @@ PAST = B.load_posts()                # 예전 글
 BAN = B.banned()
 
 
-def grams(text, n=5):
-    t = re.sub(r"\s+", "", re.sub(r"[^\w\s]", "", text))
-    return {t[i:i + n] for i in range(len(t) - n + 1)}
+grams = B.grams
 
 
 def check_banned(text):
@@ -39,16 +37,7 @@ def check_copy(text, threshold=0.25):
 
 def check_copy_sentences(text, threshold=0.6):
     """문장 하나하나가 출처와 겹치는 비율. 한 문장만 베껴도 잡습니다."""
-    best = (0.0, "", "")
-    for sent in re.split(r"(?<=[.!?])\s+", text):
-        g = grams(sent)
-        if len(g) < 10:
-            continue
-        for s in SOURCES + [{"title": p["title"], "text": p["body"]} for p in PAST]:
-            r = len(g & grams(s["text"])) / len(g)
-            if r > best[0]:
-                best = (r, s["title"], sent.strip())
-    return best, best[0] >= threshold
+    return B.copy_sentences(text, [(s["title"], s["text"]) for s in SOURCES] + [(p["title"], p["body"]) for p in PAST], threshold)
 
 
 NUM = re.compile(r"(\d[\d,]*)\s*(원|%|월|일|시|kWh|km|편|개)?")

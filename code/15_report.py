@@ -84,10 +84,10 @@ print("\n[5] 글감 메모의 추천 점수 = 관련 태그 중 표본 2편 이�
 rec = []
 for it in ideas:
     ts = [t for t, ks in TAGMAP.items() if any(k in it["title"] for k in ks) and len(tag_views.get(t, [])) >= 2]
-    sc = sum(tag_score[t] for t in ts) / len(ts) if ts else 0.0
+    sc = sum(tag_score[t] for t in ts) / len(ts) if ts else None   # 근거가 없으면 0점이 아니라 '판단 불가'
     rec.append((sc, it["title"], ts))
-for sc, title, ts in sorted(rec, reverse=True):
-    print(f"  {sc:5.1f}  {title[:30]:<30} 근거 태그 {ts if ts else '없음(표본 부족)'}")
+for sc, title, ts in sorted(rec, key=lambda r: (r[0] is None, -(r[0] or 0))):
+    print(f"  {'판단 불가' if sc is None else f'{sc:5.1f}':>6}  {title[:30]:<30} 근거 태그 {ts if ts else '없음(표본 부족)'}")
 
 # ── 5. 주간 보고 한 장 ─────────────────────────────────────────
 week = [r for r in rows if r["date"] > (TODAY - timedelta(7)).isoformat()]

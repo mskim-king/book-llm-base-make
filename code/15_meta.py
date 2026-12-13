@@ -48,6 +48,8 @@ def check(post, out):
 print("\n[1] 예전 글 5편에서 요약·태그·alt 뽑기 (Qwen3 4B, 온도 0)")
 total = ok = 0
 overlap = []
+from collections import Counter
+chosen = Counter()
 t_all = time.perf_counter()
 for p in posts:
     out, u = B.chat(llm, SYSTEM, f"[태그 어휘] {', '.join(vocab)}\n\n[제목] {p['title']}\n[본문]\n{p['body']}", SCHEMA, max_tokens=400)
@@ -55,9 +57,12 @@ for p in posts:
     total += 1
     ok += not probs
     mine = set(p["tags"])
+    chosen.update(out["tags"])
     overlap.append(len(mine & set(out["tags"])) / len(mine))
     print(f"  · {p['title'][:20]}\n      요약: {out['summary']}\n      태그: {out['tags']} (내가 단 태그 {p['tags']}, 새 태그 {new})\n"
           f"      alt: {out['alt']}\n      점검: {'통과' if not probs else '; '.join(probs)}")
+mine_cnt = Counter(t for p in posts for t in p["tags"])
+print("  태그를 고른 횟수(모델) vs 내가 단 횟수:", ", ".join(f"{t} {chosen[t]}/{mine_cnt[t]}" for t in vocab if chosen[t] or mine_cnt[t]))
 print(f"  → 점검 통과 {ok}/{total} · 내가 단 태그가 포함된 비율 평균 {sum(overlap) / len(overlap):.0%} · {time.perf_counter() - t_all:.0f}초")
 
 # 썸네일

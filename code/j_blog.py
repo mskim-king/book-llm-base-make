@@ -86,6 +86,26 @@ def style(text: str) -> dict:
             "결론 줄": "오늘의 결론" in body}
 
 
+# ── 베낌 점검 도우미: 글자 5개 묶음(5-gram)의 겹침 ─────────────────────
+def grams(text: str, n: int = 5) -> set[str]:
+    t = re.sub(r"\s+", "", re.sub(r"[^\w\s]", "", text))
+    return {t[i:i + n] for i in range(len(t) - n + 1)}
+
+
+def copy_sentences(text: str, texts: list[tuple[str, str]], threshold: float = 0.6):
+    """문장 하나하나를 (이름, 본문) 목록과 견줘 가장 많이 겹친 (비율, 이름, 문장). 한 문장만 베껴도 잡힙니다."""
+    best = (0.0, "", "")
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        g = grams(sent)
+        if len(g) < 10:
+            continue
+        for name, body in texts:
+            r = len(g & grams(body)) / len(g)
+            if r > best[0]:
+                best = (r, name, sent.strip())
+    return best, best[0] >= threshold
+
+
 # ── 모델 호출 도우미 ───────────────────────────────────────────
 def chat(llm, system: str, user: str, schema: dict | None = None, max_tokens: int = 800, temperature: float = 0.0):
     kw = {"response_format": {"type": "json_object", "schema": schema}} if schema else {}
