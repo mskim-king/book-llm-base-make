@@ -95,3 +95,8 @@
   - [16-5. 블로그 운영 비서 완성: 글감 → 초안 → 검토 → 예약 발행](pages/16-5-blog-ops.md)
 - [17. 최신 동향](pages/17-trends.md)
   - [17-1. 모델·도구·플랫폼 업데이트 노트](pages/17-1-updates.md)
+- [90. 부록](pages/90-appendix.md)
+  - [90-1. 도구 비교와 설치 모음](pages/90-1-tools.md)
+  - [90-2. 예제 코드 목록](pages/90-2-code-index.md)
+  - [90-3. 사양별 추천 모델·설정표](pages/90-3-specs.md)
+  - [90-4. 용어집](pages/90-4-glossary.md)
