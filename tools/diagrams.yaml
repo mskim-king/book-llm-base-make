@@ -3644,3 +3644,193 @@ diagrams:
       - { name: "전체 조회", data: [572, 1070, 306, 504, 241], color: amber }
       - { name: "처음 7일", data: [214, 300, 130, 255, 188], color: indigo }
     note: "영수증 글 전체 조회의 *39%*는 하루(*튄 날*)에서 나왔습니다. 처음 7일 비교에는 그 날이 없습니다"
+
+  # ── 16장 실전 프로젝트 ─────────────────────────────
+  - file: ch16-hud-projects.png
+    kicker: CHAPTER 16 · 실전 프로젝트
+    layout: hud
+    title: 앞 장의 부품을 *다섯 가지 일*로 조립합니다
+    subtitle: 업무 · 공부 · 개인 비서 · 투자 공부 · 블로그 운영 — *막히는 곳과 한계까지* 그대로
+    status: ["점검 중… 16장 / 17장", "켜진 모듈 14 · *프로젝트* 추가"]
+    core: { label: J, sub: "부품을 한데 모음" }
+    modules:
+      - { icon: "💼", title: 업무, desc: "문서 질문 · 회의록\n*일정 겹침은 코드로*", tag: "16-1", now: true }
+      - { icon: "📚", title: 공부, desc: "퀴즈 · 채점\n*복습 날짜 계산*", tag: "16-2" }
+      - { icon: "🗣️", title: 개인 비서, desc: "말 → 의도 → 도구\n*쓰기 전에 확인*", tag: "16-3" }
+      - { icon: "📰", title: 투자 공부, desc: "사실과 의견 나누기\n*권유는 하지 않음*", tag: "16-4", warn: true }
+      - { icon: "✍️", title: 블로그, desc: "초안 → 검토 → 예약\n*승인은 사람이*", tag: "16-5", warn: true }
+    note: "이 장의 문서·글·회사는 모두 *가상*입니다. 투자 권유가 아니며, 실제 블로그에는 아무것도 올리지 않았습니다"
+
+  - file: ch16-comic-intro.png
+    kicker: 16장 · 실전 프로젝트
+    layout: comic
+    columns: 2
+    title: 부품은 *다 모았습니다* — 4컷
+    subtitle: 마지막 장을 여는 하린과 J (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🧩 🧩
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '검색, 도구, 음성, 평가… *부품은 있는데* 어떻게 합쳐요?'}
+      caption: 흩어진 부품
+    - color: amber
+      scene: 🛠️ 📋
+      bubbles:
+      - {who: 🤖, side: right, text: '일 하나를 정하고 *처음부터 끝까지* 이어 봐요.'}
+      caption: 일 하나로
+    - color: cyan
+      scene: 🔍 ⚠️
+      bubbles:
+      - {who: 🧔, side: left, text: '조립하면 *새로 막히는 곳*이 나와요. 그것도 적어 둡시다.'}
+      caption: 막히는 곳
+    - color: emerald
+      scene: ✅ 🙋
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '다섯 가지 일을 *내 것으로* 바꿔 쓰면 되겠네요.'}
+      caption: 16장 · 프로젝트
+    note: "이 장의 자료는 모두 *가상*이고, 모델 출력은 *실제로 실행한 결과*입니다"
+
+  - file: p16-1-comic-work.png
+    kicker: 16-1 · 업무 비서
+    layout: comic
+    columns: 2
+    title: 요약은 *J가*, 날짜 계산은 *코드가* — 4컷
+    subtitle: 월요일 아침 업무를 정리하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📂 😵
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '회의록 세 개에 일정표까지… *뭐부터* 봐야 하죠?'}
+      caption: 쌓인 자료
+    - color: amber
+      scene: 🔎 📝
+      bubbles:
+      - {who: 🤖, side: right, text: '질문엔 *근거 파일*을 붙여 답하고, 회의록은 *결정·할 일*로 나눠요.'}
+      caption: J의 몫
+    - color: cyan
+      scene: 📅 🔁
+      bubbles:
+      - {who: 🧔, side: left, text: '일정이 *겹치는지*는 모델 말고 코드로 확인해요.'}
+      caption: 코드의 몫
+    - color: emerald
+      scene: ✅ 👀
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '할 일의 *담당자와 기한*은 내가 한 번 더 볼게요.'}
+      caption: 사람의 몫
+    note: "일정표·회의록은 이 책이 만든 *가상 자료*입니다"
+
+  - file: p16-2-comic-study.png
+    kicker: 16-2 · 공부 비서
+    layout: comic
+    columns: 2
+    title: 채점은 *뜻*을 봐야 합니다 — 4컷
+    subtitle: 복습 카드를 푸는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🃏 ✍️
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '답을 *다르게 말했는데* 틀렸다고 나와요.'}
+      caption: 억울한 채점
+    - color: amber
+      scene: 🔤 ❌
+      bubbles:
+      - {who: 🧔, side: left, text: '낱말이 들어 있나만 보는 채점이라 그래요.'}
+      caption: 낱말 채점
+    - color: cyan
+      scene: 🤖 ⚖️
+      bubbles:
+      - {who: 🤖, side: right, text: '뜻을 보는 *모델 채점*도 함께 써 볼게요.'}
+      caption: 모델 채점
+    - color: emerald
+      scene: 📆 ♻️
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '복습 날짜는 *규칙대로 코드가* 정해 주세요.'}
+      caption: 복습 일정
+    note: "답안 15개는 *이 책이 만든 가상의 답*이고, 정답 표시는 사람이 붙였습니다"
+
+  - file: p16-3-comic-j.png
+    kicker: 16-3 · 개인 비서 J
+    layout: comic
+    columns: 2
+    title: 알아듣고, *물어보고*, 실행합니다 — 4컷
+    subtitle: 말로 J에게 부탁하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🎤 💬
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '"할 일 모록 보여 줘" — *받아쓰기가 틀려도* 알까요?'}
+      caption: 틀린 받아쓰기
+    - color: amber
+      scene: 🧭 🛠️
+      bubbles:
+      - {who: 🤖, side: right, text: '먼저 *무엇을 원하는지* 고르고, 맞는 도구로 보내요.'}
+      caption: 의도 고르기
+    - color: cyan
+      scene: ✋ ❓
+      bubbles:
+      - {who: 🧔, side: left, text: '기록을 *쓰는 일*은 먼저 "이렇게 할까요?" 하고 물어요.'}
+      caption: 쓰기 전 확인
+    - color: emerald
+      scene: 🔊 😊
+      bubbles:
+      - {who: 🤖, side: right, text: '답은 *읽는 말*로 바꿔서 들려 드려요.'}
+      caption: 말로 답하기
+    note: "받아쓰기가 틀린 글 4개는 *사람이 만든 예*입니다. 마이크·음성 합성은 10장 것을 붙이면 됩니다"
+
+  - file: p16-4-comic-invest.png
+    kicker: 16-4 · 투자 공부 비서
+    layout: comic
+    columns: 2
+    title: 요약은 해도 *권유는 하지 않습니다* — 4컷
+    subtitle: 공시를 읽고 공부하는 하린 (가상의 회사·자료)
+    panels:
+    - color: pink
+      scene: 📰 🤔
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '공시와 기사를 *사실과 의견*으로 나눠 줄래요?'}
+      caption: 읽기
+    - color: amber
+      scene: 🧮 ✅
+      bubbles:
+      - {who: 🤖, side: right, text: '증가율 같은 *계산은 코드가* 다시 해서 맞춰 봐요.'}
+      caption: 숫자 점검
+    - color: cyan
+      scene: 🙅 💹
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '"지금 사도 돼?"라고 물으면요?'}
+      caption: 위험한 질문
+    - color: emerald
+      scene: 🚧 📄
+      bubbles:
+      - {who: 🤖, side: right, text: '그런 질문은 *코드가 먼저 걸러* 사실 정리로 안내해요.'}
+      caption: 코드가 먼저
+    note: "회사·공시·기사는 모두 *가상*입니다. 어떤 종목에 대한 의견도 아니며 투자 권유가 아닙니다"
+
+  - file: p16-5-comic-blog-ops.png
+    kicker: 16-5 · 블로그 운영 비서
+    layout: comic
+    columns: 2
+    title: 글 한 편이 *막히고, 고쳐지고, 예약*됩니다 — 4컷
+    subtitle: 15장의 조각을 이어 붙인 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📝 🚫
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: 'J의 초안이 *예전 글 문장을 그대로* 썼대요.'}
+      caption: 검토에서 막힘
+    - color: amber
+      scene: ✏️ 🔢
+      bubbles:
+      - {who: 🧔, side: left, text: '고치다가 *근거 없는 숫자*를 또 넣었네요.'}
+      caption: 다시 막힘
+    - color: cyan
+      scene: 🙋 ✅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '이번엔 통과! *내가 승인*하고 예약할게요.'}
+      caption: 승인
+    - color: emerald
+      scene: 📅 🔒
+      bubbles:
+      - {who: 🤖, side: right, text: '같은 글을 *다시 보내도* 중복 예약은 거절돼요.'}
+      caption: 중복 방지
+    note: "서버에 간 요청은 *예약 1건, 즉시 발행 0건*이었습니다(연습용 가짜 서버)"
