@@ -4,7 +4,7 @@
 **태그**: #동향
 **작성일**: 2026-12-09
 -->
-> 📅 **최종 확인**: 2026-12-10
+> 📅 **최종 확인**: 2026-12-13
 
 모델·도구·플랫폼 정보는 몇 달만 지나도 바뀝니다. 이 페이지는 책 본문에 담기 어려운 **빠르게 바뀌는 정보**를 확인한 날짜와 함께 모아 두는 노트입니다. 새 정보가 나오면 이 페이지를 고치고, 맨 아래 '갱신 기록'에 한 줄을 더합니다. 첫 주제는 이 책의 클라우드 쪽(5장)에서 쓰는 **업스테이지 Solar 계열의 성능**입니다.
 
@@ -12,9 +12,9 @@
 
 ## 요약
 
-- 2026-12-10 기준 Solar 계열은 **API 모델 2개**(Solar Pro 4, Solar Mini 4.5)와 **공개 가중치 모델 2개**(Solar Open 100B, Solar Open 2)입니다. 공개 모델은 GPU 여러 장이 필요해 이 책의 CPU 실습 범위를 넘습니다.
+- 2026-12-13 기준 Solar 계열은 **API 모델 2개**(Solar Pro 4, Solar Mini 4.5)와 **공개 가중치 모델 2개**(Solar Open 100B, Solar Open 2)입니다. 공개 모델은 GPU 여러 장이 필요해 이 책의 CPU 실습 범위를 넘습니다.
 - 업스테이지 발표 자료 기준으로 한국어 전문 벤치마크(KMMLU-Pro, KBL 법률, KorMedMCQA 의료)는 Solar Open 100B → Open 2·Pro 4·Mini 4.5로 오면서 **8~15점** 올랐습니다. 다만 대부분 **업스테이지가 직접 잰 값**입니다.
-- 제3자 측정(Artificial Analysis Intelligence Index)에서는 **Mini 4.5가 24점, Pro 4가 14점**으로 작은 모델이 더 높게 나왔습니다. 측정 기관·시기·지수 버전에 따라 순위가 달라지므로, 숫자는 **출처와 날짜를 함께** 읽어야 합니다.
+- 제3자 측정(Artificial Analysis Intelligence Index)에서는 **Mini 4.5가 24점, Pro 4가 14점**으로 작은 모델이 더 높게 나왔습니다(12월 10일과 13일 모두 같은 값). 측정 기관·시기·지수 버전에 따라 순위가 달라지므로, 숫자는 **출처와 날짜를 함께** 읽어야 합니다.
 
 ![벤치마크 숫자를 읽는 하린과 민호 — 대화](../assets/p17-1-chat-bench.png)
 
@@ -73,22 +73,22 @@
 
 Solar Mini 4.5 기술 블로그는 비슷한 크기의 모델(Qwen4 35B-A3B, Inkling 2 Mini 등)과 26개 벤치마크를 비교해 **18개에서 가장 높았다**고 밝혔습니다. 예를 들어 Terminal-Bench 2.1 82.4, OfficeQA Pro 69.9, GPQA-Diamond 88.1입니다. 같은 표에서 SWE Bench V2 Pro hard(80.4 vs 84.3)나 Terminal-Bench 4.1(11.6 vs 21.2)은 비교 모델보다 낮았습니다. Terminal-Bench는 버전마다 문제가 달라서, 같은 이름이라도 버전이 다르면 점수를 비교할 수 없습니다.
 
-### 제3자 비교 (Artificial Analysis, 2026-12-10 확인)
+### 제3자 비교 (Artificial Analysis, 2026-12-13 확인)
 
 | 모델 | Intelligence Index | 출력 속도 | 첫 답 토큰까지 | 정가(입력/출력, 1M 토큰) |
 |---|---|---|---|---|
-| Solar Pro 4 | 14 (가격대 중앙값 23보다 낮음) | 155 tok/s | 22.38초 | $0.30 / $1.20 |
-| Solar Mini 4.5 | 24 (가격대 중앙값 23보다 높음) | 284 tok/s | 16.39초 | $0.10 / $0.40 |
+| Solar Pro 4 | 14 (가격대 중앙값 23보다 낮음) | 139 tok/s | 15.24초 | $0.30 / $1.20 |
+| Solar Mini 4.5 | 24 (가격대 중앙값 23보다 높음) | 288 tok/s | 16.87초 | $0.10 / $0.40 |
 
-Artificial Analysis는 여러 회사 모델을 같은 방법으로 재는 독립 기관입니다. Intelligence Index v5.0.2는 에이전트·도구 사용 중심의 평가 9개를 묶은 지수입니다. 속도는 최근 며칠 측정값이라 **들어갈 때마다 바뀝니다**. Mini 4.5 블로그가 밝힌 이 지수(24.45)와 Artificial Analysis 페이지의 값(24)은 맞았습니다. Pro 4 블로그의 AA-LCR 71은 위 표의 지수와 다른 개별 항목입니다.
+Artificial Analysis는 여러 회사 모델을 같은 방법으로 재는 독립 기관입니다. Intelligence Index v5.0.2는 에이전트·도구 사용 중심의 평가 9개를 묶은 지수입니다. 속도는 최근 며칠 측정값이라 **들어갈 때마다 바뀝니다**(12월 10일 → 13일: Pro 4 155 → 139 tok/s, 첫 답 22.38 → 15.24초). Mini 4.5 블로그가 밝힌 이 지수(24.45)와 Artificial Analysis 페이지의 값(24)은 맞았습니다. Pro 4 블로그의 AA-LCR 71은 위 표의 지수와 다른 개별 항목입니다.
 
 ### 숫자를 읽을 때 주의할 점
 
 - **같은 모델도 출처마다 점수가 다릅니다**: Solar Open 100B의 GPQA-Diamond는 자기 모델 카드에서 68.1, Solar Open 2 모델 카드에서 66.2입니다. Solar Open 2의 LiveCodeBench는 모델 카드(v6)에서 92.4, Pro 4 블로그에서 87.0입니다. 평가 버전·설정이 다르기 때문으로 보입니다(추정). 비교할 때는 **같은 표 안의 숫자끼리만** 비교합니다.
 - **자체 벤치마크는 참고용**: Ko-GDPval·KBank-MMLU처럼 만든 회사가 직접 만든 시험은 그 회사 모델의 강점을 잘 보여 주지만, 다른 회사가 다시 재 보기 어렵습니다. Solar Open 100B의 Ko-GDPval 3.4처럼 극단적인 값도 있습니다.
 - **에이전트 점수 ≠ 내 일의 점수**: 벤치마크는 시험 문제입니다. 하린의 일(회의 메모, 일정, 영수증)에 맞는지는 14장처럼 **내 평가 세트**로 확인해야 합니다.
-- **가격은 할인 중일 수 있음**: 2026-12-10 기준 Upstage 콘솔은 Pro 4에 할인가($0.15/$0.60), Mini 4.5에 90% 할인(12월 15일 UTC까지)을 표시합니다. 할인이 끝나면 정가로 돌아가므로 비용 계산(13-5)에는 정가를 씁니다.
-- **기여 모드(contributor) 버전은 데이터 정책이 다름**: `solar-pro-4-contributor`는 70% 싼 대신 요청·응답을 1년 동안 저장하고 학습에 씁니다. 일반 `solar-pro-4`는 입력을 저장·학습에 쓰지 않는다고 안내합니다. 개인 비서에 쓸 때는 **어느 버전인지** 먼저 확인합니다.
+- **가격은 할인 중일 수 있음**: 2026-12-13 기준 Upstage 콘솔은 Pro 4에 '프로모션 할인 적용 중'(표시가 $0.15/$0.60, 종료일 표시 없음), Mini 4.5에 90% 할인(콘솔에는 종료일 표시 없음, 기술 블로그는 12월 15일 UTC까지라고 안내)을 표시합니다. 할인이 끝나면 정가로 돌아가므로 비용 계산(13-5)에는 정가를 씁니다.
+- **기여 모드(contributor) 버전은 데이터 정책이 다름**: `solar-pro-4-contributor`(2026-11-23 출시, 정가의 70% 할인 $0.09/$0.36)는 싼 대신 요청·응답을 1년 동안 저장하고 학습에 씁니다. 일반 `solar-pro-4`는 입력을 저장·학습에 쓰지 않는다고 안내합니다. 개인 비서에 쓸 때는 **어느 버전인지** 먼저 확인합니다.
 
 [[TIP("이 노트를 갱신하는 방법")]]
 
@@ -104,6 +104,7 @@ Artificial Analysis는 여러 회사 모델을 같은 방법으로 재는 독립
 
 | 날짜 | 주제 | 바뀐 것 |
 |---|---|---|
+| 2026-12-13 | Solar 성능 | 재확인. 바뀐 것: Artificial Analysis 속도·응답 시간(Pro 4 155→139 tok/s, 22.38→15.24초 / Mini 4.5 284→288 tok/s, 16.39→16.87초). 지수(14·24)와 정가는 그대로. 콘솔 가격 표시를 '프로모션 할인 중, 종료일 없음'으로 정리하고 기여 모드 출시일·가격을 추가. 새 Solar 모델·라이선스·가격 변경은 확인한 범위에서 찾지 못했음(업스테이지 블로그 목록 페이지는 404라 12-08 이후 새 글은 **확인하지 못함**, Hugging Face 조직 페이지에는 새 모델 없음) |
 | 2026-12-10 | Solar 성능 | 첫 기록: 계보 5개 모델, 업스테이지 발표 한국어·에이전트 벤치마크, Artificial Analysis 지수·속도, 가격·기여 모드 |
 
 ## 관련 페이지
@@ -117,10 +118,10 @@ Artificial Analysis는 여러 회사 모델을 같은 방법으로 재는 독립
 
 | 구분 | 출처 | 비고 |
 |---|---|---|
-| 공식 문서 | [Upstage — Solar Pro 4](https://console.upstage.ai/docs/models/solar-pro-4) | 2026-08-06 출시, 512K·출력 128K, 파라미터 비공개, 정가 $0.30/$1.20, 기여 모드 1년 저장 (2026-12-10 확인) |
-| 공식 문서 | [Upstage — Solar Mini 4.5](https://console.upstage.ai/docs/models/solar-mini-4-5) | 2026-12-03 출시, 34B/3B 활성, 512K, 정가 $0.10/$0.40, 90% 할인 표시 (2026-12-10 확인) |
+| 공식 문서 | [Upstage — Solar Pro 4](https://console.upstage.ai/docs/models/solar-pro-4) | 2026-08-06 출시, 512K·출력 128K, 파라미터 비공개, 정가 $0.30/$1.20, 프로모션 할인 중, 기여 모드 1년 저장 (2026-12-13 재확인) |
+| 공식 문서 | [Upstage — Solar Mini 4.5](https://console.upstage.ai/docs/models/solar-mini-4-5) | 2026-12-03 출시, 34B/3B 활성, 512K, 정가 $0.10/$0.40, 90% 할인 표시 (2026-12-13 재확인) |
 | 공식 블로그 | [Solar Pro 4](https://www.upstage.ai/blog/en/solar-pro-4) | Open 2 vs Pro 4 비교표, "Scores from Artificial Analysis … as of August 2026" (2026-12-10 확인) |
-| 공식 블로그 | [Inside Solar Mini 4.5](https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog) | 2026-12-08, 26개 벤치마크 비교표, "18 of 26", AAII v5.0.2 24.45 (2026-12-10 확인) |
+| 공식 블로그 | [Inside Solar Mini 4.5](https://www.upstage.ai/blog/en/solar-mini-4-5-tech-blog) | 2026-12-08, 26개 벤치마크 비교표, "18 of 26", AAII v5.0.2 24.45, 90% 할인 12월 15일 UTC까지 (2026-12-13 재확인) |
 | 공식 블로그 | [Solar Open 2](https://www.upstage.ai/blog/en/solar-open-2) | 2026-07-22 공개, 양자화하면 H200 2장에서 실행 (2026-12-10 확인) |
 | 모델 카드 | [upstage/Solar-Open2-250B](https://huggingface.co/upstage/Solar-Open2-250B) | 250B/15B, 1M 문맥, 영어·한국어 벤치마크 표, 최소 H200 × 4 (2026-12-10 확인) |
 | 모델 카드 | [upstage/Solar-Open-100B](https://huggingface.co/upstage/Solar-Open-100B) | 102.6B/12B, 128K, 19.7T 토큰, 한국어·영어 벤치마크 표, 최소 A100 80GB × 4 (2026-12-10 확인) |
@@ -128,4 +129,4 @@ Artificial Analysis는 여러 회사 모델을 같은 방법으로 재는 독립
 | 기술 보고서 | [Solar Open Technical Report (arXiv 2601.07022)](https://arxiv.org/abs/2601.07022) | 2026-01-11 제출 |
 | 논문 | [SOLAR 10.7B (arXiv 2312.15166)](https://arxiv.org/abs/2312.15166) | 2023-12-23 제출, 깊이 확장(Depth Up-Scaling) |
 | 모델 카드 | [upstage/SOLAR-10.7B-Instruct-v1.0](https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0) | license: cc-by-nc-4.0 (2026-12-10 확인) |
-| 제3자 비교 | [Artificial Analysis — Solar Pro 4](https://artificialanalysis.ai/models/solar-pro-4) · [Solar Mini 4.5](https://artificialanalysis.ai/models/solar-mini-4-5) | Intelligence Index 14·24, 출력 속도 155·284 tok/s, 첫 답 토큰 22.38·16.39초 (2026-12-10 확인, 수시로 바뀜) |
+| 제3자 비교 | [Artificial Analysis — Solar Pro 4](https://artificialanalysis.ai/models/solar-pro-4) · [Solar Mini 4.5](https://artificialanalysis.ai/models/solar-mini-4-5) | Intelligence Index 14·24, 출력 속도 139·288 tok/s, 첫 답 토큰 15.24·16.87초 (2026-12-13 확인, 수시로 바뀜) |
