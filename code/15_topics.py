@@ -59,7 +59,11 @@ for r in rows:
 # 이미 쓴 글과 너무 비슷한 후보는 빼고(새로움 < 0.15), 주제 밖(관련도 0)도 뺍니다
 top = [r for r in rows if r["rel"] > 0 and r["nov"] >= 0.15][:5]
 dropped = [r for r in rows if r not in top and (r["rel"] == 0 or r["nov"] < 0.15)]
-print("\n    뺀 후보:", ", ".join(f"{r['title'][:16]}({'주제 밖' if r['rel'] == 0 else '이미 쓴 글과 비슷'})" for r in dropped))
+def why(r):
+    return "·".join(w for w, bad in [("주제 밖", r["rel"] == 0), ("이미 쓴 글과 비슷", r["nov"] < 0.15)] if bad)
+
+
+print("\n    뺀 후보:", ", ".join(f"{r['title'][:16]}({why(r)})" for r in dropped))
 
 # J 에게 기획 3개 받기 — 근거 번호는 후보 목록 번호로만
 SYSTEM = ("너는 하린의 블로그 기획을 돕는 비서 J다. 하린의 블로그는 1인 가구 살림 기록이고, 해요체로 짧게 쓴다. "
