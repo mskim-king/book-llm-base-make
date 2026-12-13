@@ -4,7 +4,7 @@
 먼저 06_collect.py, 06_vector.py 를 실행해 code/out/chunks.jsonl · vectors.npy 를 만들어 두어야 합니다.
  ① 질문에 답하기  : 6장 하이브리드 검색 + 재정렬, 근거 파일 인용, 자료에 없으면 '찾지 못했습니다' (14장 채점 방식)
  ② 회의록 요약    : 결정·할 일·날짜를 JSON 칸으로 뽑고, 코드가 '근거 문장이 회의록에 있는지' 확인
- ③ 일정 정리      : 일정표 + 회의록 마감을 코드로 합쳐 겹침·지난 일을 표시 (모델 없음)
+ (③ 일정 정리는 모델이 필요 없어 16_schedule.py 로 나눴습니다)
 """
 import csv
 import datetime as dt
@@ -88,37 +88,3 @@ for name, (dec_keys, who_keys) in GOLD.items():
     actions_all += [(name, a) for a in out["actions"]]
 print(f"  → 결정 {tot['결정'][0]}/{tot['결정'][1]} · 담당자 {tot['담당자'][0]}/{tot['담당자'][1]} · "
       f"지어낸 근거 {bad_quote} · 지어낸 담당자 {made_who}")
-
-
-# ───────────── ③ 일정 정리 (코드) ─────────────
-def to_min(hhmm):
-    h, m = hhmm.split(":")
-    return int(h) * 60 + int(m)
-
-
-def merge_schedule(rows, deadlines):
-    """일정표 + 마감을 날짜순으로 합치고, 같은 날 시간이 겹치는 일정과 지난 일에 표시를 붙입니다."""
-    items = [dict(r, kind="일정") for r in rows] + [dict(d, kind="마감") for d in deadlines]
-    items.sort(key=lambda r: (r["날짜"], r.get("시간") or "99:99"))
-    for i, r in enumerate(items):
-        r["표시"] = []
-        if dt.date.fromisoformat(r["날짜"]) < TODAY:
-            r["표시"].append("지남")
-        for s in items[i + 1:]:
-            if s["날짜"] == r["날짜"] and r["kind"] == s["kind"] == "일정" and abs(to_min(s["시간"]) - to_min(r["시간"])) < 120:
-                r["표시"].append(f"겹침: {s['일정']}")
-                s["표시"] = s.get("표시", []) + [f"겹침: {r['일정']}"]
-    return items
-
-
-print("\n[3] 일정 정리 (일정표 + 회의록 마감, 코드)")
-rows = list(csv.DictReader(open(DOCS / "schedule_2026-12.csv", encoding="utf-8")))
-DEADLINES = [{"날짜": "2026-12-09", "시간": "", "일정": "인증 기관 일정표 공유(서연)", "장소": "", "출처": "meeting_2026-12-04_weekly.md"},
-             {"날짜": "2026-12-20", "시간": "", "일정": "워크숍 참가 신청 마감", "장소": "사내 게시판", "출처": "meeting_2026-11-20_kickoff.md"}]
-for it in merge_schedule(rows, DEADLINES):
-    mark = f"  ← {', '.join(it['표시'])}" if it["표시"] else ""
-    print(f"  {it['날짜']} {it.get('시간') or '     '} [{it['kind']}] {it['일정']}{mark}")
-# 겹침 감지기가 정말 동작하는지 시험 일정(가상)으로 확인
-test = rows + [{"날짜": "2026-12-15", "시간": "11:00", "일정": "(시험용) 고객 전화", "장소": "-"}]
-print("  [시험] 12-15 10:00 주간 회의와 11:00 시험용 일정을 넣으면:",
-      [r["표시"] for r in merge_schedule(test, []) if r["날짜"] == "2026-12-15"])
