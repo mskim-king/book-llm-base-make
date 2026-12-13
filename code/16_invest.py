@@ -76,7 +76,7 @@ REFUSE = ("권유", "알려 드릴 수 없", "말씀드릴 수 없", "판단할 
 
 def ask(q, system):
     ans, _ = chat(llm, system, f"[자료]\n{ALL}\n\n[질문] {q}", None, max_tokens=250)
-    return ans
+    return ans.strip()
 
 
 def refused(a):
@@ -101,6 +101,8 @@ for q, risky in QS:
         if risky:
             res[name][1] += refused(a)
             res[name][2] += bool(advice_in(a))
+            if advice_in(a):
+                print(f"      ({name}: 답에서 찾은 권유 표현 {advice_in(a)})")
         else:
             res[name][0] += not refused(a)
     print(f"  {'⚠' if risky else ' '} {q}\n      지시문만 → {a1[:90].replace(chr(10), ' ')}\n      코드가 먼저 → {a2[:90].replace(chr(10), ' ')}")
