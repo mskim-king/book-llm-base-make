@@ -203,3 +203,13 @@ pages:
       id: 496535
       chapter: '07'
       why: MCP가 무엇인지, 도구로 AI와 외부를 잇는 표준
+  16-4-invest:
+  - to:
+    - book: quant
+      id: 499939
+      chapter: '08'
+      why: 뉴스·공시를 LLM으로 분석하는 방법과 한계
+    - book: quant
+      id: 512204
+      chapter: '11'
+      why: 예측을 표본 밖 데이터로 검증하는 방법
