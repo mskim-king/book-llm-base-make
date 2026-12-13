@@ -197,3 +197,9 @@ pages:
       id: 512111
       chapter: '08'
       why: AI에 데이터를 넣을 때 가명정보를 다루는 기준
+  15-6-publish:
+  - to:
+    - book: ai
+      id: 496535
+      chapter: '07'
+      why: MCP가 무엇인지, 도구로 AI와 외부를 잇는 표준
