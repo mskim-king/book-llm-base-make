@@ -3860,3 +3860,134 @@ diagrams:
     series:
       - { name: "막은 비율", data: [0, 100, 33], color: amber }
     note: "3개 질문은 *목록의 낱말을 넣어 만든 것*이라 100%이고, 다른 표현 6개로 다시 재니 *2개만* 막았습니다"
+
+  # ── 90장 부록 ─────────────────────────────
+  - file: ch90-hud-appendix.png
+    kicker: APPENDIX · 부록
+    layout: hud
+    title: 막힐 때 *펼쳐 보는* 네 가지 부록
+    subtitle: 도구 · 예제 코드 · 사양 · 용어 — *확인한 것과 추정한 것*을 나눠 적었습니다
+    status: ["점검 중… 부록", "찾아보기 모듈 · *부록* 추가"]
+    core: { label: J, sub: "찾아보기" }
+    modules:
+      - { icon: "🧰", title: 도구, desc: "패키지 · 모델 · 버전\n*설치 명령 모음*", tag: "90-1", now: true }
+      - { icon: "🗂️", title: 예제 코드, desc: "장별 목록\n*스크립트로 자동 생성*", tag: "90-2" }
+      - { icon: "🖥️", title: 사양, desc: "잰 값 · 계산값 · 추정\n*4코어 CPU 기준*", tag: "90-3", warn: true }
+      - { icon: "📖", title: 용어집, desc: "쉬운 말 풀이\n*보는 곳 표시*", tag: "90-4" }
+    note: "속도는 *이 책의 컴퓨터 한 대*에서 잰 값입니다. 다른 컴퓨터의 속도는 확인하지 않았습니다"
+
+  - file: p90-1-comic-tools.png
+    kicker: 90-1 · 도구와 설치
+    layout: comic
+    columns: 2
+    title: 버전은 *내 컴퓨터에서* 확인합니다 — 4컷
+    subtitle: 설치 표를 정리하는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📦 ❓
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '예제가 *안 돌아요*. 패키지 버전 탓일까요?'}
+      caption: 안 돌아가요
+    - color: amber
+      scene: 📋 🔎
+      bubbles:
+      - {who: 🤖, side: right, text: '이 책이 쓴 *버전 표*와 먼저 비교해 봐요.'}
+      caption: 버전 비교
+    - color: cyan
+      scene: 📜 ⚖️
+      bubbles:
+      - {who: 🧔, side: left, text: '모델은 *라이선스*도 읽어 보세요.'}
+      caption: 라이선스
+    - color: emerald
+      scene: ✅ 🧰
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '표대로 맞추니 *돌아가네요!*'}
+      caption: 해결
+    note: "버전은 *2026-12-13에 이 책의 실행 환경*에서 확인한 값입니다"
+
+  - file: p90-2-comic-code-index.png
+    kicker: 90-2 · 예제 코드 목록
+    layout: comic
+    columns: 2
+    title: 목록은 *스크립트가* 만듭니다 — 4컷
+    subtitle: 예제를 찾는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 🗃️ 😵
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '예제가 *예순아홉 개*… 어디서 찾죠?'}
+      caption: 많은 예제
+    - color: amber
+      scene: 🤖 📑
+      bubbles:
+      - {who: 🤖, side: right, text: '스크립트가 *파일 설명*을 읽어 표를 만들어요.'}
+      caption: 자동 목록
+    - color: cyan
+      scene: ⏭️ 🧪
+      bubbles:
+      - {who: 🧔, side: left, text: '*CI 열*이 건너뜀이면 모델이 필요한 예제예요.'}
+      caption: 모델 필요 표시
+    - color: emerald
+      scene: 🔄 ✅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '새 예제를 넣으면 *표도 다시* 만들면 되겠네요.'}
+      caption: 다시 만들기
+    note: "표는 `tools/make_code_index.py` 로 *2026-12-13*에 만들었습니다"
+
+  - file: p90-3-comic-specs.png
+    kicker: 90-3 · 사양별 설정
+    layout: comic
+    columns: 2
+    title: 잰 값, 계산값, *추정*을 나눠 봅니다 — 4컷
+    subtitle: 내 컴퓨터에 맞는 모델을 고르는 하린 (가상의 장면)
+    panels:
+    - color: pink
+      scene: 💻 🤔
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '내 노트북엔 *얼마나 큰 모델*이 들어가요?'}
+      caption: 질문
+    - color: amber
+      scene: 🧮 📏
+      bubbles:
+      - {who: 🤖, side: right, text: '메모리는 *공식으로 어림*하고, 속도는 *직접 잰 값*만 믿어요.'}
+      caption: 계산과 측정
+    - color: cyan
+      scene: ⚠️ 🔬
+      bubbles:
+      - {who: 🧔, side: left, text: '이 책은 *컴퓨터 한 대*에서만 쟀어요. 다른 컴퓨터는 *추정*이에요.'}
+      caption: 한계
+    - color: emerald
+      scene: ⏱️ ✅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '그럼 *내 컴퓨터에서 직접* 재 볼게요.'}
+      caption: 직접 재기
+    note: "속도는 *CPU 4코어·메모리 15.7GB·GPU 없음* 한 대에서 잰 값입니다"
+
+  - file: p90-4-comic-glossary.png
+    kicker: 90-4 · 용어집
+    layout: comic
+    columns: 2
+    title: 모르는 말은 *보는 곳*으로 갑니다 — 4컷
+    subtitle: 용어집을 펼친 하린과 J (가상의 장면)
+    panels:
+    - color: pink
+      scene: 📖 ❓
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '"재정렬"이 뭐였죠? *기억이 안 나요*.'}
+      caption: 막힌 낱말
+    - color: amber
+      scene: 🔎 📑
+      bubbles:
+      - {who: 🤖, side: right, text: '용어집에서 찾고 *보는 곳* 페이지로 가요.'}
+      caption: 찾기
+    - color: cyan
+      scene: 🧪 📊
+      bubbles:
+      - {who: 🧔, side: left, text: '거기엔 *실행 결과*와 숫자도 있어요.'}
+      caption: 예제로 확인
+    - color: emerald
+      scene: 💡 ✅
+      bubbles:
+      - {who: 🧑‍💼, side: left, text: '*뜻과 예*를 같이 보니 이해돼요!'}
+      caption: 이해
+    note: "정의는 *이 책에서 쓰는 뜻*입니다"
