@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>생활 정보 모음 (가상의 피드)</title>
+<link>https://news.example/</link>
+<description>이 책에서 만든 가상의 RSS 피드입니다.</description>
+<item><title>겨울철 난방비, 실내 온도 1도의 차이</title><link>https://news.example/heating-1c</link><pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate><description>실내 온도를 1도 낮추면 난방 에너지를 줄일 수 있다는 안내가 나왔다. 가습기를 함께 쓰면 체감 온도가 올라간다.</description></item>
+<item><title>자동차 보험 갱신 전 확인할 특약</title><link>https://news.example/car-insurance</link><pubDate>Tue, 08 Dec 2026 10:00:00 +0900</pubDate><description>갱신 안내 문자를 받으면 주행거리 특약과 블랙박스 특약을 확인해 보는 것이 좋다.</description></item>
+<item><title>연말정산 미리보기 서비스 열려</title><link>https://news.example/tax-preview</link><pubDate>Tue, 08 Dec 2026 14:00:00 +0900</pubDate><description>카드 사용액을 미리 확인하고 남은 기간 결제 수단을 조정할 수 있다.</description></item>
+<item><title>신형 스마트폰 출시 소식</title><link>https://news.example/phone</link><pubDate>Wed, 09 Dec 2026 08:00:00 +0900</pubDate><description>새 스마트폰이 다음 달 출시된다. 카메라 성능이 개선됐다.</description></item>
+<item><title>겨울철 수도관 동파 예방법</title><link>https://news.example/frozen-pipe</link><pubDate>Wed, 09 Dec 2026 11:00:00 +0900</pubDate><description>외출할 때도 보일러를 외출 모드로 두고, 수도꼭지를 조금 열어 두면 동파를 막는 데 도움이 된다.</description></item>
+<item><title>구독 서비스 해지 절차 간소화</title><link>https://news.example/subscription</link><pubDate>Thu, 10 Dec 2026 09:30:00 +0900</pubDate><description>앱에서 해지 버튼을 찾기 쉽게 바꾸도록 하는 안내가 나왔다.</description></item>
+<item><title>프로야구 스토브리그 소식</title><link>https://news.example/baseball</link><pubDate>Thu, 10 Dec 2026 18:00:00 +0900</pubDate><description>여러 구단이 자유계약 선수와 계약을 마쳤다.</description></item>
+<item><title>전기 요금 고지서 읽는 법</title><link>https://news.example/electric-bill</link><pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate><description>사용량과 전년 동월 사용량을 비교하면 절약 효과를 확인하기 쉽다.</description></item>
+</channel>
+</rss>
