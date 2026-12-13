@@ -121,4 +121,4 @@ print(f"  할 일: {todos}\n  기억: {memory}")
 # 읽는 말로 바꾼 예
 print("\n[3] 읽는 말로 바꾸기 (10장 speakable)")
 for s in ["**5층** 대회의실, 12/15(화) 10:00에 해요.", "12월 20일까지 워크숍 참가 신청"]:
-    print(f"  {s}\n  → {speakable(re.sub(chr(42) + '+', '', s))}")
+    print(f"  {s}\n  → {speakable(re.sub(r"\*+", "", s))}")
