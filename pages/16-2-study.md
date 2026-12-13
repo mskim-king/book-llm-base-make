@@ -18,6 +18,8 @@
 
 ![억울한 채점을 고치는 하린 — 만화](../assets/p16-2-comic-study.png)
 
+![낱말 채점과 모델 채점 비교](../assets/p16-2-chart-grading.png)
+
 ## 개념: 누가 무엇을 하나
 
 | 일 | 맡는 쪽 | 이유 |

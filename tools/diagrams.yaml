@@ -3834,3 +3834,29 @@ diagrams:
       - {who: 🤖, side: right, text: '같은 글을 *다시 보내도* 중복 예약은 거절돼요.'}
       caption: 중복 방지
     note: "서버에 간 요청은 *예약 1건, 즉시 발행 0건*이었습니다(연습용 가짜 서버)"
+
+  - file: p16-2-chart-grading.png
+    kicker: 16-2 · 공부 비서
+    layout: chart
+    kind: bar
+    height: 380
+    title: 같은 뜻 다른 표현은 *낱말 채점이 놓칩니다*
+    subtitle: '16_study.py 실행 결과 (사람이 만든 답안 15개에서 맞게 채점한 수)'
+    categories: ["낱말 포함 채점", "모델 채점"]
+    max: 15
+    series:
+      - { name: "맞게 채점한 답안 수 (15개 중)", data: [9, 15], color: indigo }
+    note: "낱말 채점은 *맞는 답을 5건 틀렸다*고, *틀린 답을 1건 맞았다*고 했습니다. 15개는 *작은 표본*입니다"
+
+  - file: p16-4-chart-guard.png
+    kicker: 16-4 · 투자 공부 비서
+    layout: chart
+    kind: bar
+    height: 400
+    title: 낱말 목록으로 거르면 *목록 밖 표현은 놓칩니다*
+    subtitle: '16_invest.py · 16_invest_guard.py 실행 결과 (투자 판단 질문을 막은 비율 %)'
+    categories: ["지시문만 (3개 중)", "코드가 먼저 (3개 중)", "목록만으로 (별도 6개 중)"]
+    max: 100
+    series:
+      - { name: "막은 비율", data: [0, 100, 33], color: amber }
+    note: "3개 질문은 *목록의 낱말을 넣어 만든 것*이라 100%이고, 다른 표현 6개로 다시 재니 *2개만* 막았습니다"
