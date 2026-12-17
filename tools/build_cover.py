@@ -77,7 +77,7 @@ h1 em {{ font-style:normal; background:linear-gradient(90deg,#fff, {s3}); -webki
 .foot {{ margin-top:40px; display:flex; justify-content:space-between; align-items:flex-end; font-size:26px; color:rgba(255,255,255,.75); }}
 .foot b {{ font-size:30px; color:#fff; letter-spacing:1px; }}
 </style></head><body><div id="c"><div class="wrap">
-<div class="series">{esc(cov.get('series', 'AI 시대 데이터 실무 8부작'))} · <b>VOL.{cov['vol']}</b></div>
+<div class="series">{esc(cov.get('series', 'AI 시대 일잘러 8부작'))} · <b>VOL.{cov['vol']}</b></div>
 <div class="net"><svg viewBox="0 0 1008 440">{svg}</svg><div class="icons">{icons}</div></div>
 <h1>{title}</h1>
 <div class="sub">{esc(book.get('subtitle'))}</div>
@@ -159,7 +159,7 @@ h1 em {{ font-style:normal; color:{p2}; background:linear-gradient(transparent 5
 .note {{ font-family:'GaeguL','Gaegu'; font-weight:700; font-size:32px; color:#57534E; }}
 .foot b {{ font-weight:400; background:#1E1B3A; color:#fff; padding:8px 24px; border-radius:14px; }}
 </style></head><body><div id="c"><div class="wrap">
-<div class="top"><div class="series">📚 {esc(cov.get('series', 'AI 시대 데이터 실무 8부작'))}</div><div class="vol"><small>VOL.</small><b>{cov['vol']}</b></div></div>
+<div class="top"><div class="series">📚 {esc(cov.get('series', 'AI 시대 일잘러 8부작'))}</div><div class="vol"><small>VOL.</small><b>{cov['vol']}</b></div></div>
 <div class="deco">{esc(cov.get('deco', ''))}</div>
 <div class="hook">{esc(cov.get('hook', ''))}</div>
 <h1>{title}</h1>
