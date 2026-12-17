@@ -35,9 +35,9 @@
 | 17. 최신 동향 | 빠르게 변하는 모델·도구·플랫폼 정책의 변화를 직접 확인한 것만 날짜와 함께 기록합니다. |
 | 90. 부록 | 도구 비교와 설치, 예제 코드 목록, 사양별 추천 설정, 용어집을 모았습니다. |
 
-## 「AI 시대 데이터 실무 7부작」 시리즈
+## 「AI 시대 데이터 실무 8부작」 시리즈
 
-시리즈 전체 소개: [AI 시대 데이터 실무 7부작](https://wikidocs.net/wiki/9013/)
+시리즈 전체 소개: [AI 시대 데이터 실무 8부작](https://wikidocs.net/wiki/9013/)
 
 - [AI 300% 활용법](https://wikidocs.net/book/22293)
 - [가명정보 A to Z](https://wikidocs.net/book/22299)
@@ -45,6 +45,7 @@
 - [LLM × 온톨로지 무엇을 해야할까?](https://wikidocs.net/book/22298)
 - [말로 만드는 프로그램: 클로드 바이브코딩 시작 가이드](https://wikidocs.net/book/22595)
 - [깃허브 사용법 총정리: 기본 명령부터 Actions·Copilot·Codespaces까지](https://wikidocs.net/book/22610)
+- [클로드 스킬로 일 잘하기](https://wikidocs.net/book/22639)
 
 ## 저자
 
