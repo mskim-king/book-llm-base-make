@@ -1,6 +1,6 @@
 # 표지 설정 — 수정 후 python tools/build_cover.py
 vol: 5
-series: AI 시대 데이터 실무 8부작
+series: AI 시대 일잘러 8부작
 title: "영화 속 *AI 비서*,|내 컴퓨터에 들이기"
 title_size: 96
 primary: cyan

@@ -12,7 +12,7 @@ book:
   review_days: 60          # 빠르게 변하는 분야라 다른 책(90일)보다 짧게
   show_drafts: false
 series:
-  name: AI 시대 데이터 실무 8부작
+  name: AI 시대 일잘러 8부작
   url: "https://wikidocs.net/wiki/9013/"   # 시리즈 소개 위키 페이지
   books:
     - { title: "AI 300% 활용법", url: "https://wikidocs.net/book/22293" }
